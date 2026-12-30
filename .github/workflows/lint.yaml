@@ -20,7 +20,7 @@ jobs:
         with:
           use-public-rspm: true
 
-      # Only lintr: the enabled linters read the code without loading scan2.
+      # Only lintr: the enabled linters read the code without loading scantk.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           packages: any::lintr

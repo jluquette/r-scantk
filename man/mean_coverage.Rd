@@ -2,24 +2,24 @@
 % Please edit documentation in R/depth.R
 \name{mean_coverage}
 \alias{mean_coverage}
-\alias{mean_coverage,SCAN2-method}
-\alias{mean_coverage,summary.SCAN2-method}
+\alias{mean_coverage,scantk-method}
+\alias{mean_coverage,summary.scantk-method}
 \alias{mean_coverage,list-method}
 \alias{helper_mean_coverage}
 \title{Mean sequencing depth of a single cell and its bulk}
 \usage{
 mean_coverage(x, include.sex.chroms = FALSE)
 
-\S4method{mean_coverage}{SCAN2}(x, include.sex.chroms = FALSE)
+\S4method{mean_coverage}{scantk}(x, include.sex.chroms = FALSE)
 
-\S4method{mean_coverage}{summary.SCAN2}(x, include.sex.chroms = FALSE)
+\S4method{mean_coverage}{summary.scantk}(x, include.sex.chroms = FALSE)
 
 \S4method{mean_coverage}{list}(x, include.sex.chroms = FALSE)
 
 helper_mean_coverage(x, dptab)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
 object, or a list of them. Not used by \code{helper_mean_coverage()}.}
 
 \item{include.sex.chroms}{If \code{TRUE}, include the sex chromosomes; by
@@ -45,20 +45,20 @@ are included in the average.
 
 Methods:
 \itemize{
-\item \code{SCAN2}: needs the \code{depth.profile} slot.
-\item \code{summary.SCAN2}: uses the depth table stored in the summary.
+\item \code{scantk}: needs the \code{depth.profile} slot.
+\item \code{summary.scantk}: uses the depth table stored in the summary.
 \item \code{list} of either: one row per object, named by single cell.
 }
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 mean_coverage(x)
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 mean_coverage(s)
 mean_coverage(list(s, s))
 
@@ -67,7 +67,7 @@ tab <- matrix(c(10, 5, 0, 20, 1, 1, 0, 2, 3), nrow=3, dimnames=list(0:2, 0:2))
 helper_mean_coverage(NULL, tab)
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -78,6 +78,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mnv]{mnv()}},
@@ -91,4 +92,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

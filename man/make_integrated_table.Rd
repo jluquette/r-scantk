@@ -16,7 +16,7 @@ make_integrated_table(
 )
 }
 \arguments{
-\item{dummy.object}{A \link[=SCAN2-class]{SCAN2} object with the configuration
+\item{dummy.object}{A \link[=scantk-class]{scantk} object with the configuration
 loaded but no single cell, from \code{make_scan(config.path=...)}. The
 integrated table covers all cells, so a cell-specific object makes no
 sense; but the sex must be right, since 1|1 phased genotypes on haploid
@@ -72,13 +72,13 @@ for a single-chromosome run.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 \dontrun{
 # Takes a few minutes
-f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scan2")
+f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scantk")
 dummy <- make_scan(config.path=f("config.yaml"))
 it <- make_integrated_table(dummy, mmq60.tab=f("mmq60.tab.gz"), mmq1.tab=f("mmq1.tab.gz"),
     phased.vcf=f("phase_info.tab.gz"), panel=f("cross_sample_panel.tab.gz"),

@@ -63,11 +63,11 @@ in parallel with \code{\link[future.apply:future_lapply]{future.apply::future_la
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv", .(af, dp)]
 cands <- x@gatk[somatic.candidate == TRUE & muttype == "snv", .(af, dp)]
 pd <- compute_fdr_prior_data_for_candidates(cands, hsnps, quiet=TRUE)

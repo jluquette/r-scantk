@@ -1,4 +1,4 @@
-# Replaces scan2's infer_gp1() with the Kalman (Matern, state-space) AB estimator, for the e2e comparison.
+# Replaces scantk's infer_gp1() with the Kalman (Matern, state-space) AB estimator, for the e2e comparison.
 # The fit (a, b, c, d) is read as Matern parameters (amplitudes exp(a), exp(c); lengths b, d).
 # Every call uses ALL of the chromosome's training hSNPs (KALMAN_HSNPS/<cell>.<chr>.tsv: pos, hap1, hap2), not the
 # slice the caller passes (which must be a subset); a site at a training hSNP's position is estimated with that hSNP
@@ -28,5 +28,5 @@ kalman_infer_gp1 <- function(ssnvs, fit, hsnps, flank=1e5, max.hsnps=150, verbos
     m <- match(ssnvs$pos, p$pos)
     cbind(gp.mu=p$loo.mean[m], gp.sd=p$loo.sd[m])
 }
-assignInNamespace('infer_gp1', kalman_infer_gp1, ns='scan2')
+assignInNamespace('infer_gp1', kalman_infer_gp1, ns='scantk')
 cat('infer_gp1 replaced by the Kalman estimator (', Sys.getenv('KALMAN_BIN'), ', nu ', Sys.getenv('KALMAN_NU', '5'), '/2)\n', sep='')

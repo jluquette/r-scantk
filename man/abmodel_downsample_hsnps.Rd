@@ -39,11 +39,11 @@ neighboring SNPs, which carry the information on correlation.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 kept <- abmodel_downsample_hsnps(hsnps, hsnp.tilesize=100, n.tiles=3)
 table(kept$tile.id)

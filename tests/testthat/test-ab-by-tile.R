@@ -3,7 +3,7 @@
 # separate chunked objects give, one per tile (the chunk-edge effect included).
 
 ab_per_tile_and_by_tile <- function(prefix, genome.tiles=8) {
-    ext <- function(f) system.file('extdata', paste0(prefix, f), package='scan2')
+    ext <- function(f) system.file('extdata', paste0(prefix, f), package='scantk')
     config <- ext('_config.yaml')
     inttab <- ext('_production_integrated_table.tab.gz')
     fits <- ext('_fits.rda')
@@ -40,17 +40,17 @@ test_that("AB estimates by tile equal separate chunked objects (hs37d5 and hg38)
 })
 
 test_that("AB estimates by tile stop when a site is in no tile", {
-    x <- make_scan(config.path=system.file('extdata', 'legacy_tiny_config.yaml', package='scan2'),
+    x <- make_scan(config.path=system.file('extdata', 'legacy_tiny_config.yaml', package='scantk'),
         single.cell='h25')
     tiles <- analysis_set_tiling_for_parallelization(x, total.tiles=2, n.cores=1, quiet=TRUE)
     sites <- data.table::data.table(chr='22', pos=1)
-    expect_error(scan2:::compute_ab_estimates_by_tile(sites, tiles,
-        integrated.table.path=system.file('extdata', 'legacy_tiny_production_integrated_table.tab.gz', package='scan2'),
+    expect_error(scantk:::compute_ab_estimates_by_tile(sites, tiles,
+        integrated.table.path=system.file('extdata', 'legacy_tiny_production_integrated_table.tab.gz', package='scantk'),
         single.cell.id='h25', ab.fits=NULL, quiet=TRUE), '1 sites are not in any tile')
 })
 
 test_that("compute_ab_given_sites_and_training_data lines up sites on several chromosomes", {
-    x <- example_scan2()
+    x <- example_scantk()
     hsnps <- get_training_sites_for_abmodel(x, region=NULL)
     sites <- x@gatk[somatic.candidate == TRUE][1:6, .(chr, pos)]
     one <- compute_ab_given_sites_and_training_data(sites, training.hsnps=hsnps, ab.fits=x@ab.fits, quiet=TRUE)

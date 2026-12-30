@@ -1,14 +1,14 @@
-# The summary.SCAN2 class
+# The summary.scantk class
 setClassUnion('null.or.dt', c('NULL', 'data.table'))
 setClassUnion('null.or.raw.or.dt', c('NULL', 'raw', 'data.table'))
 
 #' The summary of a SCAN2 analysis
 #'
-#' A `summary.SCAN2` object is a compact version of a
-#' [SCAN2][SCAN2-class] object, many times smaller. It keeps the calls, the burden and sensitivity estimates
+#' A `summary.scantk` object is a compact version of a
+#' [scantk][scantk-class] object, many times smaller. It keeps the calls, the burden and sensitivity estimates
 #' and enough of the site table and model data to plot and compare cells,
 #' so it is the object to keep and share for most analyses. Make one with
-#' [summary()][make_summary_scan2] and read saved ones with
+#' [summary()][make_summary_scantk] and read saved ones with
 #' [load_summary()].
 #'
 #' Each slot holds the result of one `summarize_*()` function (see
@@ -22,7 +22,7 @@ setClassUnion('null.or.raw.or.dt', c('NULL', 'raw', 'data.table'))
 #' Printing a summary object currently shows nothing.
 #'
 #' @slot package.version,pipeline.version,config,region,analysis.regions,genome.string,genome.seqinfo,single.cell,bulk,sex,amplification
-#'   Copied from the [SCAN2][SCAN2-class] object.
+#'   Copied from the [scantk][scantk-class] object.
 #' @slot mapd Amplification uniformity: `canonical.mapd` and a table of
 #'   `mapds` at several bin sizes. See [summarize_mapd()].
 #' @slot binned.counts List (`sc`, `bulk`) of GC-corrected, segmented copy
@@ -55,18 +55,18 @@ setClassUnion('null.or.raw.or.dt', c('NULL', 'raw', 'data.table'))
 #'   estimates and the compressed 1 kb sensitivity profile.
 #' @slot mutsig.rescue Results of mutation signature-based rescue, or
 #'   `NULL`.
-#' @param object A `summary.SCAN2` object.
+#' @param object A `summary.scantk` object.
 #' @family summary objects
 #' @template ai-note
-#' @rdname summary.SCAN2-class
+#' @rdname summary.scantk-class
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' s@single.cell
 #' s@mapd$canonical.mapd
 #' str(s@training.data$n.sites)
 #' head(decompress_dt(s@gatk)[, .(chr, pos, refnt, altnt, muttype, pass)])
-setClass("summary.SCAN2", slots=c(
+setClass("summary.scantk", slots=c(
     package.version='null.or.character',
     pipeline.version='null.or.character',
     config='null.or.list',
@@ -97,20 +97,20 @@ setClass("summary.SCAN2", slots=c(
     mutsig.rescue='null.or.list'
 ))
 
-# summary() is base R's generic, so scan2 adds a method to it and does not
+# summary() is base R's generic, so scantk adds a method to it and does not
 # define its own (which would mask base::summary and the Bioconductor methods).
 setGeneric("summary")
-#' @rdname make_summary_scan2
-setMethod("summary", "SCAN2", function(object, ...) {
-    make_summary_scan2(object)
+#' @rdname make_summary_scantk
+setMethod("summary", "scantk", function(object, ...) {
+    make_summary_scantk(object)
 })
 
 
-#' Summarize a SCAN2 object
+#' Summarize a scantk object
 #'
-#' Makes the compact [summary.SCAN2][summary.SCAN2-class] object of a
-#' [SCAN2][SCAN2-class] analysis, for saving, sharing, plotting and
-#' comparing cells. `summary(x)` is the same as `make_summary_scan2(x)`.
+#' Makes the compact [summary.scantk][summary.scantk-class] object of a
+#' [scantk][scantk-class] analysis, for saving, sharing, plotting and
+#' comparing cells. `summary(x)` is the same as `make_summary_scantk(x)`.
 #'
 #' Each part of the object is summarized by its own function (see
 #' [summarize_gatk()]). The slowest part is
@@ -124,28 +124,28 @@ setMethod("summary", "SCAN2", function(object, ...) {
 #' works on `object` itself, which saves the memory but leaves `object`
 #' invalid afterwards: use it only on an object that is also saved on disk.
 #'
-#' @param object A [SCAN2][SCAN2-class] object, normally after the full
+#' @param object A [scantk][scantk-class] object, normally after the full
 #'   pipeline.
 #' @param preserve.object If `TRUE`, leave `object` unchanged; see Details.
 #' @param quiet If `TRUE`, print no progress messages.
 #' @param ... Ignored. `summary()` always uses the defaults of
-#'   `make_summary_scan2()`.
-#' @return A [summary.SCAN2][summary.SCAN2-class] object.
+#'   `make_summary_scantk()`.
+#' @return A [summary.scantk][summary.scantk-class] object.
 #' @family summary objects
 #' @template ai-note
 #' @export
 #' @examples
-#' # The example summary, made by summary(example_scan2())
-#' s <- example_scan2(summary=TRUE)
+#' # The example summary, made by summary(example_scantk())
+#' s <- example_scantk(summary=TRUE)
 #' class(s)
 #' s@call.mutations.and.mutburden$selected.target.fdr
 #'
 #' \dontrun{
 #' # Takes about 30 s on the tiny example object, 40 min on a human cell
-#' s <- summary(example_scan2())
-#' s <- make_summary_scan2(example_scan2(), quiet=TRUE)
+#' s <- summary(example_scantk())
+#' s <- make_summary_scantk(example_scantk(), quiet=TRUE)
 #' }
-make_summary_scan2 <- function(object, preserve.object=TRUE, quiet=FALSE) {
+make_summary_scantk <- function(object, preserve.object=TRUE, quiet=FALSE) {
     # However, copying a whole-genome object in a typical human will
     # waste 2-3 Gb of RAM, and if multi-threading is used, this
     # duplicated RAM will also be multiplied by the number of cores
@@ -160,7 +160,7 @@ make_summary_scan2 <- function(object, preserve.object=TRUE, quiet=FALSE) {
     # which can change the @gatk table if preserve.object=FALSE.
     gatk.summary <- summarize_gatk(object, quiet=quiet)
 
-    summary.object <- new("summary.SCAN2",
+    summary.object <- new("summary.scantk",
         package.version=object@package.version,
         pipeline.version=object@pipeline.version,
         config=object@config,
@@ -197,14 +197,14 @@ make_summary_scan2 <- function(object, preserve.object=TRUE, quiet=FALSE) {
     summary.object
 }
 
-setValidity("summary.SCAN2", function(object) {
+setValidity("summary.scantk", function(object) {
     return(TRUE)
 })
 
-#' @rdname summary.SCAN2-class
-setMethod("show", "summary.SCAN2", function(object) {
+#' @rdname summary.scantk-class
+setMethod("show", "summary.scantk", function(object) {
     cat("#", is(object)[[1]], "\n")
-    cat("# r-scan2 package version:", object@package.version, "\n")
+    cat("# r-scantk package version:", object@package.version, "\n")
     cat(paste0("# SCAN2 pipeline version: ", object@pipeline.version['version'],
         ", buildnum: ", object@pipeline.version['buildnum'],
         ", githash: ", object@pipeline.version['githash'], '\n'))
@@ -244,11 +244,11 @@ setMethod("show", "summary.SCAN2", function(object) {
 #' large tables this way, so use `decompress_dt()` to read them, e.g.
 #' `decompress_dt(s@gatk)`.
 #'
-#' Compression uses [qs2::qs_serialize()]. Summaries made by scan2 before
+#' Compression uses [qs2::qs_serialize()]. Summaries made by scantk before
 #' 2.0 were compressed with the `qs` package, which was archived on CRAN.
 #' `decompress_dt()` recognizes these by their header and reads them with
 #' `qs` if it is installed; otherwise it stops and suggests installing `qs`
-#' or re-creating the summary from the full SCAN2 object.
+#' or re-creating the summary from the full scantk object.
 #'
 #' Both functions return their input unchanged if it is already in the
 #' target form (a raw vector for `compress_dt()`, a data.table for
@@ -268,7 +268,7 @@ setMethod("show", "summary.SCAN2", function(object) {
 #' class(r)
 #' all.equal(decompress_dt(r), dt)
 #'
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' decompress_dt(s@gatk)[1:3, .(chr, pos, refnt, altnt, muttype)]
 compress_dt <- function(x) {
     if (is.raw(x))
@@ -292,11 +292,11 @@ decompress_dt <- function(x) {
 
     if (is_qs_legacy(x)) {
         if (!has_qs())
-            stop(paste("this summary object was made by scan2 < 2.0 and is compressed",
+            stop(paste("this summary object was made by scantk < 2.0 and is compressed",
                 "with the 'qs' package, which is not installed (qs was archived on CRAN).",
                 "Either install qs (e.g., conda install -c conda-forge r-qs) or re-create the",
-                "summary from the full SCAN2 object with SCAN2's scripts/summarize_object.R",
-                "(which calls make_summary_scan2())."))
+                "summary from the full scantk object with SCAN2's scripts/summarize_object.R",
+                "(which calls make_summary_scantk())."))
         return(qs::qdeserialize(x))
     }
 
@@ -305,13 +305,13 @@ decompress_dt <- function(x) {
 
 #' Load saved summary objects
 #'
-#' Loads [summary.SCAN2][summary.SCAN2-class] objects saved with [save()]
+#' Loads [summary.scantk][summary.scantk-class] objects saved with [save()]
 #' in `.rda` files, one per file.
 #'
 #' Each file must contain exactly one object. Files whose object is not a
-#' `summary.SCAN2` are skipped with a warning. With `paths` missing, every
+#' `summary.scantk` are skipped with a warning. With `paths` missing, every
 #' `.rda` file in the working directory is loaded: this is slow if some of
-#' them hold large objects such as full SCAN2 objects.
+#' them hold large objects such as full scantk objects.
 #'
 #' @param paths Paths to `.rda` files. If missing, all files in the working
 #'   directory whose names end in `.rda`.
@@ -324,7 +324,7 @@ decompress_dt <- function(x) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' f <- tempfile(fileext=".rda")
 #' save(s, file=f)
 #' s2 <- load_summary(f, quiet=TRUE)
@@ -338,9 +338,9 @@ load_summary <- function(paths, quiet=FALSE) {
     ret <- lapply(paths, function (path) {
         if (!quiet)
             print(path)
-        smry <- get(load(path))
-        if (!is(smry, 'summary.SCAN2')) {
-            warning(paste0("got non-summary.SCAN2 object at path '", path, "'.  ignoring."))
+        smry <- from_scan2(get(load(path)))  # also summaries saved by scan2 < 3.0
+        if (!is(smry, 'summary.scantk')) {
+            warning(paste0("got non-summary.scantk object at path '", path, "'.  ignoring."))
             return(NA)
         } else {
             return(smry)
@@ -379,7 +379,7 @@ load_summary <- function(paths, quiet=FALSE) {
 #' `quantize_raw2()` stores each value as two bytes, low byte first, so its
 #' result is twice as long as `x`: it cannot be a column of the same
 #' data.table as `x`. `unquantize_raw2()` is slow, but much faster than
-#' loading a full SCAN2 object.
+#' loading a full scantk object.
 #'
 #' @param x For `quantize_raw1()` and `quantize_raw2()`, a numeric vector.
 #'   For the `unquantize` functions, the raw vector they returned.
@@ -456,7 +456,7 @@ unquantize_raw2 <- function(x, a=attr(x, 'a'), b=attr(x, 'b')) {
 #' The 1 kb spatial sensitivity profile and the table of germline training
 #' sites are the largest tables in a summary object. These functions shrink
 #' them more than 10-fold for storage in the `@spatial.sensitivity` slot of
-#' a [summary.SCAN2][summary.SCAN2-class] object, and restore them.
+#' a [summary.scantk][summary.scantk-class] object, and restore them.
 #'
 #' `compress_spatial_sens()` run-length encodes the chromosome column,
 #' compresses `start` and `end` with [compress_dt()] and quantizes the
@@ -469,7 +469,7 @@ unquantize_raw2 <- function(x, a=attr(x, 'a'), b=attr(x, 'b')) {
 #'
 #' @param tab For `compress_spatial_sens()`, a tile table with columns
 #'   `chr`, `start`, `end` and the six columns above (from
-#'   `@spatial.sensitivity$data` of a [SCAN2][SCAN2-class] object). For
+#'   `@spatial.sensitivity$data` of a [scantk][scantk-class] object). For
 #'   `compress_spatial_training()`, a site table with columns `chr`, `pos`,
 #'   `refnt`, `altnt`, `muttype`, `af`, `dp` and `training.pass`.
 #' @param q Quantizing function, [quantize_raw1()] or [quantize_raw2()].
@@ -483,14 +483,14 @@ unquantize_raw2 <- function(x, a=attr(x, 'a'), b=attr(x, 'b')) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' sens <- decompress_spatial_sens(s@spatial.sensitivity$predicted.sensitivity)
 #' sens[!is.na(pred.snv.maj)][1:3]
 #' training <- decompress_spatial_training(s@spatial.sensitivity$spatial.training)
 #' training[1:3]
 #'
-#' # Compress the full-resolution table of a SCAN2 object
-#' x <- example_scan2()
+#' # Compress the full-resolution table of a scantk object
+#' x <- example_scantk()
 #' tab <- x@spatial.sensitivity$data[, .(chr, start, end, gp.mu, gp.sd,
 #'     pred.snv.maj, pred.snv.min, pred.indel.maj, pred.indel.min)]
 #' comp <- compress_spatial_sens(tab)
@@ -586,7 +586,7 @@ decompress_spatial_training <- function(comptab) {
 #' d <- suppressWarnings(approxify_to_density(a))
 #' plot(d, type="l", xlab="Allele fraction", ylab="Density")
 #'
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' summary(unapproxify(s@ab.distn$training.sites$af))
 approxify <- function(x, n.digits=3) {
     table(round(x, n.digits))
@@ -651,11 +651,11 @@ filter_gatk_and_nearby_hets <- function(object, flank=2500, quiet=FALSE) {
     compress_dt(ret)
 }
 
-#' Summarize one part of a SCAN2 object
+#' Summarize one part of a scantk object
 #'
-#' The parts of [make_summary_scan2()]: each function summarizes one part of
-#' a [SCAN2][SCAN2-class] object into the corresponding slot of the
-#' [summary.SCAN2][summary.SCAN2-class] object. They are rarely called
+#' The parts of [make_summary_scantk()]: each function summarizes one part of
+#' a [scantk][scantk-class] object into the corresponding slot of the
+#' [summary.scantk][summary.scantk-class] object. They are rarely called
 #' directly.
 #'
 #' | Function | Summary slot | Contents |
@@ -680,7 +680,7 @@ filter_gatk_and_nearby_hets <- function(object, flank=2500, quiet=FALSE) {
 #' report, computed with ~50,000 variable-width bins genome-wide (the "50k"
 #' bins of Baslan et al.).
 #'
-#' @param object A [SCAN2][SCAN2-class] object.
+#' @param object A [scantk][scantk-class] object.
 #' @param quiet If `TRUE`, print no progress messages.
 #' @param flank Distance in bp around each kept somatic site within which
 #'   germline training sites are kept.
@@ -694,7 +694,7 @@ filter_gatk_and_nearby_hets <- function(object, flank=2500, quiet=FALSE) {
 #' @keywords internal
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' g <- summarize_gatk(x, quiet=TRUE)
 #' g$gatk.info
 #' dim(decompress_dt(g$filtered.gatk))
@@ -917,13 +917,13 @@ summarize_mutsig_rescue <- function(object, quiet=FALSE) {
 
 #' Summarize calls and burden over a grid of calling parameters
 #'
-#' Records the calls and mutation burden of a [SCAN2][SCAN2-class] object,
+#' Records the calls and mutation burden of a [scantk][scantk-class] object,
 #' and recomputes them for every combination of a grid of static filter
 #' parameters and target FDRs. This shows whether the chosen target FDR is
 #' good and whether the burden estimate is stable, and whether requiring no
 #' alt reads in the bulk limits somatic discovery. It fills the
 #' `call.mutations.and.mutburden` slot of a
-#' [summary.SCAN2][summary.SCAN2-class] object.
+#' [summary.scantk][summary.scantk-class] object.
 #'
 #' For each combination of `params.to.test`, the static filter parameters
 #' of both SNVs and indels are changed by [update_static_filter_params()],
@@ -945,7 +945,7 @@ summarize_mutsig_rescue <- function(object, quiet=FALSE) {
 #' `object` is made, which takes 2-3 times the memory of the object.
 #' Progress is reported with progressr, if handlers are set.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with called mutations.
+#' @param object A [scantk][scantk-class] object with called mutations.
 #' @param params.to.test Named list of static filter parameters (names as
 #'   in [parse_static_filter_params()]) and the values to try. All
 #'   combinations are tested.
@@ -964,7 +964,7 @@ summarize_mutsig_rescue <- function(object, quiet=FALSE) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' # A small grid; the tiny example data give NA burdens with warnings
 #' r <- suppressWarnings(summarize_call_mutations_and_mutburden(x,
 #'     params.to.test=list(min.sc.dp=6, max.bulk.alt=0:1),

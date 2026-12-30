@@ -54,7 +54,7 @@ sites of the single cell in the tile and its windows, widened by 100 kb
 (or by more, up to 100 Mb, until there are at least two); tiles without
 training sites are skipped. Each chromosome's training sites are read
 once from the integrated table, and the AB model is evaluated at the
-window midpoints with \code{scan2.threads} threads (else as many as the
+window midpoints with \code{scantk.threads} threads (else as many as the
 \code{\link[future:plan]{future::plan()}} has workers).
 
 Spatial sensitivity applies only to VAF-based calls, not to signature
@@ -62,7 +62,7 @@ rescue.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

@@ -13,7 +13,7 @@ vary_target_fdr(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with called mutations.}
+\item{object}{A \link[=scantk-class]{scantk} object with called mutations.}
 
 \item{target.fdrs}{Target FDRs to try.}
 
@@ -32,7 +32,7 @@ with one block per target FDR (in increasing order) and a first column
 }
 \description{
 Recalls mutations and recomputes the mutation burden of a
-\link[=SCAN2-class]{SCAN2} object at several target FDRs and collects the
+\link[=scantk-class]{scantk} object at several target FDRs and collects the
 results. Use it to see how \code{--target-fdr} would change the calls and
 burden. Only the summaries are kept, since storing a full object per
 value is not feasible.
@@ -48,11 +48,11 @@ The object is not changed.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 v <- vary_target_fdr(x, target.fdrs=c(0.05, 0.1), progress=FALSE)
 v$metrics[, .(target.fdr, muttype, n.pass, burden)]
 }

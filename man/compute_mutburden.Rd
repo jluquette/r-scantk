@@ -2,13 +2,13 @@
 % Please edit documentation in R/mutburden.R
 \name{compute_mutburden}
 \alias{compute_mutburden}
-\alias{compute_mutburden,SCAN2-method}
+\alias{compute_mutburden,scantk-method}
 \alias{compute_mutburden_helper}
 \title{Extrapolate genome-wide somatic mutation burdens}
 \usage{
 compute_mutburden(object, dna.content.gbp = get_gbp_by_genome(object))
 
-\S4method{compute_mutburden}{SCAN2}(object, dna.content.gbp = get_gbp_by_genome(object))
+\S4method{compute_mutburden}{scantk}(object, dna.content.gbp = get_gbp_by_genome(object))
 
 compute_mutburden_helper(
   germline,
@@ -20,7 +20,7 @@ compute_mutburden_helper(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object on which \code{\link[=call_mutations]{call_mutations()}}
+\item{object}{A \link[=scantk-class]{scantk} object on which \code{\link[=call_mutations]{call_mutations()}}
 and \code{\link[=digest_depth_profile]{digest_depth_profile()}} have been run.}
 
 \item{dna.content.gbp}{DNA content to extrapolate to, in billions of base
@@ -107,7 +107,7 @@ filters allow clonal mutations (\code{max.bulk.alt > 0}, or \code{max.bulk.af} o
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \section{Warning}{
@@ -123,7 +123,7 @@ analyses. When changing the depth filters, check the \code{callable.sens} and
 }
 
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 # The tiny example has only 56 resampled germline sites, too few for an
 # estimate: the burdens are NA and compute_mutburden() warns.
 x <- suppressWarnings(compute_mutburden(x))
@@ -141,8 +141,7 @@ compute_mutburden_helper(germ, som, sfp, dptab, copy.number=2, dna.content.gbp=5
 \seealso{
 \code{\link[=mutburden]{mutburden()}} to read the estimates.
 
-Other scan2 objects: building and pipeline steps:
-\code{\link{SCAN2-class}},
+Other scantk objects: building and pipeline steps:
 \code{\link[=add_ab_fits]{add_ab_fits()}},
 \code{\link[=add_binned_counts]{add_binned_counts()}},
 \code{\link[=add_cigar_data]{add_cigar_data()}},
@@ -158,12 +157,13 @@ Other scan2 objects: building and pipeline steps:
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}},
 \code{\link[=compute_static_filters]{compute_static_filters()}},
 \code{\link[=concat]{concat()}},
-\code{\link[=get_rscan2_version]{get_rscan2_version()}},
+\code{\link[=get_rscantk_version]{get_rscantk_version()}},
 \code{\link[=make_scan]{make_scan()}},
 \code{\link[=parse_static_filter_params]{parse_static_filter_params()}},
 \code{\link[=read_and_annotate_integrated_table]{read_and_annotate_integrated_table()}},
 \code{\link[=read_config]{read_config()}},
 \code{\link[=read_integrated_table]{read_integrated_table()}},
+\code{\link{scantk-class}},
 \code{\link[=update_static_filter_params]{update_static_filter_params()}}
 }
-\concept{scan2 objects: building and pipeline steps}
+\concept{scantk objects: building and pipeline steps}

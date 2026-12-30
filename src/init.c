@@ -1,4 +1,4 @@
-/* Registers scan2's native routines with R, so .Call finds them directly
+/* Registers scantk's native routines with R, so .Call finds them directly
  * and does not search every loaded library for a matching symbol. */
 #include <R.h>
 #include <Rinternals.h>
@@ -36,7 +36,7 @@ static const R_CallMethodDef CallEntries[] = {
 
 extern void scantk_r_init(void);
 
-void R_init_scan2(DllInfo *dll) {
+void R_init_scantk(DllInfo *dll) {
     scantk_r_init();
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);

@@ -2,26 +2,26 @@
 % Please edit documentation in R/plotting.R
 \name{plot_ab_distn}
 \alias{plot_ab_distn}
-\alias{plot_ab_distn,SCAN2-method}
-\alias{plot_ab_distn,summary.SCAN2-method}
+\alias{plot_ab_distn,scantk-method}
+\alias{plot_ab_distn,summary.scantk-method}
 \alias{plot_ab_distn,list-method}
 \alias{helper_plot_ab_distn}
 \title{Plot the allele balance distribution}
 \usage{
 plot_ab_distn(x, type = c("af", "ab"), ...)
 
-\S4method{plot_ab_distn}{SCAN2}(x, type = c("af", "ab"), ...)
+\S4method{plot_ab_distn}{scantk}(x, type = c("af", "ab"), ...)
 
-\S4method{plot_ab_distn}{summary.SCAN2}(x, type = c("af", "ab"), ...)
+\S4method{plot_ab_distn}{summary.scantk}(x, type = c("af", "ab"), ...)
 
 \S4method{plot_ab_distn}{list}(x, type = c("af", "ab"), ...)
 
 helper_plot_ab_distn(abmat, ...)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects.}
 
 \item{type}{\code{"af"} for observed VAF or \code{"ab"} for the allele balance
 estimate.}
@@ -49,11 +49,11 @@ weights; this is expected.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_ab_distn(s)
 plot_ab_distn(list(s, s), type="ab", col=1:2)
 }

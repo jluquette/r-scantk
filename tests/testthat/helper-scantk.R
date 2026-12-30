@@ -1,11 +1,11 @@
-# Shared helpers for the scan2 test suite.
+# Shared helpers for the scantk test suite.
 #
 # Environment variables:
-#   SCAN2_TEST_CORES   number of future workers for pipeline runs
+#   SCANTK_TEST_CORES   number of future workers for pipeline runs
 #                      (default: all available cores but one)
-#   SCAN2_TEST_CHR22   set to "true" to also run the legacy_chr22 tests
+#   SCANTK_TEST_CHR22   set to "true" to also run the legacy_chr22 tests
 #                      (about 2 minutes on 10 cores)
-#   SCAN2_TEST_REBUILD set to "true" to also test integrated table building
+#   SCANTK_TEST_REBUILD set to "true" to also test integrated table building
 #                      (on in CI)
 
 # The legacy statistics lysis.fdr, mda.fdr and abc.pv depend on the platform:
@@ -25,15 +25,15 @@ skip_if_covr <- function()
 env_true <- function(var) identical(tolower(Sys.getenv(var)), "true")
 
 skip_if_no_rebuild <- function()
-    testthat::skip_if_not(env_true("SCAN2_TEST_REBUILD"),
-        "integrated table building is tested only when SCAN2_TEST_REBUILD=true")
+    testthat::skip_if_not(env_true("SCANTK_TEST_REBUILD"),
+        "integrated table building is tested only when SCANTK_TEST_REBUILD=true")
 
 skip_if_no_chr22 <- function()
-    testthat::skip_if_not(env_true("SCAN2_TEST_CHR22"),
-        "legacy_chr22 tests run only when SCAN2_TEST_CHR22=true")
+    testthat::skip_if_not(env_true("SCANTK_TEST_CHR22"),
+        "legacy_chr22 tests run only when SCANTK_TEST_CHR22=true")
 
 test_cores <- function()
-    as.integer(Sys.getenv("SCAN2_TEST_CORES",
+    as.integer(Sys.getenv("SCANTK_TEST_CORES",
         max(1L, as.integer(parallelly::availableCores()) - 1L)))
 
 # Warnings that the legacy test sets always produce (the last two
@@ -52,12 +52,12 @@ expected_warning <- function(w) {
 # test session and is shared by all test files. By default the prebuilt
 # integrated tables in inst/extdata are used (legacy and production mode each
 # have one); rebuild=TRUE builds the table from the raw test data.
-.scan2_test_runs <- new.env(parent=emptyenv())
+.scantk_test_runs <- new.env(parent=emptyenv())
 
 run_testpipe <- function(test.data, legacy, rebuild=FALSE) {
     key <- paste(test.data, if (legacy) "legacy" else "production",
         if (rebuild) "rebuild" else "prebuilt", sep="_")
-    if (is.null(.scan2_test_runs[[key]])) {
+    if (is.null(.scantk_test_runs[[key]])) {
         old.plan <- future::plan()
         on.exit(future::plan(old.plan), add=TRUE)
         t0 <- proc.time()[["elapsed"]]
@@ -69,16 +69,16 @@ run_testpipe <- function(test.data, legacy, rebuild=FALSE) {
         # Written to stderr, so it shows in the test log without being captured above.
         cat(sprintf("\n[timing] %s: %.1f min on %d workers\n", key,
             (proc.time()[["elapsed"]] - t0)/60, test_cores()), file=stderr())
-        .scan2_test_runs[[key]] <- x
+        .scantk_test_runs[[key]] <- x
     }
-    .scan2_test_runs[[key]]
+    .scantk_test_runs[[key]]
 }
 
 baseline_path <- function(test.data, legacy)
     testthat::test_path("baselines",
         paste0(test.data, "_", if (legacy) "legacy" else "production", ".rds"))
 
-# The whole SCAN2 object is compared, except the package version string.
+# The whole scantk object is compared, except the package version string.
 strip_for_baseline <- function(x) {
     x@package.version <- "baseline"
     x
@@ -106,13 +106,13 @@ comparable_slot <- function(x, s) {
 }
 
 
-# Downstream outputs: what users get from a finished SCAN2 object. Recorded
+# Downstream outputs: what users get from a finished scantk object. Recorded
 # in the "downstream" baselines (production mode) next to the whole-object
 # baselines, so Phase 11 changes are checked against everything a user sees,
 # not only the pipeline's object.
 
 # Accessor calls, each with every value of its enumerated arguments. Each
-# runs on the SCAN2 object and on its summary; an error is part of the
+# runs on the scantk object and on its summary; an error is part of the
 # recorded behavior, so its message is kept in place of the value. Each runs
 # with the seed fixed (see downstream_outputs()). shared()
 # compares samples, so it has only a method for lists and is not called here.
@@ -145,15 +145,15 @@ accessor_calls <- function() {
     calls
 }
 
-# On a full SCAN2 object, dat() and training() return subsets of @gatk, whose
+# On a full scantk object, dat() and training() return subsets of @gatk, whose
 # values the whole-object baselines already hold; for those only the selection
 # (columns and the keys of the rows) is recorded.
 run_accessors <- function(x) {
     calls <- accessor_calls()
-    selection.only <- methods::is(x, "SCAN2")
+    selection.only <- methods::is(x, "scantk")
     stats::setNames(lapply(names(calls), function(nm) {
         fname <- sub("\\|.*", "", nm)
-        v <- withr::with_seed(1, tryCatch(suppressWarnings(do.call(getExportedValue("scan2", fname), c(list(x), calls[[nm]]))),
+        v <- withr::with_seed(1, tryCatch(suppressWarnings(do.call(getExportedValue("scantk", fname), c(list(x), calls[[nm]]))),
             error=function(e) structure(conditionMessage(e), class="recorded_error")))
         if (selection.only && fname %in% c("dat", "training") && data.table::is.data.table(v))
             v <- list(columns=colnames(v), rows=v[, .(chr, pos, refnt, altnt)])
@@ -164,7 +164,7 @@ run_accessors <- function(x) {
 # Raw vectors in a summary are compressed data.tables; compare their contents
 # so a change of compression library is not a difference.
 decompress_all <- function(x) {
-    if (is.raw(x)) return(scan2::decompress_dt(x))
+    if (is.raw(x)) return(scantk::decompress_dt(x))
     if (is.list(x) && !is.data.frame(x) && length(x)) x[] <- lapply(x, decompress_all)
     x
 }
@@ -180,13 +180,13 @@ comparable_summary <- function(s) {
 # enough for the test suite (about 3 s on legacy_tiny). Fitting is
 # seeded and gives identical results with any number of workers.
 ab_fits_for_test <- function(test.data) {
-    f <- function(...) system.file("extdata", paste0(test.data, "_", ...), package="scan2")
+    f <- function(...) system.file("extdata", paste0(test.data, "_", ...), package="scantk")
     cfg <- yaml::read_yaml(f("config.yaml"))
     cfg$mimic_legacy <- FALSE
     cf <- tempfile(fileext=".yaml")
     yaml::write_yaml(cfg, cf)
-    obj <- scan2::make_scan(config.path=cf, single.cell="h25")
-    utils::capture.output(fits <- suppressWarnings(scan2::compute_ab_fits(obj,
+    obj <- scantk::make_scan(config.path=cf, single.cell="h25")
+    utils::capture.output(fits <- suppressWarnings(scantk::compute_ab_fits(obj,
         path=f("production_integrated_table.tab.gz"),
         chroms=if (test.data == "hg38_tiny") "chr22" else "22", n.cores=1,
         logp.samples.per.step=1000, refine.n.steps=2, refine.top.n=10, n.tiles=20,
@@ -194,23 +194,23 @@ ab_fits_for_test <- function(test.data) {
     fits
 }
 
-.scan2_downstream <- new.env(parent=emptyenv())
+.scantk_downstream <- new.env(parent=emptyenv())
 
 downstream_outputs <- function(test.data) {
-    if (is.null(.scan2_downstream[[test.data]])) {
+    if (is.null(.scantk_downstream[[test.data]])) {
         x <- run_testpipe(test.data, legacy=FALSE)
         # summary() and abmodel_cov(type="neighbor.corrected") simulate with
         # the global RNG, unseeded (approx_abmodel_covariance(); bug list), so
         # the seed is fixed here.
         utils::capture.output(s <- withr::with_seed(1, suppressWarnings(summary(x))))
-        .scan2_downstream[[test.data]] <- list(
+        .scantk_downstream[[test.data]] <- list(
             summary=comparable_summary(s),
-            vcf=suppressWarnings(scan2::write_vcf(x, file=NULL)),
+            vcf=suppressWarnings(scantk::write_vcf(x, file=NULL)),
             accessors.object=run_accessors(x),
             accessors.summary=run_accessors(s),
             ab.fits=ab_fits_for_test(test.data))
     }
-    .scan2_downstream[[test.data]]
+    .scantk_downstream[[test.data]]
 }
 
 downstream_baseline_path <- function(test.data)

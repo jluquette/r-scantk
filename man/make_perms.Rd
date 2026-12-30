@@ -71,13 +71,13 @@ memory is about 4 GB for n.sample=1e7 or k=1/5.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 \dontrun{
 # Permutation generation was removed: this now stops with an error
-snvs <- passing(example_scan2(), muttype="snv")
+snvs <- passing(example_scantk(), muttype="snv")
 p <- make_perms(muts=snvs, genome.file="hs37d5.genome", genome.string="hs37d5",
     callable="callable_regions.bed", seed.base=1, muttype="snv",
     n.sample=1e6, k=1/50, desired.perms=100)

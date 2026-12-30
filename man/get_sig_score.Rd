@@ -37,11 +37,11 @@ above 0, the channel is more likely artifact; below 0, more likely true.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-utils::data(snv.artifact.signature.v3, package="scan2")
+utils::data(snv.artifact.signature.v3, package="scantk")
 art <- snv.artifact.signature.v3
 flat <- as_spectrum(sbs96(levels(sbs96(character(0)))))
 set.seed(1)

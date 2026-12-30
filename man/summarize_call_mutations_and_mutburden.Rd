@@ -17,7 +17,7 @@ summarize_call_mutations_and_mutburden(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with called mutations.}
+\item{object}{A \link[=scantk-class]{scantk} object with called mutations.}
 
 \item{params.to.test}{Named list of static filter parameters (names as
 in \code{\link[=parse_static_filter_params]{parse_static_filter_params()}}) and the values to try. All
@@ -40,13 +40,13 @@ all combinations, with the tested parameters as the first columns.
 Otherwise these elements are \code{NULL}.
 }
 \description{
-Records the calls and mutation burden of a \link[=SCAN2-class]{SCAN2} object,
+Records the calls and mutation burden of a \link[=scantk-class]{scantk} object,
 and recomputes them for every combination of a grid of static filter
 parameters and target FDRs. This shows whether the chosen target FDR is
 good and whether the burden estimate is stable, and whether requiring no
 alt reads in the bulk limits somatic discovery. It fills the
 \code{call.mutations.and.mutburden} slot of a
-\link[=summary.SCAN2-class]{summary.SCAN2} object.
+\link[=summary.scantk-class]{summary.scantk} object.
 }
 \details{
 For each combination of \code{params.to.test}, the static filter parameters
@@ -71,11 +71,11 @@ Progress is reported with progressr, if handlers are set.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 # A small grid; the tiny example data give NA burdens with warnings
 r <- suppressWarnings(summarize_call_mutations_and_mutburden(x,
     params.to.test=list(min.sc.dp=6, max.bulk.alt=0:1),
@@ -90,7 +90,7 @@ Other summary objects:
 \code{\link[=filter_gatk_potentially_shared]{filter_gatk_potentially_shared()}},
 \code{\link[=load_summary]{load_summary()}},
 \code{\link[=quantize_raw1]{quantize_raw1()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}

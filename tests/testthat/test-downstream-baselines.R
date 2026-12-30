@@ -1,8 +1,8 @@
-# Comparison of what users get from a finished SCAN2 object (production mode)
+# Comparison of what users get from a finished scantk object (production mode)
 # with a recorded baseline: the summary object, write_vcf()'s table, every
 # accessor on the object and on its summary (with each value of its
 # enumerated arguments; errors are recorded too), and AB model fits for one
-# chromosome. See helper-scan2.R. Recorded on x86-64 by
+# chromosome. See helper-scantk.R. Recorded on x86-64 by
 # data-raw/test_baselines/record_test_baselines.R; exact on the recording
 # platform, testthat's default tolerance elsewhere.
 #

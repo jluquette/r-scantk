@@ -33,7 +33,7 @@ genome's Seqinfo. \code{seqinfo} is not used.}
 
 \item{quiet}{If \code{FALSE}, report each attempt.}
 
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with its \code{gatk} table.}
+\item{object}{A \link[=scantk-class]{scantk} object with its \code{gatk} table.}
 }
 \value{
 A \link[data.table:data.table]{data.table::data.table} of training SNPs (SNVs with
@@ -46,7 +46,7 @@ sites at all.
 }
 \description{
 Returns the germline training SNPs that \code{\link[=compute_ab_estimates]{compute_ab_estimates()}} uses to
-estimate allele balance at the sites of a \link[=SCAN2-class]{SCAN2} object.
+estimate allele balance at the sites of a \link[=scantk-class]{scantk} object.
 For an object covering a chunk of the genome (\code{region} given), SNPs
 around the chunk are read from the integrated table so that sites near
 the chunk's edges have training SNPs on both sides.
@@ -63,14 +63,14 @@ chromosomes) have no training SNPs that close.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 nrow(get_training_sites_for_abmodel(x, region=NULL))
 if (nzchar(Sys.which("tabix"))) {
-    path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+    path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30500000, 30600000),
         seqinfo=x@genome.seqinfo)
     hsnps <- get_training_sites_for_abmodel_by_range(region, path,

@@ -2,15 +2,15 @@
 % Please edit documentation in R/accessors.R
 \name{dat}
 \alias{dat}
-\alias{dat,SCAN2-method}
-\alias{dat,summary.SCAN2-method}
+\alias{dat,scantk-method}
+\alias{dat,summary.scantk-method}
 \alias{dat,list-method}
 \alias{helper_dat}
 \title{Table of all candidate sites and their metrics}
 \usage{
-\S4method{dat}{SCAN2}(object, type = c("filtered", "shared"), add.sample.column = TRUE)
+\S4method{dat}{scantk}(object, type = c("filtered", "shared"), add.sample.column = TRUE)
 
-\S4method{dat}{summary.SCAN2}(object, type = c("filtered", "shared"), add.sample.column = TRUE)
+\S4method{dat}{summary.scantk}(object, type = c("filtered", "shared"), add.sample.column = TRUE)
 
 \S4method{dat}{list}(object, type = c("filtered", "shared"), add.sample.column = TRUE)
 
@@ -22,8 +22,8 @@ helper_dat(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list of
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list of
 either.}
 
 \item{type}{\code{"filtered"} for all columns, or \code{"shared"} for the reduced
@@ -42,13 +42,13 @@ that filters the table first turns it off. Not used with
 A data.table with one row per site.
 }
 \description{
-Returns the main table of a SCAN2 object: one row per site, with the read
+Returns the main table of a scantk object: one row per site, with the read
 counts, allele balance estimates, filter results and call status used to
 call mutations. Use it to look at any site, not only the calls.
 }
 \details{
-For a \link[=SCAN2-class]{SCAN2} object this is the whole \verb{@gatk} table, and
-\code{type="filtered"} changes nothing. A \link[=summary.SCAN2-class]{summary.SCAN2}
+For a \link[=scantk-class]{scantk} object this is the whole \verb{@gatk} table, and
+\code{type="filtered"} changes nothing. A \link[=summary.scantk-class]{summary.scantk}
 object keeps only a subset of sites, compressed, and \code{dat()}
 decompresses it, which takes a moment.
 
@@ -63,26 +63,26 @@ Before version 2.0 this accessor was called \code{data()}. It was renamed
 because that name masked \code{\link[utils:data]{utils::data()}}.
 
 For a list, the tables of all cells are stacked; the \code{sample} column
-tells them apart. With full SCAN2 objects this table is very large.
+tells them apart. With full scantk objects this table is very large.
 
 \code{helper_dat()} does the column selection on a plain table.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 d <- dat(x)
 dim(d)
 head(d[, .(sample, chr, pos, refnt, altnt, muttype, af, dp, pass)])
 
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 head(dat(s, type="shared"))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -92,6 +92,7 @@ Other scan2 object data access:
 \code{\link[=config]{config()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -106,4 +107,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

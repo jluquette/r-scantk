@@ -53,7 +53,7 @@ germ <- function(dp) dt(dp=dp, bulk.dp=20L, training.pass=rep(c(TRUE, FALSE), le
 som <- function() dt(dp=c(5L, 15L, 25L), pass=c(TRUE, TRUE, FALSE))
 sfp <- list(min.bulk.dp=11, max.bulk.alt=0, max.bulk.af=1, max.bulk.binom.prob=1)
 dptab <- matrix(1, nrow=101, ncol=101)
-helper <- function(g, s=som(), p=sfp) scan2:::compute_mutburden_helper(g, s, p, dptab, copy.number=2, dna.content.gbp=3)
+helper <- function(g, s=som(), p=sfp) scantk:::compute_mutburden_helper(g, s, p, dptab, copy.number=2, dna.content.gbp=3)
 
 test_that("compute_mutburden_helper() needs at least 100 germline sites", {
     expect_warning(r <- helper(germ(rep(10L, 50))), "only 50 resampled germline sites were detected")

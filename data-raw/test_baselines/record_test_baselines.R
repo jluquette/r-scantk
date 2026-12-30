@@ -1,7 +1,7 @@
 # Records the baselines compared by tests/testthat/test-baselines.R.
 #
 # Run from the package root, with the package installed, on x86-64 (the
-# legacy FDRs differ on arm64; see tests/testthat/helper-scan2.R):
+# legacy FDRs differ on arm64; see tests/testthat/helper-scantk.R):
 #
 #   Rscript data-raw/test_baselines/record_test_baselines.R [legacy_tiny|legacy_chr22|hg38_tiny|all] [downstream]
 #
@@ -18,8 +18,8 @@ test.sets <- if (which == "all") c("legacy_tiny", "legacy_chr22", "hg38_tiny") e
 if (!identical(R.version$arch, "x86_64"))
     stop("record baselines on x86-64 only")
 
-library(scan2)
-source(file.path("tests", "testthat", "helper-scan2.R"))   # test_platform(), downstream_outputs()
+library(scantk)
+source(file.path("tests", "testthat", "helper-scantk.R"))   # test_platform(), downstream_outputs()
 n.cores <- max(1L, as.integer(parallelly::availableCores()) - 1L)
 outdir <- file.path("tests", "testthat", "baselines")
 dir.create(outdir, showWarnings=FALSE, recursive=TRUE)
@@ -45,7 +45,7 @@ for (test.data in if (only.downstream) character(0) else test.sets) {
 
 # Downstream baselines (production mode only): summary, write_vcf() table,
 # accessors and AB model fits; compared by test-downstream-baselines.R.
-Sys.setenv(SCAN2_TEST_CORES=n.cores)
+Sys.setenv(SCANTK_TEST_CORES=n.cores)
 for (test.data in test.sets) {
     cat("Recording", test.data, "downstream outputs\n")
     x <- downstream_outputs(test.data)

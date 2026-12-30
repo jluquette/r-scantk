@@ -2,26 +2,26 @@
 % Please edit documentation in R/plotting.R
 \name{plot_abmodel_cov}
 \alias{plot_abmodel_cov}
-\alias{plot_abmodel_cov,SCAN2-method}
-\alias{plot_abmodel_cov,summary.SCAN2-method}
+\alias{plot_abmodel_cov,scantk-method}
+\alias{plot_abmodel_cov,summary.scantk-method}
 \alias{plot_abmodel_cov,list-method}
 \alias{helper_plot_abmodel_cov}
 \title{Plot allele balance correlation against distance}
 \usage{
 plot_abmodel_cov(x, ...)
 
-\S4method{plot_abmodel_cov}{SCAN2}(x, ...)
+\S4method{plot_abmodel_cov}{scantk}(x, ...)
 
-\S4method{plot_abmodel_cov}{summary.SCAN2}(x, ...)
+\S4method{plot_abmodel_cov}{summary.scantk}(x, ...)
 
 \S4method{plot_abmodel_cov}{list}(x, ...)
 
 helper_plot_abmodel_cov(approx, ...)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects.}
 
 \item{...}{Passed to \code{\link[graphics:plot]{graphics::plot()}} or, for a list, to
 \code{\link[graphics:matplot]{graphics::matplot()}}.}
@@ -43,7 +43,7 @@ For one object, three curves are drawn (see \code{\link[=abmodel_cov]{abmodel_co
 approximation from neighboring hSNPs, the same corrected, and the fitted
 model averaged over chromosomes (red). Dotted vertical lines mark 150 and
 300 bp. For a list of objects, only the fitted curve of each object is
-drawn, to avoid clutter. A full \link[=SCAN2-class]{SCAN2} object computes the
+drawn, to avoid clutter. A full \link[=scantk-class]{scantk} object computes the
 neighbor correlations on the fly, which takes several seconds; a summary
 stores them.
 
@@ -51,11 +51,11 @@ stores them.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_abmodel_cov(s)
 plot_abmodel_cov(list(s, s))
 }

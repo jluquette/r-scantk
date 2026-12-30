@@ -26,11 +26,11 @@ standard deviation). Needs a Matern kernel; the kernel is the fit's (see \code{\
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 fit <- data.frame(a=-2, b=500, c=0.7, d=20000, kernel="matern52")
 infer_gp_kalman(data.frame(pos=hsnps$pos[1:3] + 1), fit, hsnps)

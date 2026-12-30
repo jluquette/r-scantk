@@ -51,8 +51,8 @@ test_tol <- function(a, b, msg, tolerance=1e-6, verbose=FALSE) {
 #' Run the SCAN2 pipeline on a shipped test data set
 #'
 #' Runs the full SCAN2 analysis of single cell `h25` on one of the test data
-#' sets shipped with scan2 (or on a custom set) and returns the
-#' [SCAN2][SCAN2-class] object. Use it to check an installation, or with
+#' sets shipped with scantk (or on a custom set) and returns the
+#' [scantk][scantk-class] object. Use it to check an installation, or with
 #' [test_output()] to compare the results with the original SCAN-SNV calls.
 #'
 #' The steps are those of the pipeline: optionally rebuild the integrated
@@ -93,11 +93,11 @@ test_tol <- function(a, b, msg, tolerance=1e-6, verbose=FALSE) {
 #' @param report.mem Passed to [perfcheck()]: report memory use of each
 #'   step. Each report runs [gc()] twice, which more than doubles the runtime
 #'   on test data.
-#' @return A [SCAN2][SCAN2-class] object with the attributes
+#' @return A [scantk][scantk-class] object with the attributes
 #'   `testpipe.oldfiles`, `testpipe.legacy`, `testpipe.test.data` and
 #'   `testpipe.custom`, which [test_output()] reads. An error if
 #'   `test.data="legacy_custom"` and `custom` is `NULL`.
-#' @seealso [example_scan2()], which caches the `legacy_tiny` result for
+#' @seealso [example_scantk()], which caches the `legacy_tiny` result for
 #'   examples.
 #' @family testing
 #' @template ai-note
@@ -124,7 +124,7 @@ testpipe <- function(test.data=c('legacy_tiny', 'legacy_chr22', 'hg38_tiny', 'le
     # test parameters and files
     if (test.data != 'legacy_custom') {
         sc.sample <- 'h25'
-        fpath <- function(...) system.file('extdata', paste0(test.data, '_', ...), package='scan2')
+        fpath <- function(...) system.file('extdata', paste0(test.data, '_', ...), package='scantk')
     } else {
         sc.sample <- custom$sc.sample
         fpath <- function(...) file.path(custom$path, paste0(...))
@@ -229,7 +229,7 @@ testpipe <- function(test.data=c('legacy_tiny', 'legacy_chr22', 'hg38_tiny', 'le
 #' `TRUE`, because the current CIGAR counting (pysam) does not reproduce the
 #' legacy counts (samtools) exactly.
 #'
-#' @param pipeline.output A [SCAN2][SCAN2-class] object from [testpipe()].
+#' @param pipeline.output A [scantk][scantk-class] object from [testpipe()].
 #' @param test.data,custom,legacy The test set, custom file list and mode
 #'   used; read from the attributes [testpipe()] sets.
 #' @param old.files If `TRUE`, also compare CIGAR counts and scores (valid
@@ -267,7 +267,7 @@ test_output <- function(pipeline.output,
         if (test.data != 'legacy_custom') {
             legacy.rda <-
                 system.file('extdata', paste0(test.data, '_', mt, '_somatic_genotypes.rda'),
-                    package='scan2')
+                    package='scantk')
         } else {
             legacy.rda <- file.path(custom$path, paste0(mt, '_somatic_genotypes.rda'))
         }
@@ -396,13 +396,13 @@ test_output <- function(pipeline.output,
 }
 
 
-# Cache for example_scan2(): R CMD check runs all examples in one R session,
+# Cache for example_scantk(): R CMD check runs all examples in one R session,
 # so the ~40 s build happens once rather than once per help page.
 .example_cache <- new.env(parent=emptyenv())
 
-#' Small SCAN2 objects for examples
+#' Small scantk objects for examples
 #'
-#' Runs the full SCAN2 analysis on the tiny test data shipped with scan2
+#' Runs the full SCAN2 analysis on the tiny test data shipped with scantk
 #' (2 Mb of chromosome 22 from the legacy test set, hs37d5) and returns the
 #' result. Help page examples use it so that they run on real output.
 #'
@@ -412,19 +412,19 @@ test_output <- function(pipeline.output,
 #' from 2 Mb) are suppressed. The data are far too small for any scientific
 #' use.
 #'
-#' @param summary If `TRUE`, return the [summary.SCAN2][summary.SCAN2-class]
+#' @param summary If `TRUE`, return the [summary.scantk][summary.scantk-class]
 #'   of the object instead of the object.
-#' @return A [SCAN2][SCAN2-class] object, or its summary.
+#' @return A [scantk][scantk-class] object, or its summary.
 #' @seealso [testpipe()], which builds the same object and checks it.
 #' @family testing
 #' @template ai-note
 #' @export
 #' @examples
 #' \donttest{
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' x
 #' }
-example_scan2 <- function(summary=FALSE) {
+example_scantk <- function(summary=FALSE) {
     if (is.null(.example_cache$object)) {
         utils::capture.output(
             .example_cache$object <- suppressWarnings(

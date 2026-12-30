@@ -30,11 +30,11 @@ Sites with depth 0 or VAF 0 go in the first VAF bin, and depths above
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 estimate_fdr_priors(dp=c(0, 10, 40), af=c(0, 0.2, 0.5),
     prior.data=x@fdr.prior.data$snv)
 }

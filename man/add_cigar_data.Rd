@@ -2,15 +2,15 @@
 % Please edit documentation in R/cigar.R
 \name{add_cigar_data}
 \alias{add_cigar_data}
-\alias{add_cigar_data,SCAN2-method}
-\title{Add CIGAR operation counts to a SCAN2 object}
+\alias{add_cigar_data,scantk-method}
+\title{Add CIGAR operation counts to a scantk object}
 \usage{
 add_cigar_data(object, sc.cigars.path, bulk.cigars.path, quiet = FALSE)
 
-\S4method{add_cigar_data}{SCAN2}(object, sc.cigars.path, bulk.cigars.path, quiet = FALSE)
+\S4method{add_cigar_data}{scantk}(object, sc.cigars.path, bulk.cigars.path, quiet = FALSE)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with its \code{gatk} table.}
+\item{object}{A \link[=scantk-class]{scantk} object with its \code{gatk} table.}
 
 \item{sc.cigars.path, bulk.cigars.path}{Paths to the single cell and bulk
 CIGAR count tables (see \code{\link[=read_cigar_data]{read_cigar_data()}}).}
@@ -44,21 +44,20 @@ object share the new columns.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 if (nzchar(Sys.which("tabix"))) {
-    x <- example_scan2()
-    f <- function(name) system.file("extdata", name, package="scan2")
+    x <- example_scantk()
+    f <- function(name) system.file("extdata", name, package="scantk")
     x <- add_cigar_data(x, f("legacy_tiny_sc_combined_4_files_cigars.tab.gz"),
         f("legacy_tiny_bulk_combined_4_files_cigars.tab.gz"), quiet=TRUE)
     x@cigar.data
 }
 }
 \seealso{
-Other scan2 objects: building and pipeline steps:
-\code{\link{SCAN2-class}},
+Other scantk objects: building and pipeline steps:
 \code{\link[=add_ab_fits]{add_ab_fits()}},
 \code{\link[=add_binned_counts]{add_binned_counts()}},
 \code{\link[=add_depth_profile]{add_depth_profile()}},
@@ -74,12 +73,13 @@ Other scan2 objects: building and pipeline steps:
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}},
 \code{\link[=compute_static_filters]{compute_static_filters()}},
 \code{\link[=concat]{concat()}},
-\code{\link[=get_rscan2_version]{get_rscan2_version()}},
+\code{\link[=get_rscantk_version]{get_rscantk_version()}},
 \code{\link[=make_scan]{make_scan()}},
 \code{\link[=parse_static_filter_params]{parse_static_filter_params()}},
 \code{\link[=read_and_annotate_integrated_table]{read_and_annotate_integrated_table()}},
 \code{\link[=read_config]{read_config()}},
 \code{\link[=read_integrated_table]{read_integrated_table()}},
+\code{\link{scantk-class}},
 \code{\link[=update_static_filter_params]{update_static_filter_params()}}
 }
-\concept{scan2 objects: building and pipeline steps}
+\concept{scantk objects: building and pipeline steps}

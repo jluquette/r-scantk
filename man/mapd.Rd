@@ -2,23 +2,23 @@
 % Please edit documentation in R/accessors.R
 \name{mapd}
 \alias{mapd}
-\alias{mapd,SCAN2-method}
-\alias{mapd,summary.SCAN2-method}
+\alias{mapd,scantk-method}
+\alias{mapd,summary.scantk-method}
 \alias{mapd,list-method}
 \title{MAPD, a measure of amplification noise}
 \usage{
 mapd(x, type = c("curve", "canonical"))
 
-\S4method{mapd}{SCAN2}(x, type = c("curve", "canonical"))
+\S4method{mapd}{scantk}(x, type = c("curve", "canonical"))
 
-\S4method{mapd}{summary.SCAN2}(x, type = c("curve", "canonical"))
+\S4method{mapd}{summary.scantk}(x, type = c("curve", "canonical"))
 
 \S4method{mapd}{list}(x, type = c("curve", "canonical"))
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{type}{\code{"curve"} for MAPD by bin size or \code{"canonical"} for one
 number.}
@@ -43,23 +43,23 @@ binned counts 50-fold, corrects them for GC content with \code{\link[=gc_correct
 takes the MAPD of the GC-corrected ratios (see \code{\link[=compute_mapd]{compute_mapd()}}). The
 curve gives the MAPD at bin sizes that double from the smallest bins.
 
-For a \link[=SCAN2-class]{SCAN2} object the MAPDs are computed on the fly by
-\code{\link[=summarize_mapd]{summarize_mapd()}}; a \link[=summary.SCAN2-class]{summary.SCAN2} object stores
+For a \link[=scantk-class]{scantk} object the MAPDs are computed on the fly by
+\code{\link[=summarize_mapd]{summarize_mapd()}}; a \link[=summary.scantk-class]{summary.scantk} object stores
 them.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 mapd(s)
 mapd(s, type="canonical")
 mapd(list(s, s), type="canonical")
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -70,6 +70,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
 \code{\link[=mnv]{mnv()}},
@@ -83,4 +84,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

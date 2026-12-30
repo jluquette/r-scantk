@@ -2,17 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{mutsig}
 \alias{mutsig}
-\alias{mutsig,SCAN2-method}
-\alias{mutsig,summary.SCAN2-method}
+\alias{mutsig,scantk-method}
+\alias{mutsig,summary.scantk-method}
 \alias{mutsig,list-method}
 \alias{helper_mutsig}
 \title{Mutation spectrum of the somatic calls}
 \usage{
 mutsig(x, sigtype = c("sbs96", "id83"), eps = 0, fraction = FALSE)
 
-\S4method{mutsig}{SCAN2}(x, sigtype = c("sbs96", "id83"), eps = 0, fraction = FALSE)
+\S4method{mutsig}{scantk}(x, sigtype = c("sbs96", "id83"), eps = 0, fraction = FALSE)
 
-\S4method{mutsig}{summary.SCAN2}(x, sigtype = c("sbs96", "id83"), eps = 0, fraction = FALSE)
+\S4method{mutsig}{summary.scantk}(x, sigtype = c("sbs96", "id83"), eps = 0, fraction = FALSE)
 
 \S4method{mutsig}{list}(x, sigtype = c("sbs96", "id83"), eps = 0, fraction = FALSE)
 
@@ -25,9 +25,9 @@ helper_mutsig(
 )
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{sigtype}{\code{"sbs96"} for SNVs or \code{"id83"} for indels.}
 
@@ -66,11 +66,11 @@ counts (all 0) are returned even with \code{fraction=TRUE}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 head(mutsig(s))
 dim(mutsig(list(s, s), sigtype="id83"))
 
@@ -81,7 +81,7 @@ sp <- helper_mutsig(calls, single.cell="cell1", fraction=TRUE)
 sp[sp > 0, , drop=FALSE]
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -92,6 +92,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -105,4 +106,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

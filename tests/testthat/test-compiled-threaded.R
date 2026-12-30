@@ -4,7 +4,7 @@
 # any number of threads.
 
 gp_test_data <- function() {
-    x <- example_scan2()
+    x <- example_scantk()
     h <- x@gatk[training.site == TRUE & muttype == "snv"]
     fit <- x@ab.fits[unique(h$chr), , drop=FALSE]
     # training SNPs (leave-one-out), candidates, window midpoints (not whole
@@ -36,7 +36,7 @@ test_that("compiled infer_gp1 handles empty inputs as the R implementation does"
 })
 
 test_that("compiled compute_pvs_and_betas matches the R implementation exactly", {
-    x <- example_scan2()
+    x <- example_scantk()
     g <- x@gatk[!is.na(gp.mu)][seq(1, by=7, length.out=150)]
     mu <- match_ab(af=g$af, gp.mu=g$gp.mu)
     # plus a missing alt count, alt > dp, dp = 0, a missing gp.mu and
@@ -59,11 +59,11 @@ test_that("run_chunked_pipeline() threads as many as the future plan's workers",
     skip_if_not(parallelly::supportsMulticore(), 'multicore futures are not supported here')
     old.plan <- future::plan(future::multicore, workers=3)
     on.exit(future::plan(old.plan), add=TRUE)
-    withr::local_options(scan2.threads=NULL)
-    expect_identical(scan2:::scan2_threads(), 3L)
-    withr::local_options(scan2.threads=2L)   # the option wins
-    expect_identical(scan2:::scan2_threads(), 2L)
+    withr::local_options(scantk.threads=NULL)
+    expect_identical(scantk:::scantk_threads(), 3L)
+    withr::local_options(scantk.threads=2L)   # the option wins
+    expect_identical(scantk:::scantk_threads(), 2L)
     future::plan(future::sequential)
-    withr::local_options(scan2.threads=NULL)
-    expect_identical(scan2:::scan2_threads(), 1L)
+    withr::local_options(scantk.threads=NULL)
+    expect_identical(scantk:::scantk_threads(), 1L)
 })

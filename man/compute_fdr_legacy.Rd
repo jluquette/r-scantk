@@ -40,11 +40,11 @@ minimum are not returned. Sites run in parallel with
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 cand <- x@gatk[somatic.candidate == TRUE & muttype == "snv"][1:3]
 # Match the sign of gp.mu to the VAF, as the pipeline does
 gp.mu <- ifelse(cand$af < 0.5, -abs(cand$gp.mu), abs(cand$gp.mu))

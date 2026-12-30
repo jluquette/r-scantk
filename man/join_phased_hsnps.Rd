@@ -14,7 +14,7 @@ join_phased_hsnps(
 )
 }
 \arguments{
-\item{dummy.object}{A \link[=SCAN2-class]{SCAN2} object with the configuration
+\item{dummy.object}{A \link[=scantk-class]{scantk} object with the configuration
 loaded; only used for the default chunks.}
 
 \item{bulk.called.vcf}{Path to the tabix-indexed VCF of all sites called
@@ -51,12 +51,12 @@ phased VCF.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 \dontrun{
-# Needs the bulk VCF and a phased SNP VCF, not shipped with scan2
+# Needs the bulk VCF and a phased SNP VCF, not shipped with scantk
 dummy <- make_scan(config.path="config.yaml")
 phased <- join_phased_hsnps(dummy, bulk.called.vcf="bulk_called.vcf.gz",
     hsnps.vcf="phased_hsnps.vcf.gz")

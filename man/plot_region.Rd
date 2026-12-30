@@ -2,8 +2,8 @@
 % Please edit documentation in R/plotting.R
 \name{plot_region}
 \alias{plot_region}
-\alias{plot_region,SCAN2-method}
-\alias{plot_region,summary.SCAN2-method}
+\alias{plot_region,scantk-method}
+\alias{plot_region,summary.scantk-method}
 \alias{helper_plot_region}
 \title{Plot the allele balance model around a site}
 \usage{
@@ -20,7 +20,7 @@ plot_region(
   show.all.candidates = FALSE
 )
 
-\S4method{plot_region}{SCAN2}(
+\S4method{plot_region}{scantk}(
   object,
   site = NA,
   chrom = NA,
@@ -33,7 +33,7 @@ plot_region(
   show.all.candidates = FALSE
 )
 
-\S4method{plot_region}{summary.SCAN2}(
+\S4method{plot_region}{summary.scantk}(
   object,
   site = NA,
   chrom = NA,
@@ -61,8 +61,8 @@ helper_plot_region(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object.}
 
 \item{site}{Row number of the site in the object's raw GATK table. Give
 either \code{site} or both \code{chrom} and \code{position}.}
@@ -104,7 +104,7 @@ fits the local allele balance.
 \details{
 Choose the site either by \code{site}, a row number of the object's raw GATK
 table, or by \code{chrom} and \code{position}. Row numbers differ between a full
-\link[=SCAN2-class]{SCAN2} object and its \link[=summary.SCAN2-class]{summary.SCAN2},
+\link[=scantk-class]{scantk} object and its \link[=summary.scantk-class]{summary.scantk},
 so the same \code{site} is a different locus in each. The chosen site's row is
 printed.
 
@@ -133,21 +133,21 @@ object's AB model fits and some CPU time. With \code{recompute=FALSE} the AB
 stored at each site is used instead; each site is flipped on its own to
 match its VAF, so the curve can look jagged.
 
-The \code{summary.SCAN2} method uses 10 kb flanks by default, because a summary
+The \code{summary.scantk} method uses 10 kb flanks by default, because a summary
 keeps only sites near each candidate. \code{helper_plot_region()} does the
 work on a GATK table and AB fits.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 plot_region(x, site=1)
 plot_region(x, chrom="22", position=30008461, upstream=2e4, downstream=2e4)
 
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_region(s, site=1, recompute=FALSE)
 }
 \seealso{

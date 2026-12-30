@@ -1,6 +1,6 @@
 # ab/oldgrad.R TILES.tsv OUT.tsv: the pipeline's gradient method (scripts/abmodel_gradient_scatter.R): optim
 # L-BFGS-B with numerical derivatives, natural-scale b and d, parscale c(1, 1000, 1, 10000), 10 random starts.
-suppressMessages(library(scan2))
+suppressMessages(library(scantk))
 a <- commandArgs(TRUE)
 h <- data.table::fread(a[1])
 ctx <- abmodel_approx_ctx(x=h$pos, y=h$hap1, d=h$hap1 + h$hap2, hsnp.chunksize=100)

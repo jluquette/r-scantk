@@ -10,7 +10,7 @@ K_func(x, y, a, b, c, d)
 \item{x, y}{Positions (vectors are recycled).}
 
 \item{a, b, c, d}{Model parameters, as in the \code{ab.fits} slot of a
-\link[=SCAN2-class]{SCAN2} object.}
+\link[=scantk-class]{scantk} object.}
 }
 \value{
 A numeric vector of covariances.
@@ -27,11 +27,11 @@ It matches the kernel in the compiled fitting code.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 fit <- x@ab.fits
 # Covariance with a site at 0, from 0 to 50 kb away
 d <- seq(0, 50000, by=1000)

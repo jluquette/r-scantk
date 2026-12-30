@@ -21,8 +21,8 @@ plot_shared(
 helper_plot_shared(tab, max.intersects = 100)
 }
 \arguments{
-\item{x}{A non-empty list whose elements are all \link[=SCAN2-class]{SCAN2} or
-all \link[=summary.SCAN2-class]{summary.SCAN2} objects.}
+\item{x}{A non-empty list whose elements are all \link[=scantk-class]{scantk} or
+all \link[=summary.scantk-class]{summary.scantk} objects.}
 
 \item{muttype}{\code{"both"}, \code{"snv"} or \code{"indel"}.}
 
@@ -55,11 +55,11 @@ mutations are shared, an empty plot says so. Uses \code{\link[UpSetR:upset]{UpSe
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_shared(list(s, s))   # the example cell shares nothing
 
 # A toy table of shared sites

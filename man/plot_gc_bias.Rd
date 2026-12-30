@@ -2,17 +2,17 @@
 % Please edit documentation in R/plotting.R
 \name{plot_gc_bias}
 \alias{plot_gc_bias}
-\alias{plot_gc_bias,SCAN2-method}
-\alias{plot_gc_bias,summary.SCAN2-method}
+\alias{plot_gc_bias,scantk-method}
+\alias{plot_gc_bias,summary.scantk-method}
 \alias{plot_gc_bias,list-method}
 \alias{helper_plot_gc_bias}
 \title{Plot GC content bias of read depth}
 \usage{
 plot_gc_bias(x, separate = TRUE, ...)
 
-\S4method{plot_gc_bias}{SCAN2}(x, separate = TRUE, ...)
+\S4method{plot_gc_bias}{scantk}(x, separate = TRUE, ...)
 
-\S4method{plot_gc_bias}{summary.SCAN2}(x, separate = TRUE, ...)
+\S4method{plot_gc_bias}{summary.scantk}(x, separate = TRUE, ...)
 
 \S4method{plot_gc_bias}{list}(x, separate = FALSE, ...)
 
@@ -25,9 +25,9 @@ helper_plot_gc_bias(
 )
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects.}
 
 \item{separate}{If \code{TRUE}, one panel per cell with the binned data; if
 \code{FALSE}, overlaid bias curves only.}
@@ -60,17 +60,17 @@ bias curve in red and shared axes. With \code{separate=FALSE}, only the bias
 curves are drawn, overlaid in one panel. Single objects default to
 \code{separate=TRUE} and lists to \code{separate=FALSE}.
 
-A \link[=SCAN2-class]{SCAN2} object computes the binned counts on the fly; a
-\link[=summary.SCAN2-class]{summary.SCAN2} object stores them.
+A \link[=scantk-class]{scantk} object computes the binned counts on the fly; a
+\link[=summary.scantk-class]{summary.scantk} object stores them.
 \code{helper_plot_gc_bias()} plots precomputed matrices.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_gc_bias(s)
 plot_gc_bias(list(s, s))
 }

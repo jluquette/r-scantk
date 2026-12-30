@@ -2,26 +2,26 @@
 % Please edit documentation in R/plotting.R
 \name{plot_mapd}
 \alias{plot_mapd}
-\alias{plot_mapd,SCAN2-method}
-\alias{plot_mapd,summary.SCAN2-method}
+\alias{plot_mapd,scantk-method}
+\alias{plot_mapd,summary.scantk-method}
 \alias{plot_mapd,list-method}
 \alias{helper_plot_mapd}
 \title{Plot MAPD, a measure of amplification uniformity}
 \usage{
 plot_mapd(x, type = c("curve", "canonical"), ...)
 
-\S4method{plot_mapd}{SCAN2}(x, type = c("curve", "canonical"), ...)
+\S4method{plot_mapd}{scantk}(x, type = c("curve", "canonical"), ...)
 
-\S4method{plot_mapd}{summary.SCAN2}(x, type = c("curve", "canonical"), ...)
+\S4method{plot_mapd}{summary.scantk}(x, type = c("curve", "canonical"), ...)
 
 \S4method{plot_mapd}{list}(x, type = c("curve", "canonical"), ...)
 
 helper_plot_mapd(mapds, type = c("curve", "canonical"), ...)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects.}
 
 \item{type}{\code{"curve"} for MAPD by bin size or \code{"canonical"} for one
 value per cell.}
@@ -48,11 +48,11 @@ for a single object; use a list.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_mapd(s)
 plot_mapd(list(s, s), type="canonical")
 }

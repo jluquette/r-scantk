@@ -10,7 +10,7 @@ abmodel_kernels()
 
 abmodel_fit_kernel(fit)
 
-abmodel_estimator(fit, estimator = getOption("scan2.ab.estimator", "auto"))
+abmodel_estimator(fit, estimator = getOption("scantk.ab.estimator", "auto"))
 }
 \arguments{
 \item{fit}{A one-row data.frame of fitted parameters (a row of \code{ab.fits}).}
@@ -39,7 +39,7 @@ original approximation; any kernel).
 the number of SNPs. Matern kernels only: the Gaussian kernel has no exact state-space form.
 }
 
-AB at candidate sites can be estimated two ways (\code{estimator}, option \code{scan2.ab.estimator}):
+AB at candidate sites can be estimated two ways (\code{estimator}, option \code{scantk.ab.estimator}):
 \itemize{
 \item \code{"per_site"}: for each site, the Laplace approximation on the nearby training SNPs (\code{\link[=infer_gp1]{infer_gp1()}}).
 \item \code{"kalman"}: one Kalman smoother pass per chromosome over all its training SNPs (\code{\link[=infer_gp_kalman]{infer_gp_kalman()}}).
@@ -55,7 +55,7 @@ estimation always uses the fit's kernel.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

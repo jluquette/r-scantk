@@ -2,59 +2,59 @@
 % Please edit documentation in R/accessors.R
 \name{name}
 \alias{name}
-\alias{name,SCAN2-method}
-\alias{name,summary.SCAN2-method}
+\alias{name,scantk-method}
+\alias{name,summary.scantk-method}
 \alias{name,list-method}
 \alias{amp}
-\alias{amp,SCAN2-method}
-\alias{amp,summary.SCAN2-method}
+\alias{amp,scantk-method}
+\alias{amp,summary.scantk-method}
 \alias{amp,list-method}
 \alias{bulk}
-\alias{bulk,SCAN2-method}
-\alias{bulk,summary.SCAN2-method}
+\alias{bulk,scantk-method}
+\alias{bulk,summary.scantk-method}
 \alias{bulk,list-method}
 \alias{sex}
-\alias{sex,SCAN2-method}
-\alias{sex,summary.SCAN2-method}
+\alias{sex,scantk-method}
+\alias{sex,summary.scantk-method}
 \alias{sex,list-method}
-\title{Sample names, amplification, bulk and sex of SCAN2 objects}
+\title{Sample names, amplification, bulk and sex of scantk objects}
 \usage{
 name(x)
 
-\S4method{name}{SCAN2}(x)
+\S4method{name}{scantk}(x)
 
-\S4method{name}{summary.SCAN2}(x)
+\S4method{name}{summary.scantk}(x)
 
 \S4method{name}{list}(x)
 
 amp(x)
 
-\S4method{amp}{SCAN2}(x)
+\S4method{amp}{scantk}(x)
 
-\S4method{amp}{summary.SCAN2}(x)
+\S4method{amp}{summary.scantk}(x)
 
 \S4method{amp}{list}(x)
 
 bulk(x)
 
-\S4method{bulk}{SCAN2}(x)
+\S4method{bulk}{scantk}(x)
 
-\S4method{bulk}{summary.SCAN2}(x)
+\S4method{bulk}{summary.scantk}(x)
 
 \S4method{bulk}{list}(x)
 
 sex(x)
 
-\S4method{sex}{SCAN2}(x)
+\S4method{sex}{scantk}(x)
 
-\S4method{sex}{summary.SCAN2}(x)
+\S4method{sex}{summary.scantk}(x)
 
 \S4method{sex}{list}(x)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 }
 \value{
 \itemize{
@@ -71,27 +71,27 @@ For a list, \code{amp()}, \code{bulk()} and \code{sex()} return a named characte
 with one element per object.
 }
 \description{
-Read the basic sample metadata stored in a SCAN2 object: the single cell
+Read the basic sample metadata stored in a scantk object: the single cell
 ID, the whole-genome amplification protocol, the matched bulk ID and the
 sex. Use them to label results or to split a list of cells into groups.
 }
 \details{
-Each function has a method for \link[=SCAN2-class]{SCAN2} objects, for
-\link[=summary.SCAN2-class]{summary.SCAN2} objects and for a list of either. The
+Each function has a method for \link[=scantk-class]{scantk} objects, for
+\link[=summary.scantk-class]{summary.scantk} objects and for a list of either. The
 list methods apply the function to every element and simplify the result
-with \code{\link[base:sapply]{base::sapply()}}. A list that is empty or mixes \code{SCAN2} and
-\code{summary.SCAN2} objects is an error.
+with \code{\link[base:sapply]{base::sapply()}}. A list that is empty or mixes \code{scantk} and
+\code{summary.scantk} objects is an error.
 
 The values are set from the configuration when the object is made by
 \code{\link[=make_scan]{make_scan()}}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 name(s)
 amp(s)
 bulk(s)
@@ -101,7 +101,7 @@ sex(s)
 sex(list(s, s))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -112,6 +112,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -125,4 +126,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

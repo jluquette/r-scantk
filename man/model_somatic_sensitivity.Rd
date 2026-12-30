@@ -59,11 +59,11 @@ site, judged from the training site's VAF (at least or below 0.5).
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 tiles <- data.table::copy(x@spatial.sensitivity$data)
 m <- model_somatic_sensitivity(tiles, muttype="snv", alleletype="maj")
 coef(m)

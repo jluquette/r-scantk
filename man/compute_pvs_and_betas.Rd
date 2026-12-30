@@ -10,7 +10,7 @@ compute_pvs_and_betas(
   gp.mu,
   gp.sd,
   verbose = TRUE,
-  n.threads = getOption("scan2.threads", 1L)
+  n.threads = getOption("scantk.threads", 1L)
 )
 }
 \arguments{
@@ -23,7 +23,7 @@ VAF is below 0.5).}
 \item{verbose}{If \code{TRUE}, show a progress bar (only for sites computed in
 R: those with missing or out-of-range values).}
 
-\item{n.threads}{Number of threads (default: option \code{scan2.threads},
+\item{n.threads}{Number of threads (default: option \code{scantk.threads},
 else 1). Results do not depend on it.}
 }
 \value{
@@ -51,7 +51,7 @@ expensive part of genotyping.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

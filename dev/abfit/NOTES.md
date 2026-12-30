@@ -2,13 +2,13 @@
 
 ## Data
 - Lodato 2015 case 4643, chr22 (hs37d5), three MDA neurons: 4643_neuron3, 4643_neuron31, 4643_neuron5.
-- Training hSNPs read from the old SCAN2 run `scan2orig/runs/b4643_full` (integrated table) with old scan2 1.2.13
+- Training hSNPs read from the old SCAN2 run `scan2orig/runs/b4643_full` (integrated table) with old scantk 1.2.13
   (`ab/extract.R`; `*.all.tsv`, and the 250 tiles of 100 the pipeline used, seed 1, `*.tiles.tsv`).
 - The pipeline's grid fits (`ab_model/<cell>/fit_22.rda`): `*.gridfit.tsv`. Each used 80,000 evaluations
   (4 refinement steps x 20,000 random parameter sets).
 
 ## Prototype: `ab/abgp.c` (C, Accelerate LAPACK, single thread)
-- Objective: SCAN2's Laplace approximation summed over tiles, ported from r-scan2 `src/laplace.c`. Matches the
+- Objective: SCAN2's Laplace approximation summed over tiles, ported from r-scantk `src/laplace.c`. Matches the
   pipeline's logp at its grid fit exactly (-333090.516629 vs -333090.516628583).
 - Gradient: Rasmussen & Williams Algorithm 5.1 in (a, log10 b, c, log10 d). Checked against central finite
   differences at four parameter sets (6-7 significant digits). The s2.s3 term enters with a minus sign in this
@@ -50,7 +50,7 @@
 ## Not done yet
 - Effect on mutation calls end to end: needs a working R environment (the scratchpad's R envs lost files in a
   cleanup on 2026-12-18 00:00; rebuilding offline from the package cache failed).
-- Port into r-scan2 (C function returning objective + gradient; optim/L-BFGS or the C BFGS).
+- Port into r-scantk (C function returning objective + gradient; optim/L-BFGS or the C BFGS).
 
 ## The pipeline's old gradient method on the same cells (2026-12-18, `oldgrad.R`)
 

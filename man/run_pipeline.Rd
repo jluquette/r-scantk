@@ -41,7 +41,7 @@ run_pipeline(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object for one single cell, from
+\item{object}{A \link[=scantk-class]{scantk} object for one single cell, from
 \code{\link[=make_scan]{make_scan()}}.}
 
 \item{int.tab}{Path to the tabix-indexed integrated table, from
@@ -83,19 +83,19 @@ bins (see \code{\link[=read_binned_counts]{read_binned_counts()}}).}
 tables of the sensitivity windows (see \code{\link[=add_sensitivity_covariates]{add_sensitivity_covariates()}}).}
 }
 \value{
-The analyzed \link[=SCAN2-class]{SCAN2} object. \code{run_chunked_pipeline()}
+The analyzed \link[=scantk-class]{scantk} object. \code{run_chunked_pipeline()}
 returns the object after the per-chunk steps only.
 }
 \description{
 Runs every step of the SCAN2 analysis of a single cell on the integrated
 table and the precomputed inputs, and returns the analyzed
-\link[=SCAN2-class]{SCAN2} object with mutation calls, burden and sensitivity.
+\link[=scantk-class]{scantk} object with mutation calls, burden and sensitivity.
 This is the main step of the SCAN2 pipeline (\code{call_mutations.R});
 \code{\link[=testpipe]{testpipe()}} runs it on test data.
 }
 \details{
 \code{run_chunked_pipeline()} does the per-site steps on the sites of the
-tiles in \code{grs.for.parallelization}: it makes one SCAN2 object holding
+tiles in \code{grs.for.parallelization}: it makes one scantk object holding
 every tile's sites, reads the integrated table (\code{\link[=read_integrated_table]{read_integrated_table()}})
 and, depending on \code{what.to.compute}, computes AB estimates and mutation
 models (\code{\link[=add_ab_fits]{add_ab_fits()}}, \code{\link[=compute_ab_estimates]{compute_ab_estimates()}}, \code{\link[=compute_models]{compute_models()}}) and
@@ -104,7 +104,7 @@ Results are identical to running one object per tile and joining them
 with \code{\link[=concat]{concat()}}, as earlier versions did: each tile's sites get AB
 estimates from the training hSNPs near that tile only. The work is
 parallelized with threads, not with \code{future} workers: option
-\code{scan2.threads} if set, else as many threads as the current \code{\link[future:plan]{future::plan()}}
+\code{scantk.threads} if set, else as many threads as the current \code{\link[future:plan]{future::plan()}}
 has workers. If a precomputed path is given, that part is read from file
 instead of computed. A component left
 out of \code{what.to.compute} is neither computed nor read, so its columns are
@@ -122,13 +122,13 @@ results. Each step's time and memory are printed with \code{\link[=perfcheck]{pe
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 \dontrun{
 # Takes about 40 s; testpipe() runs the same on any shipped test set
-f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scan2")
+f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scantk")
 x <- make_scan(single.cell="h25", config.path=f("config.yaml"))
 x <- run_pipeline(x, int.tab=f("integrated_table.tab.gz"), abfits=f("fits.rda"),
     sccigars=f("sc_combined_4_files_cigars.tab.gz"),

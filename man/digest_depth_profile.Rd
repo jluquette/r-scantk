@@ -14,7 +14,7 @@ digest_depth_profile(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object for one single cell.}
+\item{object}{A \link[=scantk-class]{scantk} object for one single cell.}
 
 \item{matrix.path}{Path to the tabix-indexed joint depth matrix of all
 samples.}
@@ -48,14 +48,14 @@ matrix of all samples in one streaming pass over the tiles, in compiled
 code that holds no part of the matrix in memory, with depths above
 \code{clamp.dp} set to \code{clamp.dp}; the tables are those that summing
 \code{digest_depth_2sample()} over the tiles gives. Decompression uses
-\code{scan2.threads} threads (else as many as the \code{\link[future:plan]{future::plan()}} has
+\code{scantk.threads} threads (else as many as the \code{\link[future:plan]{future::plan()}} has
 workers). Autosomes are summed into
 one table; each sex chromosome gets its own table, so that, e.g., the
 near-zero chrY depth of a female does not distort the autosomal profile.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

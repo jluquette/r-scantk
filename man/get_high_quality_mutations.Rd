@@ -8,7 +8,7 @@ get_high_quality_mutations(gatk, muttype = c("snv", "indel"))
 }
 \arguments{
 \item{gatk}{A \link[data.table:data.table]{data.table::data.table} of sites with columns \code{muttype}
-and \code{pass}, such as \code{dat(x)} for a \link[=SCAN2-class]{SCAN2} object \code{x}.}
+and \code{pass}, such as \code{dat(x)} for a \link[=scantk-class]{scantk} object \code{x}.}
 
 \item{muttype}{\code{"snv"} or \code{"indel"}.}
 }
@@ -19,15 +19,15 @@ The rows of \code{gatk} with \code{muttype} equal to \code{muttype} and
 \description{
 Returns the VAF-based passing calls of one mutation type. Signature
 rescue builds the spectrum of true mutations from these, so this function
-keeps that definition the same everywhere in scan2.
+keeps that definition the same everywhere in scantk.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 nrow(get_high_quality_mutations(dat(x), muttype="snv"))  # none in the tiny example
 }
 \seealso{

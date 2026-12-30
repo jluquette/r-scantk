@@ -31,13 +31,13 @@ count of \code{NA}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 bc <- read_binned_counts(
-    bin.path=system.file("extdata", "legacy_tiny_sc_binned_counts.tab.gz", package="scan2"),
-    gc.path=system.file("extdata", "legacy_tiny_gc_content_bins.tab.gz", package="scan2"))
+    bin.path=system.file("extdata", "legacy_tiny_sc_binned_counts.tab.gz", package="scantk"),
+    gc.path=system.file("extdata", "legacy_tiny_gc_content_bins.tab.gz", package="scantk"))
 head(bc)
 }
 \seealso{

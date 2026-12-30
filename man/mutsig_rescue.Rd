@@ -15,7 +15,7 @@ mutsig_rescue(
 )
 }
 \arguments{
-\item{object.paths}{Character vector of paths to SCAN2 object \code{.rda}
+\item{object.paths}{Character vector of paths to scantk object \code{.rda}
 files. Its names must be the output paths, which must not exist yet.}
 
 \item{add.muts}{Optional \link[data.table:data.table]{data.table::data.table} of additional somatic
@@ -75,13 +75,13 @@ about 6 GB of RAM per core.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 \dontrun{
-# Needs saved SCAN2 objects of real cells; about 6 GB of RAM per core
-in.rdas <- c("cell1/scan2_object.rda", "cell2/scan2_object.rda")
+# Needs saved scantk objects of real cells; about 6 GB of RAM per core
+in.rdas <- c("cell1/scantk_object.rda", "cell2/scantk_object.rda")
 out.rdas <- c("cell1/rescued_object.rda", "cell2/rescued_object.rda")
 res <- mutsig_rescue(setNames(in.rdas, out.rdas), rescue.target.fdr=0.01)
 res$sig.homogeneity.tests

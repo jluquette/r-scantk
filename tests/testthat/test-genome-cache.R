@@ -4,7 +4,7 @@
 
 test_that("cached genome lookups equal fresh ones", {
     for (genome in c('hs37d5', 'hg38', 'mm10')) {
-        rm(list=ls(scan2:::genome_cache), envir=scan2:::genome_cache)
+        rm(list=ls(scantk:::genome_cache), envir=scantk:::genome_cache)
         sqi <- genome_string_to_seqinfo_object(genome)
         groups <- c('auto', 'sex', 'circular', 'all')
         fresh <- lapply(groups, function(g) genome_string_to_chroms(genome, group=g))
@@ -19,11 +19,11 @@ test_that("cached genome lookups equal fresh ones", {
 })
 
 test_that("an explicit Seqinfo is not answered from the cache", {
-    rm(list=ls(scan2:::genome_cache), envir=scan2:::genome_cache)
+    rm(list=ls(scantk:::genome_cache), envir=scantk:::genome_cache)
     hs <- genome_string_to_chroms('hs37d5', group='auto')
     # hg38's UCSC style gives 'chr' names even when the genome string is hs37d5
     ucsc <- genome_string_to_chroms('hs37d5', sqi=genome_string_to_seqinfo_object('hg38'), group='auto')
     expect_identical(ucsc, paste0('chr', hs))
     expect_identical(genome_string_to_chroms('hs37d5', group='auto'), hs)
-    expect_false(any(grepl('^chroms:.*hg38', ls(scan2:::genome_cache))))
+    expect_false(any(grepl('^chroms:.*hg38', ls(scantk:::genome_cache))))
 })

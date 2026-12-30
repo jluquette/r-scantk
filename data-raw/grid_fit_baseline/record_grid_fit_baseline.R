@@ -1,5 +1,5 @@
-# fit.R OUT.rds: a small grid fit of legacy_tiny h25 chr22, old (scan2 1.2) or new API
-suppressMessages(library(scan2))
+# fit.R OUT.rds: a small grid fit of legacy_tiny h25 chr22, old (scantk 1.2) or new API
+suppressMessages(library(scantk))
 out <- commandArgs(TRUE)[1]
 ext <- 'inst/extdata/'
 future::plan(future::sequential)

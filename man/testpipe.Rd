@@ -42,15 +42,15 @@ step. Each report runs \code{\link[=gc]{gc()}} twice, which more than doubles th
 on test data.}
 }
 \value{
-A \link[=SCAN2-class]{SCAN2} object with the attributes
+A \link[=scantk-class]{scantk} object with the attributes
 \code{testpipe.oldfiles}, \code{testpipe.legacy}, \code{testpipe.test.data} and
 \code{testpipe.custom}, which \code{\link[=test_output]{test_output()}} reads. An error if
 \code{test.data="legacy_custom"} and \code{custom} is \code{NULL}.
 }
 \description{
 Runs the full SCAN2 analysis of single cell \code{h25} on one of the test data
-sets shipped with scan2 (or on a custom set) and returns the
-\link[=SCAN2-class]{SCAN2} object. Use it to check an installation, or with
+sets shipped with scantk (or on a custom set) and returns the
+\link[=scantk-class]{scantk} object. Use it to check an installation, or with
 \code{\link[=test_output]{test_output()}} to compare the results with the original SCAN-SNV calls.
 }
 \details{
@@ -74,7 +74,7 @@ baselines only.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
@@ -85,11 +85,11 @@ test_output(x)
 }
 }
 \seealso{
-\code{\link[=example_scan2]{example_scan2()}}, which caches the \code{legacy_tiny} result for
+\code{\link[=example_scantk]{example_scantk()}}, which caches the \code{legacy_tiny} result for
 examples.
 
 Other testing:
-\code{\link[=example_scan2]{example_scan2()}},
+\code{\link[=example_scantk]{example_scantk()}},
 \code{\link[=test_output]{test_output()}}
 }
 \concept{testing}

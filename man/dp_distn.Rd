@@ -2,26 +2,26 @@
 % Please edit documentation in R/accessors.R
 \name{dp_distn}
 \alias{dp_distn}
-\alias{dp_distn,SCAN2-method}
-\alias{dp_distn,summary.SCAN2-method}
+\alias{dp_distn,scantk-method}
+\alias{dp_distn,summary.scantk-method}
 \alias{helper_dp_distn}
 \alias{dp_distn,list-method}
 \title{Distribution of single cell read depth}
 \usage{
 dp_distn(x)
 
-\S4method{dp_distn}{SCAN2}(x)
+\S4method{dp_distn}{scantk}(x)
 
-\S4method{dp_distn}{summary.SCAN2}(x)
+\S4method{dp_distn}{summary.scantk}(x)
 
 helper_dp_distn(dp, single.cell)
 
 \S4method{dp_distn}{list}(x)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{dp}{Numeric vector of position counts; element \code{i} is the count at
 depth \code{i-1}.}
@@ -47,17 +47,17 @@ row.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 d <- dp_distn(s)
 d[25:35, ]
 helper_dp_distn(c(10, 20, 5), single.cell="cell1")
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -67,6 +67,7 @@ Other scan2 object data access:
 \code{\link[=config]{config()}},
 \code{\link[=dat]{dat()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -81,4 +82,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

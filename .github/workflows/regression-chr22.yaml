@@ -34,7 +34,7 @@ jobs:
           install-pandoc: false
           dependencies: '"hard"'
 
-      - name: Install scan2
+      - name: Install scantk
         run: R CMD INSTALL .
 
       # legacy_chr22 has known differences from legacy SCAN-SNV (AB model

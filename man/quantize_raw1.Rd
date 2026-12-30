@@ -51,11 +51,11 @@ most precision at the small end: take logs first. Values outside
 \code{quantize_raw2()} stores each value as two bytes, low byte first, so its
 result is twice as long as \code{x}: it cannot be a column of the same
 data.table as \code{x}. \code{unquantize_raw2()} is slow, but much faster than
-loading a full SCAN2 object.
+loading a full scantk object.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
@@ -75,7 +75,7 @@ Other summary objects:
 \code{\link[=filter_gatk_potentially_shared]{filter_gatk_potentially_shared()}},
 \code{\link[=load_summary]{load_summary()}},
 \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}

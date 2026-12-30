@@ -9,7 +9,7 @@ abmodel_logq(
   params,
   likelihood = c("kalman", "tiles"),
   kernel = "matern52",
-  n.threads = scan2_threads()
+  n.threads = scantk_threads()
 )
 }
 \arguments{
@@ -34,11 +34,11 @@ with Newton's method from zero, by tiles or on whole chromosomes by Kalman filte
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 abmodel_logq(hsnps, data.frame(a=-2, b=500, c=0.7, d=20000), likelihood="kalman", kernel="matern52")
 }

@@ -2,8 +2,8 @@
 % Please edit documentation in R/plotting.R
 \name{plot_binned_counts}
 \alias{plot_binned_counts}
-\alias{plot_binned_counts,SCAN2-method}
-\alias{plot_binned_counts,summary.SCAN2-method}
+\alias{plot_binned_counts,scantk-method}
+\alias{plot_binned_counts,summary.scantk-method}
 \alias{plot_binned_counts,list-method}
 \alias{helper_plot_binned_counts}
 \title{Plot binned read depth and copy number along the genome}
@@ -14,13 +14,13 @@ plot_binned_counts(
   max.nrow = 7
 )
 
-\S4method{plot_binned_counts}{SCAN2}(
+\S4method{plot_binned_counts}{scantk}(
   x,
   type = c("cnv", "count", "ratio", "ratio.gcnorm"),
   max.nrow = 7
 )
 
-\S4method{plot_binned_counts}{summary.SCAN2}(
+\S4method{plot_binned_counts}{summary.scantk}(
   x,
   type = c("cnv", "count", "ratio", "ratio.gcnorm"),
   max.nrow = 7
@@ -42,9 +42,9 @@ helper_plot_binned_counts(
 )
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects.}
 
 \item{type}{\code{"cnv"}, \code{"count"}, \code{"ratio"} or \code{"ratio.gcnorm"}; see
 Details.}
@@ -87,17 +87,17 @@ drawn at its edge as open circles. For a list, one panel per cell, in
 columns of at most \code{max.nrow} panels. The \code{type} default of the methods
 is \code{"cnv"}.
 
-A \link[=SCAN2-class]{SCAN2} object collapses, corrects and segments the bins
-on the fly; a \link[=summary.SCAN2-class]{summary.SCAN2} object stores them.
+A \link[=scantk-class]{scantk} object collapses, corrects and segments the bins
+on the fly; a \link[=summary.scantk-class]{summary.scantk} object stores them.
 \code{helper_plot_binned_counts()} plots one binned count table.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_binned_counts(s)
 plot_binned_counts(s, type="ratio.gcnorm")
 plot_binned_counts(list(s, s), type="count")

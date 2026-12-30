@@ -2,17 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{callstats}
 \alias{callstats}
-\alias{callstats,SCAN2-method}
-\alias{callstats,summary.SCAN2-method}
+\alias{callstats,scantk-method}
+\alias{callstats,summary.scantk-method}
 \alias{callstats,list-method}
 \alias{helper_callstats}
 \title{Calling statistics: sensitivity, analyzable genome and estimated FDR}
 \usage{
 callstats(x, pdata = passing(x))
 
-\S4method{callstats}{SCAN2}(x, pdata = passing(x))
+\S4method{callstats}{scantk}(x, pdata = passing(x))
 
-\S4method{callstats}{summary.SCAN2}(x, pdata = passing(x))
+\S4method{callstats}{summary.scantk}(x, pdata = passing(x))
 
 \S4method{callstats}{list}(x, pdata = passing(x))
 
@@ -24,7 +24,7 @@ helper_callstats(
 )
 }
 \arguments{
-\item{x}{A \link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty
+\item{x}{A \link[=summary.scantk-class]{summary.scantk} object, or a non-empty
 list of them.}
 
 \item{pdata}{A table of calls with columns \code{sample}, \code{muttype} and
@@ -45,8 +45,8 @@ and FDR for SNVs, indels and DNVs. Use it to report calling quality across
 cells.
 }
 \details{
-Only \link[=summary.SCAN2-class]{summary.SCAN2} objects are supported; a full
-\link[=SCAN2-class]{SCAN2} object is an error.
+Only \link[=summary.scantk-class]{summary.scantk} objects are supported; a full
+\link[=scantk-class]{scantk} object is an error.
 \itemize{
 \item \code{sequencing.depth}: mean single cell depth from \code{\link[=mean_coverage]{mean_coverage()}}.
 \item \code{sens}: the fraction of resampled germline training sites that pass
@@ -69,15 +69,15 @@ their sensitivity is \code{NA}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 callstats(s)
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -87,6 +87,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -101,4 +102,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

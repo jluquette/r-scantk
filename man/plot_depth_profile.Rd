@@ -2,22 +2,22 @@
 % Please edit documentation in R/plotting.R
 \name{plot_depth_profile}
 \alias{plot_depth_profile}
-\alias{plot_depth_profile,SCAN2-method}
-\alias{plot_depth_profile,summary.SCAN2-method}
+\alias{plot_depth_profile,scantk-method}
+\alias{plot_depth_profile,summary.scantk-method}
 \alias{helper_plot_depth_profile}
 \title{Plot single cell depth against bulk depth}
 \usage{
 plot_depth_profile(object, maxdp, keep.zero = FALSE, quantile = 0.99)
 
-\S4method{plot_depth_profile}{SCAN2}(object, maxdp, keep.zero = FALSE, quantile = 0.99)
+\S4method{plot_depth_profile}{scantk}(object, maxdp, keep.zero = FALSE, quantile = 0.99)
 
-\S4method{plot_depth_profile}{summary.SCAN2}(object, maxdp, keep.zero = FALSE, quantile = 0.99)
+\S4method{plot_depth_profile}{summary.scantk}(object, maxdp, keep.zero = FALSE, quantile = 0.99)
 
 helper_plot_depth_profile(d, sex.ds, maxdp, keep.zero = FALSE, quantile = 0.99)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object.}
 
 \item{maxdp}{Highest depth in the depth table. Defaults to the depth at
 which the table was clamped (\code{clamp.dp}).}
@@ -54,11 +54,11 @@ cut where \code{quantile} of the positions have been reached.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_depth_profile(s)
 plot_depth_profile(s, quantile=0.9)
 }

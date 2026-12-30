@@ -17,7 +17,7 @@ out.tab <- file.path(outdir, paste0(td, "_abmodel_covariates.tab"))
 out.tab.gz <- paste0(out.tab, ".gz")
 unlink(c(out.tab, out.tab.gz, paste0(out.tab.gz, ".tbi")))
 
-suppressMessages(library(scan2))
+suppressMessages(library(scantk))
 suppressMessages(library(Rsamtools))
 suppressMessages(library(future))
 suppressMessages(library(progressr))

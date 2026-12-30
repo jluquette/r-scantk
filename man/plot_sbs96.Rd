@@ -127,7 +127,7 @@ mutations.
 \itemize{
 \item a character vector of channel names, or a factor from \code{\link[=sbs96]{sbs96()}} or
 \code{\link[=id83]{id83()}};
-\item a \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2} object,
+\item a \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk} object,
 or a list of either (not mixed): the passing calls are plotted, via
 \code{\link[=mutsig]{mutsig()}};
 \item a spectrum (\link[base:table]{base::table}), e.g. from \code{\link[=as_spectrum]{as_spectrum()}};
@@ -152,11 +152,11 @@ an error. Give \code{title} in that case.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_sbs96(s, show.types=TRUE)
 plot_id83(s)
 

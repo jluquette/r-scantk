@@ -4,7 +4,7 @@
 # in a fresh R process. Writes OUT/steps.tsv.
 #
 # Usage: profile_steps.sh old_run_dir prepared_dir out_dir cell n_cores half
-# Needs: Rscript with the scan2 to profile first on .libPaths().
+# Needs: Rscript with the scantk to profile first on .libPaths().
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 old=$1; prep=$2; out=$3; cell=$4; cores=$5; half=$6

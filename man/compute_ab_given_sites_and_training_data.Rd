@@ -9,7 +9,7 @@ compute_ab_given_sites_and_training_data(
   training.hsnps,
   ab.fits,
   quiet = FALSE,
-  estimator = getOption("scan2.ab.estimator", "auto")
+  estimator = getOption("scantk.ab.estimator", "auto")
 )
 }
 \arguments{
@@ -21,7 +21,7 @@ sorted by position within each chromosome.}
 
 \item{ab.fits}{Model parameters: a data.frame with columns \code{a}, \code{b},
 \code{c} and \code{d} and one row per chromosome, named by chromosome (the
-\code{ab.fits} slot of a \link[=SCAN2-class]{SCAN2} object).}
+\code{ab.fits} slot of a \link[=scantk-class]{scantk} object).}
 
 \item{quiet}{If \code{FALSE}, report progress and timings.}
 
@@ -45,11 +45,11 @@ themselves left out.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 sites <- x@gatk[somatic.candidate == TRUE][1:5, .(chr, pos)]
 compute_ab_given_sites_and_training_data(sites,
     training.hsnps=get_training_sites_for_abmodel(x, region=NULL),

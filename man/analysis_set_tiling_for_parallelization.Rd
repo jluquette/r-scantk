@@ -9,7 +9,7 @@ analysis_set_tiling_for_parallelization(
   object,
   total.tiles = 300,
   min.tile.width = 1e+05,
-  n.cores = scan2_threads(),
+  n.cores = scantk_threads(),
   quiet = FALSE
 )
 
@@ -17,19 +17,19 @@ analysis_set_tiling_for_parallelization_helper(
   regions,
   total.tiles = 300,
   min.tile.width = 1e+05,
-  n.cores = scan2_threads(),
+  n.cores = scantk_threads(),
   quiet = FALSE
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 
 \item{total.tiles}{Target total number of windows.}
 
 \item{min.tile.width}{Minimum window width in base pairs.}
 
 \item{n.cores}{Number of cores the windows will be shared among. Defaults
-to option \code{scan2.threads}, else the number of workers in the current
+to option \code{scantk.threads}, else the number of workers in the current
 \code{\link[future:plan]{future::plan()}}.}
 
 \item{quiet}{If \code{FALSE}, print the window schedule (as
@@ -61,11 +61,11 @@ at least the number of chromosomes, since a window never spans two.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 tiles <- analysis_set_tiling_for_parallelization(x, n.cores=2, quiet=TRUE)
 length(tiles)   # 2 Mb as 20 windows of 100 kb, 10 per core
 }

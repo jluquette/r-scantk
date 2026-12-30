@@ -31,11 +31,11 @@ expected value.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 # copy() so that the object's own table is not modified
 bc <- gc_correct(data.table::copy(x@binned.counts$sc))
 head(bc)

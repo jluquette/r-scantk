@@ -3,7 +3,7 @@
 # including runs split at tile boundaries, at any number of threads.
 
 test_that("compiled callable regions equal the per-tile R version", {
-    x <- make_scan(config.path=system.file('extdata', 'legacy_tiny_config.yaml', package='scan2'),
+    x <- make_scan(config.path=system.file('extdata', 'legacy_tiny_config.yaml', package='scantk'),
         single.cell='h25')
     set.seed(4)
     n <- 3000
@@ -29,10 +29,10 @@ test_that("compiled callable regions equal the per-tile R version", {
     on.exit(future::plan(old.plan), add=TRUE)
     for (mt in c('snv', 'indel')) {
         # the R version's c() warns that chromosomes 22 and X share no seqlevels
-        r <- suppressWarnings(scan2:::make_callable_regions_r(x, gz, muttype=mt,
+        r <- suppressWarnings(scantk:::make_callable_regions_r(x, gz, muttype=mt,
             grs.for.parallelization=tiles, report.mem=FALSE))
         for (threads in c(1L, 3L)) {
-            withr::local_options(scan2.threads=threads)
+            withr::local_options(scantk.threads=threads)
             c <- make_callable_regions(x, gz, muttype=mt, grs.for.parallelization=tiles, report.mem=FALSE)
             expect_identical(c, r)
         }
@@ -42,5 +42,5 @@ test_that("compiled callable regions equal the per-tile R version", {
     # no tiles with callable positions: an empty GRanges, as before
     empty <- tiles[3]
     expect_identical(make_callable_regions(x, gz, grs.for.parallelization=empty, report.mem=FALSE),
-        scan2:::make_callable_regions_r(x, gz, grs.for.parallelization=empty, report.mem=FALSE))
+        scantk:::make_callable_regions_r(x, gz, grs.for.parallelization=empty, report.mem=FALSE))
 })

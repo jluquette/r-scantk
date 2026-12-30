@@ -37,12 +37,12 @@ file \code{out.tab} is left in place.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 if (nzchar(Sys.which("tabix"))) {
-    path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+    path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
     inttab <- read_tabix_data(path)
     out <- tempfile(fileext=".tab")
     write_integrated_table(inttab, out.tab=out, out.tab.gz=paste0(out, ".gz"))

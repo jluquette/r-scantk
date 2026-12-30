@@ -14,7 +14,7 @@ estimate_burden_by_spatial_sensitivity(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object on which
+\item{object}{A \link[=scantk-class]{scantk} object on which
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}} has been run.}
 
 \item{data}{The sensitivity window table; by default
@@ -55,11 +55,11 @@ paternal allele.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 b <- estimate_burden_by_spatial_sensitivity(x, muttype="snv", n.sims=100)
 b$poisson.estimates$equal.burden
 }

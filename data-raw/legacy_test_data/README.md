@@ -41,7 +41,7 @@ kept per set because `testpipe()` names files by test set.
 
 ## Regenerating
 
-Run from the repository root with scan2 installed from this checkout, in this order:
+Run from the repository root with scantk installed from this checkout, in this order:
 
 1. `convert_phasing.sh`
 2. `Rscript rebuild_integrated_table.R legacy_tiny .` (and `legacy_chr22`)

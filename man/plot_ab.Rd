@@ -48,11 +48,11 @@ calls \code{match.fdr()}, which no longer exists, so it currently fails.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 d <- dat(s)
 fc <- fcontrol(germ.df=d[training.site == TRUE & muttype == "snv"],
     som.df=d[somatic.candidate == TRUE & muttype == "snv"], bins=10)
@@ -60,7 +60,7 @@ plot_fcontrol(fc)
 \dontrun{
 # Needs a SCAN-SNV per-site AB object
 plot_ab(ab)
-# Fails: match.fdr() is not defined in scan2
+# Fails: match.fdr() is not defined in scantk
 plot_fdr(fc)
 }
 }

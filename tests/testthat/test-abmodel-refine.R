@@ -23,9 +23,9 @@ for (g in c('legacy', 'hg38')) {
     test_that(paste("threaded AB refinement equals the future_lapply() version,", g, "set"), {
         old.plan <- future::plan(future::sequential)
         on.exit(future::plan(old.plan), add=TRUE)
-        f <- function(name) system.file('extdata', paste0(g, '_tiny_', name), package='scan2')
+        f <- function(name) system.file('extdata', paste0(g, '_tiny_', name), package='scantk')
         config <- yaml::read_yaml(f('config.yaml'))
-        si <- scan2:::genome_string_to_seqinfo_object(config$genome)
+        si <- scantk:::genome_string_to_seqinfo_object(config$genome)
         chrom <- if (g == 'hg38') 'chr22' else '22'
         hsnps <- read_training_hsnps(f('integrated_table.tab.gz'), sample.id='h25',
             region=as(si, 'GRanges')[chrom,], quiet=TRUE)
@@ -35,7 +35,7 @@ for (g in c('legacy', 'hg38')) {
         capture.output(r <- do.call(abmodel_refine_parameter_space_r, args))
         r.state <- .Random.seed
         for (threads in c(1L, 3L)) {
-            withr::local_options(scan2.threads=threads)
+            withr::local_options(scantk.threads=threads)
             set.seed(4)
             capture.output(n <- do.call(abmodel_refine_parameter_space, args))
             expect_identical(n, r)

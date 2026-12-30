@@ -50,7 +50,7 @@
 #' analyses. When changing the depth filters, check the `callable.sens` and
 #' `callable.bp` of the middle 50% in the result.
 #'
-#' @param object A [SCAN2][SCAN2-class] object on which [call_mutations()]
+#' @param object A [scantk][scantk-class] object on which [call_mutations()]
 #'   and [digest_depth_profile()] have been run.
 #' @param dna.content.gbp Size, in billions of base pairs, of the genome to
 #'   extrapolate autosomal burdens to. Defaults to the diploid autosomal size
@@ -88,11 +88,11 @@
 #'   over 25% of sites have depth 0), the estimates are `NA`, a warning is
 #'   given and `reason` says why.
 #' @seealso [mutburden()] to read the estimates.
-#' @family scan2 objects: building and pipeline steps
+#' @family scantk objects: building and pipeline steps
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' # The tiny example has only 56 resampled germline sites, too few for an
 #' # estimate: the burdens are NA and compute_mutburden() warns.
 #' x <- suppressWarnings(compute_mutburden(x))
@@ -109,7 +109,7 @@
 setGeneric("compute_mutburden", function(object, dna.content.gbp=get_gbp_by_genome(object))
         standardGeneric("compute_mutburden"))
 #' @rdname compute_mutburden
-setMethod("compute_mutburden", "SCAN2", function(object, dna.content.gbp=get_gbp_by_genome(object)) {
+setMethod("compute_mutburden", "scantk", function(object, dna.content.gbp=get_gbp_by_genome(object)) {
     # Mutation burdens for autosomes and sex chromosomes are computed
     # separately since it is unclear whether sex chromosomes should
     # have the same mutation rate as autosomes. E.g., the sequestration

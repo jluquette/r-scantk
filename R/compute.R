@@ -75,7 +75,7 @@ get_training_sites_for_abmodel_by_range <- function(region, integrated.table.pat
 #' Training SNPs for allele balance estimation
 #'
 #' Returns the germline training SNPs that [compute_ab_estimates()] uses to
-#' estimate allele balance at the sites of a [SCAN2][SCAN2-class] object.
+#' estimate allele balance at the sites of a [scantk][scantk-class] object.
 #' For an object covering a chunk of the genome (`region` given), SNPs
 #' around the chunk are read from the integrated table so that sites near
 #' the chunk's edges have training SNPs on both sides.
@@ -89,7 +89,7 @@ get_training_sites_for_abmodel_by_range <- function(region, integrated.table.pat
 #' contigs far from the phasing panel, the large short arms of acrocentric
 #' chromosomes) have no training SNPs that close.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with its `gatk` table.
+#' @param object A [scantk][scantk-class] object with its `gatk` table.
 #' @param region A [GenomicRanges::GRanges] with a single interval, or
 #'   `NULL` to take the training SNPs from `object`'s table.
 #' @param integrated.table.path,seqinfo Path to the integrated table and the
@@ -109,10 +109,10 @@ get_training_sites_for_abmodel_by_range <- function(region, integrated.table.pat
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' nrow(get_training_sites_for_abmodel(x, region=NULL))
 #' if (nzchar(Sys.which("tabix"))) {
-#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
 #'     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30500000, 30600000),
 #'         seqinfo=x@genome.seqinfo)
 #'     hsnps <- get_training_sites_for_abmodel_by_range(region, path,
@@ -162,7 +162,7 @@ get_training_sites_for_abmodel <- function(object, region,
 #'   [get_training_sites_for_abmodel()]).
 #' @param ab.fits Model parameters: a data.frame with columns `a`, `b`,
 #'   `c` and `d` and one row per chromosome, named by chromosome (the
-#'   `ab.fits` slot of a [SCAN2][SCAN2-class] object).
+#'   `ab.fits` slot of a [scantk][scantk-class] object).
 #' @param quiet If `FALSE`, report progress and timings.
 #' @param estimator `"auto"`, `"kalman"` or `"per_site"` (see [abmodel_kernels()]). The Kalman estimator
 #'   uses all of `training.hsnps` on each chromosome, so pass the whole chromosome's training SNPs.
@@ -174,13 +174,13 @@ get_training_sites_for_abmodel <- function(object, region,
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' sites <- x@gatk[somatic.candidate == TRUE][1:5, .(chr, pos)]
 #' compute_ab_given_sites_and_training_data(sites,
 #'     training.hsnps=get_training_sites_for_abmodel(x, region=NULL),
 #'     ab.fits=x@ab.fits, quiet=TRUE)
 compute_ab_given_sites_and_training_data <- function(sites, training.hsnps, ab.fits, quiet=FALSE,
-    estimator=getOption('scan2.ab.estimator', 'auto'))
+    estimator=getOption('scantk.ab.estimator', 'auto'))
 {
     # Splitting by chromosome is not for parallelization; the AB model
     # is fit separately for each chromosome and thus applies different
@@ -246,7 +246,7 @@ compute_ab_given_sites_and_training_data <- function(sites, training.hsnps, ab.f
 # gp.sd, one row per site.
 compute_ab_estimates_by_tile <- function(sites, tiles, integrated.table.path,
     single.cell.id, ab.fits, flanks.to.try=10^(5:8), quiet=FALSE,
-    estimator=getOption('scan2.ab.estimator', 'auto'))
+    estimator=getOption('scantk.ab.estimator', 'auto'))
 {
     n <- nrow(sites)
     gp.mu <- rep(NA_real_, n)
@@ -367,7 +367,7 @@ binomial_effect_on_correlation <- function(cor, depth, n.samples=1e4) {
 #' distinct depth is simulated. Very narrow bins with few pairs can make it
 #' fail.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with its `gatk` table.
+#' @param object A [scantk][scantk-class] object with its `gatk` table.
 #' @param bin.breaks Distance breaks of the bins, in base pairs.
 #' @return A [data.table::data.table] with one row per chromosome and bin:
 #'   `bin`, `chr`, `n.pairs`, `n.complete.pairs`, `bin.min`, `bin.max`,
@@ -377,7 +377,7 @@ binomial_effect_on_correlation <- function(cor, depth, n.samples=1e4) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' set.seed(1)
 #' cors <- approx_abmodel_covariance(x)
 #' print(cors)
@@ -577,7 +577,7 @@ mut_model_tables <- function(dp, gp.mu, gp.sd) {
 #'   VAF is below 0.5).
 #' @param verbose If `TRUE`, show a progress bar (only for sites computed in
 #'   R: those with missing or out-of-range values).
-#' @param n.threads Number of threads (default: option `scan2.threads`,
+#' @param n.threads Number of threads (default: option `scantk.threads`,
 #'   else 1). Results do not depend on it.
 #' @return A data.frame with one row per site and columns `abc.pv`,
 #'   `lysis.pv`, `lysis.beta`, `mda.pv` and `mda.beta`.
@@ -589,7 +589,7 @@ mut_model_tables <- function(dp, gp.mu, gp.sd) {
 #' compute_pvs_and_betas(altreads=c(5, 1, 3), dp=c(10, 20, 12),
 #'     gp.mu=c(0, 0.5, -1), gp.sd=c(0.5, 0.5, 1), verbose=FALSE)
 compute_pvs_and_betas <- function(altreads, dp, gp.mu, gp.sd, verbose=TRUE,
-    n.threads=getOption('scan2.threads', 1L)) {
+    n.threads=getOption('scantk.threads', 1L)) {
     # Compiled and threaded (libscantk: src/libscantk/src/mut_models.c), identical to
     # compute_pvs_and_betas_r(). Sites with missing or out-of-range values,
     # and any whose result is not finite, are computed by the R version so
@@ -606,7 +606,7 @@ compute_pvs_and_betas <- function(altreads, dp, gp.mu, gp.sd, verbose=TRUE,
         dp >= 0 & dp == round(dp) & altreads >= 0 & altreads <= dp &
         altreads == round(altreads) & dp < .Machine$integer.max
     z <- .Call(C_mut_model_pvs, altreads, dp, gp.mu, gp.sd, todo,
-        ghd$x, ghd$w, as.integer(n.threads), PACKAGE="scan2")
+        ghd$x, ghd$w, as.integer(n.threads), PACKAGE="scantk")
     vals <- z[[1]]
     redo <- which(!todo | z[[2]])
     if (length(redo) > 0)
@@ -959,7 +959,7 @@ fcontrol_r <- function(germ.df, som.df, bins=20, rough.interval=0.99, eps=0.1, q
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv", .(af, dp)]
 #' cands <- x@gatk[somatic.candidate == TRUE & muttype == "snv", .(af, dp)]
 #' pd <- compute_fdr_prior_data_for_candidates(cands, hsnps, quiet=TRUE)
@@ -1230,7 +1230,7 @@ compute_fdr_prior_data_for_candidates_r <- function(candidates, hsnps, bins=20, 
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' pd <- x@fdr.prior.data$snv
 #' nt <- make_nt_tab(pd)
 #' na <- make_na_tab(pd)
@@ -1309,7 +1309,7 @@ estimate_fdr_priors_old <- function(candidates, prior.data)
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' estimate_fdr_priors(dp=c(0, 10, 40), af=c(0, 0.2, 0.5),
 #'     prior.data=x@fdr.prior.data$snv)
 estimate_fdr_priors <- function(dp, af, prior.data, use.ghet.loo=FALSE)
@@ -1393,7 +1393,7 @@ min_fdr <- function(pv, alphas, betas, nt, na) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' cand <- x@gatk[somatic.candidate == TRUE & muttype == "snv"][1:3]
 #' # Match the sign of gp.mu to the VAF, as the pipeline does
 #' gp.mu <- ifelse(cand$af < 0.5, -abs(cand$gp.mu), abs(cand$gp.mu))
@@ -1465,7 +1465,7 @@ compute_fdr_legacy <- function(altreads, dp, gp.mu, gp.sd, nt, na, verbose=TRUE)
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' cands <- x@gatk[somatic.candidate == TRUE & muttype == "snv"]
 #' r <- resample_germline(cands, hsnps, M=20)

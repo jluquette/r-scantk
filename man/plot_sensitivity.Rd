@@ -2,22 +2,22 @@
 % Please edit documentation in R/plotting.R
 \name{plot_sensitivity}
 \alias{plot_sensitivity}
-\alias{plot_sensitivity,SCAN2-method}
-\alias{plot_sensitivity,summary.SCAN2-method}
+\alias{plot_sensitivity,scantk-method}
+\alias{plot_sensitivity,summary.scantk-method}
 \alias{helper_plot_sensitivity}
 \title{Plot predicted against measured somatic sensitivity}
 \usage{
 plot_sensitivity(object, min.tiles = 150)
 
-\S4method{plot_sensitivity}{SCAN2}(object, min.tiles = 150)
+\S4method{plot_sensitivity}{scantk}(object, min.tiles = 150)
 
-\S4method{plot_sensitivity}{summary.SCAN2}(object, min.tiles = 150)
+\S4method{plot_sensitivity}{summary.scantk}(object, min.tiles = 150)
 
 helper_plot_sensitivity(maj, min, main, min.tiles = 150)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object with spatial sensitivity
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object with spatial sensitivity
 computed.}
 
 \item{min.tiles}{Minimum number of tiles for a group to be plotted.}
@@ -44,17 +44,17 @@ major (more amplified) allele and red the minor allele. Only groups with
 at least \code{min.tiles} tiles are drawn: with about one germline het SNP
 per 1.5 kb in humans, 150 tiles of 1 kb hold roughly 100 hSNPs.
 
-A \link[=SCAN2-class]{SCAN2} object recomputes the assessment; a
-\link[=summary.SCAN2-class]{summary.SCAN2} object uses the stored one.
+A \link[=scantk-class]{scantk} object recomputes the assessment; a
+\link[=summary.scantk-class]{summary.scantk} object uses the stored one.
 \code{helper_plot_sensitivity()} draws one panel from two assessment tables.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 # The tiny example region has few tiles, so lower min.tiles
 plot_sensitivity(s, min.tiles=10)
 }

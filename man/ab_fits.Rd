@@ -2,17 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{ab_fits}
 \alias{ab_fits}
-\alias{ab_fits,SCAN2-method}
-\alias{ab_fits,summary.SCAN2-method}
+\alias{ab_fits,scantk-method}
+\alias{ab_fits,summary.scantk-method}
 \alias{ab_fits,list-method}
 \alias{helper_ab_fits}
 \title{Allele balance model parameters}
 \usage{
 ab_fits(x, type = c("chromosome", "mean"), keep.cols = FALSE)
 
-\S4method{ab_fits}{SCAN2}(x, type = c("chromosome", "mean"), keep.cols = FALSE)
+\S4method{ab_fits}{scantk}(x, type = c("chromosome", "mean"), keep.cols = FALSE)
 
-\S4method{ab_fits}{summary.SCAN2}(x, type = c("chromosome", "mean"), keep.cols = FALSE)
+\S4method{ab_fits}{summary.scantk}(x, type = c("chromosome", "mean"), keep.cols = FALSE)
 
 \S4method{ab_fits}{list}(x, type = c("chromosome", "mean"), keep.cols = TRUE)
 
@@ -25,9 +25,9 @@ helper_ab_fits(
 )
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{type}{\code{"chromosome"} for one row per chromosome or \code{"mean"} for one
 row averaged over autosomes.}
@@ -65,11 +65,11 @@ for each chromosome.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 ab_fits(s)
 ab_fits(s, type="mean")
 ab_fits(list(s, s))
@@ -79,7 +79,7 @@ p <- data.frame(a=1:2, b=3:4, c=5:6, d=7:8, row.names=c("1", "X"))
 helper_ab_fits(p, single.cell="cell1", type="mean", sex.chroms="X")
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
 \code{\link[=analyzable_basepairs]{analyzable_basepairs()}},
@@ -89,6 +89,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -103,4 +104,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

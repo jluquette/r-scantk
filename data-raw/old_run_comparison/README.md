@@ -1,4 +1,4 @@
-# Comparing scan2 with a pre-modernization SCAN2 run
+# Comparing scantk with a pre-modernization SCAN2 run
 
 These scripts check that the modernized package gives the same results as the
 code it replaced, on a real SCAN2 pipeline run rather than the small test sets
@@ -19,7 +19,7 @@ one step.
 | `excess_cigar` | `compute_excess_cigar_scores.R` | excess CIGAR scores |
 | `abmodel_covariates` | `snakemake/scripts/abmodel_covariates.R` | AB model sensitivity covariates |
 | `depth` | `summarize_depth_gather.R` | depth tables |
-| `genotype` | `call_mutations.R` | the full SCAN2 object |
+| `genotype` | `call_mutations.R` | the full scantk object |
 | `summary` | `summarize_object.R` | the summary object |
 | `abfits` (not run by default) | `abmodel_scatter_chrom_tiled_script.R` | AB model fits (about 1 CPU-hour per cell and chromosome) |
 
@@ -69,7 +69,7 @@ run_comparison.sh OLD_RUN_DIR WORK_DIR N_CORES [ STEPS ]
 
 `STEPS` is a comma-separated subset of the step names above. Requirements:
 
-- `Rscript` with the modernized scan2 first on `.libPaths()` (for example
+- `Rscript` with the modernized scantk first on `.libPaths()` (for example
   installed into its own library and selected with `R_LIBS`). Comparing
   summaries needs the `qs` package, which reads the old summaries.
 - bcftools built with the +mutsigs plugin (`BCFTOOLS`, `BCFTOOLS_PLUGINS`):

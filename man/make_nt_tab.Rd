@@ -30,11 +30,11 @@ germline SNPs gets \code{eps} in every bin.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 pd <- x@fdr.prior.data$snv
 nt <- make_nt_tab(pd)
 na <- make_na_tab(pd)

@@ -2,28 +2,28 @@
 % Please edit documentation in R/accessors.R
 \name{dptab}
 \alias{dptab}
-\alias{dptab,SCAN2-method}
-\alias{dptab,summary.SCAN2-method}
+\alias{dptab,scantk-method}
+\alias{dptab,summary.scantk-method}
 \alias{dptab,list-method}
 \title{Joint depth table of the single cell and bulk}
 \usage{
 dptab(x, include.sex.chroms = FALSE)
 
-\S4method{dptab}{SCAN2}(x, include.sex.chroms = FALSE)
+\S4method{dptab}{scantk}(x, include.sex.chroms = FALSE)
 
-\S4method{dptab}{summary.SCAN2}(x, include.sex.chroms = FALSE)
+\S4method{dptab}{summary.scantk}(x, include.sex.chroms = FALSE)
 
 \S4method{dptab}{list}(x, include.sex.chroms = FALSE)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
 object with a depth profile, or a non-empty list of either.}
 
 \item{include.sex.chroms}{If \code{TRUE}, add the counts for the sex
 chromosomes to the autosomal table.}
 }
 \value{
-A numeric matrix (a \code{table} for \code{SCAN2} objects) of position
+A numeric matrix (a \code{table} for \code{scantk} objects) of position
 counts. When \code{include.sex.chroms=TRUE} but the object has no sex
 chromosome tables, an empty numeric vector. For a list, a list of these
 named by cell.
@@ -48,18 +48,18 @@ cell, because their sizes can differ.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 tab <- dptab(x)
 dim(tab)
 # positions with single cell depth 10-12 and bulk depth 30-32
 tab[11:13, 31:33]
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -69,6 +69,7 @@ Other scan2 object data access:
 \code{\link[=config]{config()}},
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -83,4 +84,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

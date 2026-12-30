@@ -2,10 +2,10 @@
 #'
 #' Returns the VAF-based passing calls of one mutation type. Signature
 #' rescue builds the spectrum of true mutations from these, so this function
-#' keeps that definition the same everywhere in scan2.
+#' keeps that definition the same everywhere in scantk.
 #'
 #' @param gatk A [data.table::data.table] of sites with columns `muttype`
-#'   and `pass`, such as `dat(x)` for a [SCAN2][SCAN2-class] object `x`.
+#'   and `pass`, such as `dat(x)` for a [scantk][scantk-class] object `x`.
 #' @param muttype `"snv"` or `"indel"`.
 #' @return The rows of `gatk` with `muttype` equal to `muttype` and
 #'   `pass == TRUE` (possibly none).
@@ -13,7 +13,7 @@
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' nrow(get_high_quality_mutations(dat(x), muttype="snv"))  # none in the tiny example
 get_high_quality_mutations <- function(gatk, muttype=c('snv', 'indel')) {
     mt <- match.arg(muttype)
@@ -32,7 +32,7 @@ get_high_quality_mutations <- function(gatk, muttype=c('snv', 'indel')) {
 #' [compute_filter_reasons()] at `target.fdr`.
 #'
 #' @param gatk A [data.table::data.table] of sites, such as `dat(x)` for a
-#'   [SCAN2][SCAN2-class] object `x`, with the static filter, FDR and test
+#'   [scantk][scantk-class] object `x`, with the static filter, FDR and test
 #'   columns.
 #' @param target.fdr Target FDR used to compute the filter reasons.
 #' @return A new [data.table::data.table] of the selected rows of `gatk`,
@@ -41,7 +41,7 @@ get_high_quality_mutations <- function(gatk, muttype=c('snv', 'indel')) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' r <- reduce_table(dat(x), target.fdr=0.01)
 #' table(r$filter.reasons)
 reduce_table <- function(gatk, target.fdr) {
@@ -92,7 +92,7 @@ reduce_table <- function(gatk, target.fdr) {
 #' | `dbsnp` | In dbSNP: likely a germline variant missed in bulk |
 #'
 #' @param gatk A [data.table::data.table] of sites with the test, FDR and
-#'   `pass` columns, such as `dat(x)` for a [SCAN2][SCAN2-class] object `x`.
+#'   `pass` columns, such as `dat(x)` for a [scantk][scantk-class] object `x`.
 #'   The `RESCUE` label is used only if a `rescue` column exists.
 #' @param target.fdr Target FDR to compare `lysis.fdr` and `mda.fdr` with.
 #' @param simple.filters If `TRUE`, give one label per site (fast); if
@@ -107,7 +107,7 @@ reduce_table <- function(gatk, target.fdr) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' compute_filter_reasons(dat(x)[1:5], target.fdr=0.01)
 #' compute_filter_reasons(dat(x)[1:5], target.fdr=0.01, simple.filters=TRUE)
 #' names(compute_filter_reasons(return.filter.descriptions=TRUE))
@@ -187,7 +187,7 @@ compute_filter_reasons <- function(gatk, target.fdr, simple.filters=FALSE, retur
 
 #' Rescue mutations in one cell by mutation signature
 #'
-#' Rescues candidate mutations of one type in a [SCAN2][SCAN2-class] object
+#' Rescues candidate mutations of one type in a [scantk][scantk-class] object
 #' whose only reason for failing was a likely pre-amplification artifact,
 #' when their mutation channel is much more typical of true mutations than of
 #' artifacts. [mutsig_rescue()] runs it on many cells with a shared true
@@ -209,8 +209,8 @@ compute_filter_reasons <- function(gatk, target.fdr, simple.filters=FALSE, retur
 #' ([sig_homogeneity_test()]) of the cell's passing calls against
 #' `true.sig` is run.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with called mutations. Its
-#'   `gatk` table is modified by reference. `summary.SCAN2` objects are not
+#' @param object A [scantk][scantk-class] object with called mutations. Its
+#'   `gatk` table is modified by reference. `summary.scantk` objects are not
 #'   supported.
 #' @param artifact.sig Artifact signature: a probability vector over the
 #'   SBS96 (SNV) or ID83 (indel) channels, named like the levels of
@@ -230,8 +230,8 @@ compute_filter_reasons <- function(gatk, target.fdr, simple.filters=FALSE, retur
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
-#' utils::data(snv.artifact.signature.v3, package="scan2")
+#' x <- example_scantk()
+#' utils::data(snv.artifact.signature.v3, package="scantk")
 #' # A flat true signature, for illustration only
 #' flat <- as_spectrum(sbs96(levels(sbs96(character(0)))))
 #' y <- data.table::copy(x)   # rescue modifies the table by reference
@@ -245,7 +245,7 @@ mutsig_rescue_one <- function(object, artifact.sig, true.sig,
 {
     mt <- match.arg(muttype)
 
-    if (is(object, 'summary.SCAN2'))
+    if (is(object, 'summary.scantk'))
         stop('mutsig rescue on summary objects currently disabled')
 
     # All work in this function will be done on a copy of the object with a much, much
@@ -277,7 +277,7 @@ mutsig_rescue_one <- function(object, artifact.sig, true.sig,
     #
     # Handle the class situation manually. The class=SCAN2 scenario updates
     # a massive ~2.5-3.0 Gb data.table, which we must be careful not to copy.
-    if (is(object, 'SCAN2')) {
+    if (is(object, 'scantk')) {
         # Apply blank entries to the whole table since only the part joining
         # to `tmpgatk` will be updated below.
         object@gatk[ , c('rescue.candidate', 'rweight', 'rescue.fdr', 'rescue') :=
@@ -285,14 +285,14 @@ mutsig_rescue_one <- function(object, artifact.sig, true.sig,
         object@gatk[tmpgatk, on=.(chr, pos, refnt, altnt),
             c('rescue.candidate', 'rweight', 'rescue.fdr', 'rescue') :=
                 list(TRUE, i.rweight, i.rescue.fdr, i.rescue)]
-    } else if (is(object, 'summary.SCAN2')) {
+    } else if (is(object, 'summary.scantk')) {
         gs <- summarize_gatk(object, quiet=FALSE)
         object@gatk.info <- gs$gatk.info
         object@gatk.calls <- gs$gatk.calls
         object@gatk <- gs$filtered.gatk
         object@gatk.shared <- gs$shared.gatk
     } else {
-        stop("`object' must be class=SCAN2 or summary.SCAN2")
+        stop("`object' must be class=scantk or summary.scantk")
     }
 
 
@@ -340,7 +340,7 @@ mutsig_rescue_one <- function(object, artifact.sig, true.sig,
 #' @template ai-note
 #' @export
 #' @examples
-#' utils::data(snv.artifact.signature.v3, package="scan2")
+#' utils::data(snv.artifact.signature.v3, package="scantk")
 #' art <- snv.artifact.signature.v3
 #' flat <- as_spectrum(sbs96(levels(sbs96(character(0)))))
 #' set.seed(1)
@@ -387,7 +387,7 @@ get_sig_score <- function(mutsigs, true.sig, artifact.sig, eps=0.001) {
 #' `true.sig` and returns the fraction that are less probable than the
 #' observed one.
 #'
-#' @param object A [SCAN2][SCAN2-class] object.
+#' @param object A [scantk][scantk-class] object.
 #' @param true.sig Signature of true mutations: a probability vector over
 #'   the SBS96 or ID83 channels.
 #' @param muttype `"snv"` or `"indel"`.
@@ -400,7 +400,7 @@ get_sig_score <- function(mutsigs, true.sig, artifact.sig, eps=0.001) {
 #' @template ai-note
 #' @export
 #' @examples
-#' utils::data(snv.artifact.signature.v3, package="scan2")
+#' utils::data(snv.artifact.signature.v3, package="scantk")
 #' art <- snv.artifact.signature.v3
 #' set.seed(2)
 #' obs <- table(sbs96(sample(names(art), 40, replace=TRUE, prob=art)))

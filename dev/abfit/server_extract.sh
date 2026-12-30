@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # dev/abfit/server_extract.sh RUN_DIR OUT_DIR [CELL ...]
 # Gathers what the AB-model fit test needs from an old SCAN2 pipeline run. Needs only bash, gzip and awk
-# (no R, no scan2).
+# (no R, no scantk).
 #   RUN_DIR: the pipeline's output directory (holds scan.yaml and call_mutations/); only read.
 #   OUT_DIR: a new directory to write to.
 #   CELL:    optional single-cell sample names (as in scan.yaml's sc_bams); default: every single cell in the run.
-# Writes, per cell, OUT_DIR/<cell>.hsnps.tsv.gz with the training hSNPs exactly as scan2's
+# Writes, per cell, OUT_DIR/<cell>.hsnps.tsv.gz with the training hSNPs exactly as scantk's
 # read.training.hsnps() makes them (training.site TRUE, muttype snv; hap1/hap2 are the cell's ref/alt read
 # counts ordered by phased.gt): columns chr, pos, hap1, hap2. The fitting tiles are recomputed from these.
 # Also copies ab_model/<cell>/ (and ab_model_gradient/<cell>/ if present), minus nothing: logs are small.

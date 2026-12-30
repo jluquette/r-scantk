@@ -6,47 +6,47 @@
 dt <- data.table::data.table
 
 test_that("quantize_raw1() maps the range to 0..254 and NA to 255", {
-    q <- scan2:::quantize_raw1(c(0, 0.5, 1, NA))
+    q <- scantk:::quantize_raw1(c(0, 0.5, 1, NA))
     expect_equal(as.integer(q), c(0L, 127L, 254L, 255L))
-    expect_equal(scan2:::unquantize_raw1(q), c(0, 127/254, 1, NA))
+    expect_equal(scantk:::unquantize_raw1(q), c(0, 127/254, 1, NA))
 })
 
 test_that("quantize_raw1/2() on constant, empty and all-NA vectors", {
     # constant: 0/0 is NA, coerced to raw 00 with a warning; round trip still exact
-    expect_warning(q <- scan2:::quantize_raw1(c(2, 2, 2)), "out-of-range values treated as 0")
+    expect_warning(q <- scantk:::quantize_raw1(c(2, 2, 2)), "out-of-range values treated as 0")
     expect_equal(as.integer(q), c(0L, 0L, 0L))
-    expect_equal(scan2:::unquantize_raw1(q), c(2, 2, 2))
-    expect_warning(q <- scan2:::quantize_raw2(c(3, 3)), "out-of-range values treated as 0")
-    expect_equal(scan2:::unquantize_raw2(q), c(3, 3))
+    expect_equal(scantk:::unquantize_raw1(q), c(2, 2, 2))
+    expect_warning(q <- scantk:::quantize_raw2(c(3, 3)), "out-of-range values treated as 0")
+    expect_equal(scantk:::unquantize_raw2(q), c(3, 3))
     # empty or all NA: min/max warn (range Inf..-Inf); NA stays NA
-    expect_warning(expect_warning(q <- scan2:::quantize_raw1(numeric(0)), "no non-missing arguments to min"),
+    expect_warning(expect_warning(q <- scantk:::quantize_raw1(numeric(0)), "no non-missing arguments to min"),
         "no non-missing arguments to max")
     expect_length(q, 0)
-    expect_warning(expect_warning(q <- scan2:::quantize_raw1(c(NA_real_, NA)), "min"), "max")
+    expect_warning(expect_warning(q <- scantk:::quantize_raw1(c(NA_real_, NA)), "min"), "max")
     expect_equal(as.integer(q), c(255L, 255L))
-    expect_true(all(is.na(scan2:::unquantize_raw1(q))))
+    expect_true(all(is.na(scantk:::unquantize_raw1(q))))
     # raw2 stores 2 bytes per value
-    expect_length(scan2:::quantize_raw2(c(0, 0.5, 1, NA)), 8)
+    expect_length(scantk:::quantize_raw2(c(0, 0.5, 1, NA)), 8)
 })
 
 test_that("approxify_to_density() needs at least 2 values", {
     # unguarded: density() errors
-    expect_warning(expect_error(scan2:::approxify_to_density(table(numeric(0)), from=0, to=1),
+    expect_warning(expect_error(scantk:::approxify_to_density(table(numeric(0)), from=0, to=1),
         "need at least 2 points to select a bandwidth automatically"), "sum\\(weights\\) != 1")
-    expect_error(scan2:::approxify_to_density(table(0.5), from=0, to=1),
+    expect_error(scantk:::approxify_to_density(table(0.5), from=0, to=1),
         "need at least 2 points to select a bandwidth automatically")
 })
 
 test_that("is_qs_legacy() recognizes the qs header only", {
-    expect_false(scan2:::is_qs_legacy(raw(0)))
-    expect_true(scan2:::is_qs_legacy(as.raw(c(0x0b, 0x0e, 0x0a, 0x0c, 1))))
-    expect_false(scan2:::is_qs_legacy(as.raw(1:5)))
+    expect_false(scantk:::is_qs_legacy(raw(0)))
+    expect_true(scantk:::is_qs_legacy(as.raw(c(0x0b, 0x0e, 0x0a, 0x0c, 1))))
+    expect_false(scantk:::is_qs_legacy(as.raw(1:5)))
 })
 
-test_that("check_scan2_list() refuses empty and mixed lists", {
-    msg <- "x must be a non-empty list of SCAN2 or summary.SCAN2 objects"
-    expect_error(scan2:::check_scan2_list(list()), msg)
-    expect_error(scan2:::check_scan2_list(list(1)), msg)
+test_that("check_scantk_list() refuses empty and mixed lists", {
+    msg <- "x must be a non-empty list of scantk or summary.scantk objects"
+    expect_error(scantk:::check_scantk_list(list()), msg)
+    expect_error(scantk:::check_scantk_list(list(1)), msg)
 })
 
 test_that("helper_ab_fits(type='mean') errors with one autosome", {
@@ -103,7 +103,7 @@ test_that("sig_homogeneity_test_vs_sig() is 0 with no mutations", {
 
 test_that("compute_ab_given_sites_and_training_data() with no sites", {
     fits <- matrix(1, 1, 4, dimnames=list("1", c("a", "b", "c", "d")))
-    r <- scan2:::compute_ab_given_sites_and_training_data(dt(chr=character(0), pos=integer(0)),
+    r <- scantk:::compute_ab_given_sites_and_training_data(dt(chr=character(0), pos=integer(0)),
         dt(chr="1", pos=1L), fits, quiet=TRUE)
     expect_equal(nrow(r), 0L)
     expect_equal(colnames(r), c("gp.mu", "gp.sd"))

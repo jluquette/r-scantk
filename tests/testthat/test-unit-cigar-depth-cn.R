@@ -11,12 +11,12 @@ test_that("cigar_emp_score() at depth 0 and with no data", {
     test <- dt(id.score.x=c(0.1, NaN, 0.1), id.score.y=c(0.1, NaN, 0.1),
         dp.cigars=c(10, 0, 10), dp.cigars.bulk=c(10, 10, 0))
     # new mode: single cell or bulk depth 0 scores 0
-    expect_equal(scan2:::cigar_emp_score(training, test, "id", quiet=TRUE), c(2/3, 0, 0))
+    expect_equal(scantk:::cigar_emp_score(training, test, "id", quiet=TRUE), c(2/3, 0, 0))
     # legacy mode: depth 0 not caught; the NaN scores give NaN
-    expect_equal(scan2:::cigar_emp_score(training, test, "id", legacy=TRUE, quiet=TRUE), c(2/3, NaN, 2/3))
-    expect_identical(scan2:::cigar_emp_score(training, test[0], "id", quiet=TRUE), numeric(0))
+    expect_equal(scantk:::cigar_emp_score(training, test, "id", legacy=TRUE, quiet=TRUE), c(2/3, NaN, 2/3))
+    expect_identical(scantk:::cigar_emp_score(training, test[0], "id", quiet=TRUE), numeric(0))
     # empty training set: NaN for every site (legacy)
-    expect_true(all(is.nan(scan2:::cigar_emp_score(training[0], test, "id", legacy=TRUE, quiet=TRUE))))
+    expect_true(all(is.nan(scantk:::cigar_emp_score(training[0], test, "id", legacy=TRUE, quiet=TRUE))))
 })
 
 test_that("compute_cigar_scores() divides by depth without a guard", {
@@ -30,8 +30,8 @@ test_that("compute_cigar_scores() divides by depth without a guard", {
 
 test_that("helper_mean_coverage() is NaN for an empty depth table", {
     m <- function(v) matrix(v, 3, 3, dimnames=list(0:2, 0:2))
-    expect_true(all(is.nan(scan2:::helper_mean_coverage(NULL, m(0)))))
-    expect_equal(unname(scan2:::helper_mean_coverage(NULL, m(c(1, 0, 0, 0, 1, 0, 0, 0, 2)))), c(1.25, 1.25))
+    expect_true(all(is.nan(scantk:::helper_mean_coverage(NULL, m(0)))))
+    expect_equal(unname(scantk:::helper_mean_coverage(NULL, m(c(1, 0, 0, 0, 1, 0, 0, 0, 2)))), c(1.25, 1.25))
 })
 
 test_that("compute_mapd() is NA for fewer than 2 bins", {
@@ -53,12 +53,12 @@ test_that("gc_correct() needs at least 2 distinct GC values", {
 
 test_that("collapse_binned_counts() makes one partial bin for a short chromosome", {
     bc <- dt(chr="1", start=1:3, end=2:4, count=c(0L, 10L, 20L), GC=c(0.4, 0.5, 0.6))
-    r <- scan2:::collapse_binned_counts(data.table::copy(bc), n.bins=10)
+    r <- scantk:::collapse_binned_counts(data.table::copy(bc), n.bins=10)
     expect_equal(nrow(r), 1L)
     expect_equal(r$count, 30L)
     expect_equal(c(r$start, r$end), c(1L, 4L))
     # bins do not cross chromosomes
-    r <- scan2:::collapse_binned_counts(rbind(bc, data.table::copy(bc)[, chr := "2"]), n.bins=2)
+    r <- scantk:::collapse_binned_counts(rbind(bc, data.table::copy(bc)[, chr := "2"]), n.bins=2)
     expect_equal(r$chr, c("1", "1", "2", "2"))
     expect_equal(r$count, c(10L, 20L, 10L, 20L))
 })
@@ -83,7 +83,7 @@ test_that("adjust_phase() swaps alleles and needs 2 complete sites", {
 
 test_that("tiling for parallelization: at least one tile per chromosome", {
     tiles <- function(gr, total.tiles=5)
-        length(scan2:::analysis_set_tiling_for_parallelization_helper(gr, total.tiles=total.tiles,
+        length(scantk:::analysis_set_tiling_for_parallelization_helper(gr, total.tiles=total.tiles,
             min.tile.width=1e5, n.cores=1, quiet=TRUE))
     expect_equal(tiles(GenomicRanges::GRanges("1", IRanges::IRanges(1, 1e6))), 5L)
     # narrower than min.tile.width: one tile

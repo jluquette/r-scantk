@@ -186,7 +186,7 @@ chunked_fread <- function(header, data, nlines.per.chunk=1e6, ...) {
 #' `read_tabix_data()` reads the file in-process with htslib, and drops
 #' unread columns before parsing. The original reader, which runs `tabix`
 #' and `cut` through [system()] and gives the same table, is used instead
-#' when `options(scan2.tabix.reader = "system")` is set.
+#' when `options(scantk.tabix.reader = "system")` is set.
 #'
 #' `tabix_read_only_cols()` returns the raw lines. It runs shell commands:
 #' `tabix` for a region (the tabix program must be installed; Rsamtools is
@@ -211,7 +211,7 @@ chunked_fread <- function(header, data, nlines.per.chunk=1e6, ...) {
 #' @template ai-note
 #' @export
 #' @examples
-#' path <- system.file("extdata", "legacy_tiny_gc_content_bins.tab.gz", package="scan2")
+#' path <- system.file("extdata", "legacy_tiny_gc_content_bins.tab.gz", package="scantk")
 #' d <- read_tabix_data(path)
 #' head(d)
 #'
@@ -243,8 +243,8 @@ read_tabix_data <- function(path, header, region=NULL, colClasses=NULL, quiet=TR
 
     # The default reader is compiled (htslib, src/tabix_read.c) and gives the
     # same table as the original one, which runs tabix through system() and
-    # is kept for comparison: option scan2.tabix.reader='system'.
-    if (identical(getOption('scan2.tabix.reader', 'htslib'), 'system'))
+    # is kept for comparison: option scantk.tabix.reader='system'.
+    if (identical(getOption('scantk.tabix.reader', 'htslib'), 'system'))
         return(read_tabix_data_system(path=path, header=header, region=region,
             colClasses=colClasses, quiet=quiet, ...))
 
@@ -295,7 +295,7 @@ read_tabix_data <- function(path, header, region=NULL, colClasses=NULL, quiet=TR
             as.integer(start.col),
             if (is.null(region)) NA_real_ else as.numeric(start(region)),
             if (is.null(region)) NA_real_ else as.numeric(end(region)),
-            PACKAGE="scan2")
+            PACKAGE="scantk")
     }
     if (!quiet) cat("Read", lines[[1]], 'lines\n')
 
@@ -317,7 +317,7 @@ read_tabix_data <- function(path, header, region=NULL, colClasses=NULL, quiet=TR
 
 # The original read_tabix_data(): tabix and cut through system(), then
 # chunked_fread(). Kept as the reference for the compiled reader; used when
-# option scan2.tabix.reader is 'system'.
+# option scantk.tabix.reader is 'system'.
 read_tabix_data_system <- function(path, header, region=NULL, colClasses=NULL, quiet=TRUE, ...)
 {
     # several intervals: one read each, joined in order

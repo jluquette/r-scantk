@@ -15,7 +15,7 @@ static void r_print(const char *msg)
     Rprintf("%s", msg);
 }
 
-/* Registered once at load (R_init_scan2): verbose library output goes to R's console. */
+/* Registered once at load (R_init_scantk): verbose library output goes to R's console. */
 void scantk_r_init(void)
 {
     sk_set_print(r_print);

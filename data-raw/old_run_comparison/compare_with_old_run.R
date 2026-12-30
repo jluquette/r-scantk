@@ -44,7 +44,7 @@ pipeline.tiling.cores <- 1
 dir.create(out.dir, recursive=TRUE, showWarnings=FALSE)
 out.dir <- normalizePath(out.dir)
 
-suppressMessages(library(scan2))
+suppressMessages(library(scantk))
 suppressMessages(library(future))
 
 # Accepted output change: until 35b9666 (Phase 5b, D2), segment_cbs() always
@@ -54,11 +54,11 @@ suppressMessages(library(future))
 # SCAN2_COMPARE_OLD_UNDO_SPLITS=true restores the old call for this run, to
 # show it is the only cause of those differences.
 if (identical(Sys.getenv('SCAN2_COMPARE_OLD_UNDO_SPLITS'), 'true')) {
-    f <- scan2::segment_cbs
+    f <- scantk::segment_cbs
     body(f) <- parse(text=sub('undo.splits *= *undo.splits', "undo.splits='sdundo'",
         paste(deparse(body(f)), collapse='\n')))[[1]]
     stopifnot(grepl("undo.splits = \"sdundo\"", paste(deparse(body(f)), collapse=' '), fixed=TRUE))
-    utils::assignInNamespace('segment_cbs', f, ns='scan2')
+    utils::assignInNamespace('segment_cbs', f, ns='scantk')
     cat("segment_cbs() patched: undo.splits='sdundo' (the old behavior)\n")
 }
 plan(multicore, workers=n.cores)
@@ -71,8 +71,8 @@ bulk <- config$bulk_sample
 cells <- names(config$sc_bams)
 chroms <- unique(sub(':.*', '', unlist(config$analysis_regions)))
 
-cat(sprintf("scan2 %s from %s\nold run: %s\ncells: %s; chromosomes: %s; %d cores\n\n",
-    as.character(utils::packageVersion('scan2')), find.package('scan2'),
+cat(sprintf("scantk %s from %s\nold run: %s\ncells: %s; chromosomes: %s; %d cores\n\n",
+    as.character(utils::packageVersion('scantk')), find.package('scantk'),
     old.dir, paste(cells, collapse=', '), paste(chroms, collapse=', '), n.cores))
 
 
@@ -192,7 +192,7 @@ compare_objects <- function(step, what, a, b) {
     record(step, what, 'DIFFERENT', describe_difference(a, b))
 }
 
-load1 <- function(path) { e <- new.env(); load(path, envir=e); get(ls(e)[1], envir=e) }
+load1 <- function(path) { e <- new.env(); load(path, envir=e); from_scan2(get(ls(e)[1], envir=e)) }
 
 # Summaries hold data.tables compressed to raw vectors (qs in the old package,
 # qs2 now; decompress_dt() reads both). Compare the contents, and not the
@@ -209,7 +209,7 @@ comparable_summary <- function(s) {
     s
 }
 
-# SCAN2 objects: the version of the package that made the object differs by
+# scantk objects: the version of the package that made the object differs by
 # design, and glm fits record the expression passed as `data` (renamed
 # variables change it, not the fit). Remove both before comparing.
 drop_glm_calls <- function(x) {
@@ -359,7 +359,7 @@ for (cell in cells) {
     # call_mutations.R (the genotype rule)
     if ('genotype' %in% steps) timed(paste('genotype', cell), {
         old.object <- load1(old('call_mutations', cell, 'scan2_object.rda'))
-        pv <- old.object@pipeline.version   # the run's scan2 version, build and git hash
+        pv <- old.object@pipeline.version   # the run's scantk version, build and git hash
         object <- make_scan(config.path=config.yaml, single.cell=cell,
             pipeline.version=pv[['version']], pipeline.buildnum=pv[['buildnum']],
             pipeline.githash=pv[['githash']])
@@ -382,10 +382,10 @@ for (cell in cells) {
         compare_objects('genotype', paste(cell, 'scan2_object'), comparable_object(object), comparable_object(old.object))
     })
 
-    # summarize_object.R: summarizes the OLD scan2 object, so only the
+    # summarize_object.R: summarizes the OLD scantk object, so only the
     # summarization code is compared
     if ('summary' %in% steps) timed(paste('summary', cell), {
-        smry <- make_summary_scan2(load1(old('call_mutations', cell, 'scan2_object.rda')), quiet=TRUE, preserve.object=FALSE)
+        smry <- make_summary_scantk(load1(old('call_mutations', cell, 'scan2_object.rda')), quiet=TRUE, preserve.object=FALSE)
         compare_objects('summary', paste(cell, 'summary'), comparable_summary(smry),
             comparable_summary(load1(old('call_mutations', cell, 'summary_object.rda'))))
     })

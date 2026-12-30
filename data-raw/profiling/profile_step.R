@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Run one R step of the SCAN2 pipeline for one cell with the installed scan2,
+# Run one R step of the SCAN2 pipeline for one cell with the installed scantk,
 # on the inputs of an existing pipeline run, and report its time and memory.
 # Optionally profile it with Rprof. Outputs are written but not compared (see
 # data-raw/old_run_comparison for that).
@@ -32,17 +32,17 @@ dir.create(out.dir, recursive=TRUE, showWarnings=FALSE)
 out.dir <- normalizePath(out.dir)
 
 t.load <- proc.time()
-suppressMessages(library(scan2))
+suppressMessages(library(scantk))
 suppressMessages(library(future))
 if (n.cores > 1) plan(multicore, workers=n.cores) else plan(sequential)
 # Threads for the compiled code (infer_gp1()), separate from future workers.
-options(scan2.threads=as.integer(Sys.getenv('SCAN2_THREADS', '1')))
+options(scantk.threads=as.integer(Sys.getenv('SCAN2_THREADS', '1')))
 t.load <- (proc.time() - t.load)[['elapsed']]
 
 # SCAN2_REPORT_MEM=true: the genotype step prints R's memory after each
 # pipeline step (perfcheck) and the size of every part of the final object.
 report.mem <- identical(Sys.getenv('SCAN2_REPORT_MEM'), 'true')
-# scan2's perfcheck() calls gc(reset=TRUE) and then reads 'max used', which
+# scantk's perfcheck() calls gc(reset=TRUE) and then reads 'max used', which
 # the reset has just set to 'used', so it never shows a step's peak. For
 # profiling, use a copy that resets before the step and reads the peak after.
 if (report.mem) {
@@ -54,7 +54,7 @@ if (report.mem) {
         mb <- function(col) sum(g[, which(colnames(g) == col) + 1])
         sprintf('PEAK\t%s\t%.1f\t%.1f\t%.1f', msg, mb('used'), mb('max used'), t[['elapsed']])
     }
-    utils::assignInNamespace('perfcheck', perfcheck_peak, ns='scan2')
+    utils::assignInNamespace('perfcheck', perfcheck_peak, ns='scantk')
 }
 report_object_sizes <- function(object) {
     mb <- function(x) as.numeric(utils::object.size(x)) / 2^20
@@ -86,7 +86,7 @@ inttab <- old('call_mutations/integrated_table.tab.gz')
 sccigars <- old('call_mutations', cell, 'cigars.tab.gz')
 bulkcigars <- old('call_mutations', bulk, 'cigars.tab.gz')
 abfits <- old('ab_model', cell, 'fits.rda')
-load1 <- function(path) { e <- new.env(); load(path, envir=e); get(ls(e)[1], envir=e) }
+load1 <- function(path) { e <- new.env(); load(path, envir=e); from_scan2(get(ls(e)[1], envir=e)) }
 # As in the comparison: tile as the pipeline did for these 1-thread steps.
 tiling.cores <- 1
 
@@ -96,7 +96,7 @@ restrict <- function(object, chrom) {
 }
 
 run_step <- switch(step,
-    noop=function() NULL,  # loading R and scan2 only: the floor of every step and worker
+    noop=function() NULL,  # loading R and scantk only: the floor of every step and worker
     integrate=function() {
         dummy <- make_scan(config.path=config.yaml)
         x <- make_integrated_table(dummy, file.path(prep.dir, 'mmq60.tab.gz'),
@@ -173,7 +173,7 @@ run_step <- switch(step,
         # run's (identical, see old_run_comparison). Region subsetting does
         # not apply here.
         x <- load1(old('call_mutations', cell, 'scan2_object.rda'))
-        smry <- make_summary_scan2(x, quiet=TRUE, preserve.object=FALSE)
+        smry <- make_summary_scantk(x, quiet=TRUE, preserve.object=FALSE)
         save(smry, file=new('rda'), compress=FALSE)
     },
     stop(paste('unknown step', step)))
