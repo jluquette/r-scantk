@@ -19,7 +19,7 @@ one step.
 | `excess_cigar` | `compute_excess_cigar_scores.R` | excess CIGAR scores |
 | `abmodel_covariates` | `snakemake/scripts/abmodel_covariates.R` | AB model sensitivity covariates |
 | `depth` | `summarize_depth_gather.R` | depth tables |
-| `genotype` | `call_mutations.R` | the full scantk object |
+| `genotype` | `call_mutations.R` | the full SCAN2 object |
 | `summary` | `summarize_object.R` | the summary object |
 | `abfits` (not run by default) | `abmodel_scatter_chrom_tiled_script.R` | AB model fits (about 1 CPU-hour per cell and chromosome) |
 

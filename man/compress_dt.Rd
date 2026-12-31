@@ -25,11 +25,11 @@ large tables this way, so use \code{decompress_dt()} to read them, e.g.
 \code{decompress_dt(s@gatk)}.
 }
 \details{
-Compression uses \code{\link[qs2:qs_serialize]{qs2::qs_serialize()}}. Summaries made by scantk before
-2.0 were compressed with the \code{qs} package, which was archived on CRAN.
+Compression uses \code{\link[qs2:qs_serialize]{qs2::qs_serialize()}}. Summaries made by the scan2 package
+before 2.0 were compressed with the \code{qs} package, which was archived on CRAN.
 \code{decompress_dt()} recognizes these by their header and reads them with
 \code{qs} if it is installed; otherwise it stops and suggests installing \code{qs}
-or re-creating the summary from the full scantk object.
+or re-creating the summary from the full object.
 
 Both functions return their input unchanged if it is already in the
 target form (a raw vector for \code{compress_dt()}, a data.table for

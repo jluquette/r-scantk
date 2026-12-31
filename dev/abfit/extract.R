@@ -1,6 +1,6 @@
-# ab/extract.R RUN OUTDIR: training hSNPs on chr22 of each single cell (old scantk, as the pipeline reads them),
+# ab/extract.R RUN OUTDIR: training hSNPs on chr22 of each single cell (old scan2, as the pipeline reads them),
 # all of them and the 250 tiles of 100 the grid fit used (seed 1), plus the pipeline's grid fit; as TSV.
-suppressMessages(library(scantk))
+suppressMessages(library(scan2))
 a <- commandArgs(TRUE); run <- a[1]; out <- a[2]
 config <- yaml::read_yaml(file.path(run, 'scan.yaml'))
 region <- as(genome.string.to.seqinfo.object(config$genome)['22',], 'GRanges')

@@ -2,15 +2,16 @@
 
 `tests/testthat/baselines/grid_fit_legacy_tiny_v1.2.13.rds` is a small grid-search
 fit of `legacy_tiny` cell h25, chromosome 22 (3 chunks of 7 samples, 3 refinement
-steps, 4 tiles of 20 hSNPs, `set.seed(4)`), made by the original r-scantk 1.2.13
+steps, 4 tiles of 20 hSNPs, `set.seed(4)`), made by the original r-scan2 1.2.13
 (parklab/r-scan2) on x86-64:
 
 ```
 Rscript data-raw/grid_fit_baseline/record_grid_fit_baseline.R \
-    tests/testthat/baselines/grid_fit_legacy_tiny_v1.2.13.rds
+    tests/testthat/baselines/grid_fit_legacy_tiny_v1.2.13.rds scan2
 ```
 
-run from the package root with scantk 1.2.13 installed.
+run from the package root with scan2 1.2.13 installed (the last argument names the
+package to load; the default, `scantk`, is this package).
 
 `grid_fit_legacy_tiny_v1.2.13_linux.rds` is the same fit made by 1.2.13 on Linux
 x86-64 (GitHub Actions ubuntu-latest, R 4.3.3, Bioconductor 3.18, qs 0.26.3 with

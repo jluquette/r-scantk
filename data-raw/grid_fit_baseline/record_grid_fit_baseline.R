@@ -1,6 +1,7 @@
-# fit.R OUT.rds: a small grid fit of legacy_tiny h25 chr22, old (scantk 1.2) or new API
-suppressMessages(library(scantk))
-out <- commandArgs(TRUE)[1]
+# fit.R OUT.rds [PACKAGE]: a small grid fit of legacy_tiny h25 chr22, old (scan2 1.2) or new API.
+# PACKAGE: scan2 for the old r-scan2 1.2.13, scantk (default) for this package.
+a <- commandArgs(TRUE); out <- a[1]
+suppressMessages(library(if (length(a) > 1) a[2] else 'scantk', character.only=TRUE))
 ext <- 'inst/extdata/'
 future::plan(future::sequential)
 old <- exists('abmodel.fit.one.chrom')

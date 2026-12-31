@@ -1,7 +1,7 @@
 /*
  * abgp.c: prototype of a gradient-based fit of SCAN2's allele balance (AB) model.
  *
- * The model (r-scantk R/fitting.R, src/laplace.c): along a chromosome, hap1 read counts y at het SNPs are
+ * The model (r-scan2 R/fitting.R, src/laplace.c): along a chromosome, hap1 read counts y at het SNPs are
  * Binomial(d, logistic(f)), f ~ GP(0, K), K(r) = exp(a - r^2/b^2) + exp(c - r^2/d^2). The log marginal
  * likelihood is approximated by the Laplace method (Rasmussen & Williams, Algorithm 3.1) independently in
  * tiles of 100 consecutive SNPs, and summed. SCAN2 fits (a, log10 b, c, log10 d) by refined random search
@@ -9,7 +9,7 @@
  * from several starts, with each tile's Newton iterations warm-started from its last mode.
  *
  * Usage:
- *   abgp eval TILES.tsv a b c d          objective as r-scantk computes it (Newton from f = 0)
+ *   abgp eval TILES.tsv a b c d          objective as r-scan2 computes it (Newton from f = 0)
  *   abgp grad TILES.tsv a b c d          objective and gradient; checks the gradient by finite differences
  *   abgp random TILES.tsv N SEED         N random evaluations in SCAN2's initial box (timing)
  *   abgp fit TILES.tsv NSTARTS SEED      BFGS from NSTARTS random starts in the initial box
@@ -49,7 +49,7 @@ static long n_evals, n_newton;
 static int warm = 1;
 static double dbg_s1[4], dbg_s23[4];
 
-/* initial search box of r-scantk: a, log10 b, c, log10 d */
+/* initial search box of r-scan2: a, log10 b, c, log10 d */
 static const double LO[4] = {-7, 2, -7, 2}, HI[4] = {2, 4, 2, 6};
 
 static void load(const char *path) {
@@ -84,11 +84,11 @@ static double now(void) {
 }
 
 /*
- * One tile: Laplace approximation of log p(y | theta) (without the binomial coefficients, as r-scantk) and,
+ * One tile: Laplace approximation of log p(y | theta) (without the binomial coefficients, as r-scan2) and,
  * if grad, its gradient with respect to (a, log10 b, c, log10 d). Matrices are column-major n x n.
- * exact_scantk: Newton from f = 0 with r-scantk's stopping rule (relative change of logp < sqrt(eps)).
+ * exact_scan2: Newton from f = 0 with r-scan2's stopping rule (relative change of logp < sqrt(eps)).
  */
-static double tile_logp(Tile *T, const double *th, double *grad, int exact_scantk) {
+static double tile_logp(Tile *T, const double *th, double *grad, int exact_scan2) {
     const int n = T->n;
     const double a = th[0], b = pow(10, th[1]), c = th[2], dd = pow(10, th[3]);
     static double K[128 * 128], K1[128 * 128], K2[128 * 128], L[128 * 128], M[128 * 128], D1[128 * 128], D2[128 * 128];
@@ -107,7 +107,7 @@ static double tile_logp(Tile *T, const double *th, double *grad, int exact_scant
             K[i + j * n] = K[j + i * n] = k1 + k2;
         }
     }
-    for (int i = 0; i < n; i++) f[i] = (warm && !exact_scantk && T->have_f) ? T->f[i] : 0.0;
+    for (int i = 0; i < n; i++) f[i] = (warm && !exact_scan2 && T->have_f) ? T->f[i] : 0.0;
 
     double logp = -1, last = -INFINITY;
     int it = 0;
@@ -143,9 +143,9 @@ static double tile_logp(Tile *T, const double *th, double *grad, int exact_scant
         for (int i = 0; i < n; i++)
             logp += -av[i] * f[i] / 2.0 + (f[i] * T->y[i] - T->d[i] * log1p(exp(f[i]))) - log(L[i + i * n]);
         n_newton++;
-        if (exact_scantk ? !(fabs((logp - last) / logp) > tol && it < 50) : (df < 1e-9 || it >= 100)) break;
+        if (exact_scan2 ? !(fabs((logp - last) / logp) > tol && it < 50) : (df < 1e-9 || it >= 100)) break;
     }
-    if (!exact_scantk) { memcpy(T->f, f, n * sizeof(double)); T->have_f = 1; }
+    if (!exact_scan2) { memcpy(T->f, f, n * sizeof(double)); T->have_f = 1; }
     if (!grad) return logp;
 
     /* R&W Algorithm 5.1 at the mode f (recompute W, L, a there). */
@@ -214,11 +214,11 @@ static double tile_logp(Tile *T, const double *th, double *grad, int exact_scant
 }
 
 /* Sum over tiles; the gradient is that of R&W's log q at each tile's mode. */
-static double total(const double *th, double *grad, int exact_scantk) {
+static double total(const double *th, double *grad, int exact_scan2) {
     double s = 0, gt[4] = {0, 0, 0, 0}, gi[4];
     n_evals++;
     for (int t = 0; t < ntiles; t++) {
-        const double v = tile_logp(&tiles[t], th, grad ? gi : NULL, exact_scantk);
+        const double v = tile_logp(&tiles[t], th, grad ? gi : NULL, exact_scan2);
         if (isnan(v)) return NAN;
         s += v;
         if (grad) for (int p = 0; p < 4; p++) gt[p] += gi[p];
@@ -300,7 +300,7 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "eval") || !strcmp(argv[1], "grad")) {
         double th[4] = {atof(argv[3]), log10(atof(argv[4])), atof(argv[5]), log10(atof(argv[6]))};
         printf("tiles %d\n", ntiles);
-        printf("scantk objective (Newton from 0): %.6f\n", total(th, NULL, 1));
+        printf("scan2 objective (Newton from 0): %.6f\n", total(th, NULL, 1));
         if (!strcmp(argv[1], "grad")) {
             double g[4];
             const double v = total(th, g, 0);
@@ -342,7 +342,7 @@ int main(int argc, char **argv) {
             if (v > best) { best = v; memcpy(bth, th, sizeof th); }
         }
         const double dt = now() - t0;
-        printf("best: logp %.4f a %.4f b %.1f c %.4f d %.1f; scantk objective there %.4f\n", best, bth[0], pow(10, bth[1]), bth[2], pow(10, bth[3]), total(bth, NULL, 1));
+        printf("best: logp %.4f a %.4f b %.1f c %.4f d %.1f; scan2 objective there %.4f\n", best, bth[0], pow(10, bth[1]), bth[2], pow(10, bth[3]), total(bth, NULL, 1));
         printf("time %.2f s, evaluations %ld, Newton steps per tile per evaluation %.1f\n", dt, n_evals - 1, (double) n_newton / n_evals / ntiles);
         return 0;
     }

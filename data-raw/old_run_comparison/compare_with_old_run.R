@@ -359,7 +359,7 @@ for (cell in cells) {
     # call_mutations.R (the genotype rule)
     if ('genotype' %in% steps) timed(paste('genotype', cell), {
         old.object <- load1(old('call_mutations', cell, 'scan2_object.rda'))
-        pv <- old.object@pipeline.version   # the run's scantk version, build and git hash
+        pv <- old.object@pipeline.version   # the run's scan2 version, build and git hash
         object <- make_scan(config.path=config.yaml, single.cell=cell,
             pipeline.version=pv[['version']], pipeline.buildnum=pv[['buildnum']],
             pipeline.githash=pv[['githash']])
@@ -382,7 +382,7 @@ for (cell in cells) {
         compare_objects('genotype', paste(cell, 'scan2_object'), comparable_object(object), comparable_object(old.object))
     })
 
-    # summarize_object.R: summarizes the OLD scantk object, so only the
+    # summarize_object.R: summarizes the OLD scan2 object, so only the
     # summarization code is compared
     if ('summary' %in% steps) timed(paste('summary', cell), {
         smry <- make_summary_scantk(load1(old('call_mutations', cell, 'scan2_object.rda')), quiet=TRUE, preserve.object=FALSE)

@@ -244,11 +244,11 @@ setMethod("show", "summary.scantk", function(object) {
 #' large tables this way, so use `decompress_dt()` to read them, e.g.
 #' `decompress_dt(s@gatk)`.
 #'
-#' Compression uses [qs2::qs_serialize()]. Summaries made by scantk before
-#' 2.0 were compressed with the `qs` package, which was archived on CRAN.
+#' Compression uses [qs2::qs_serialize()]. Summaries made by the scan2 package
+#' before 2.0 were compressed with the `qs` package, which was archived on CRAN.
 #' `decompress_dt()` recognizes these by their header and reads them with
 #' `qs` if it is installed; otherwise it stops and suggests installing `qs`
-#' or re-creating the summary from the full scantk object.
+#' or re-creating the summary from the full object.
 #'
 #' Both functions return their input unchanged if it is already in the
 #' target form (a raw vector for `compress_dt()`, a data.table for
@@ -292,11 +292,11 @@ decompress_dt <- function(x) {
 
     if (is_qs_legacy(x)) {
         if (!has_qs())
-            stop(paste("this summary object was made by scantk < 2.0 and is compressed",
+            stop(paste("this summary object was made by the scan2 package < 2.0 and is compressed",
                 "with the 'qs' package, which is not installed (qs was archived on CRAN).",
                 "Either install qs (e.g., conda install -c conda-forge r-qs) or re-create the",
-                "summary from the full scantk object with SCAN2's scripts/summarize_object.R",
-                "(which calls make_summary_scantk())."))
+                "summary from the full object: make_summary_scantk(from_scan2(x)) with this package,",
+                "or classic SCAN2's scripts/summarize_object.R."))
         return(qs::qdeserialize(x))
     }
 

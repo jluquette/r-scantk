@@ -1,5 +1,5 @@
 # The grid search (abmodel_mode('legacy') and 'legacy-fast' use its likelihood)
-# must reproduce the original r-scantk 1.2.13 grid fit exactly: the final fit and
+# must reproduce the original r-scan2 1.2.13 grid fit exactly: the final fit and
 # every sampled log-likelihood. See data-raw/grid_fit_baseline. 1.2.13 was run on
 # x86-64 macOS and x86-64 Linux: their math libraries round a few log-likelihoods
 # differently in the last bit, so each has its own baseline. Coverage builds
@@ -9,7 +9,7 @@
 # recorded the baseline, and 1.21 leave it in different places) even though both
 # draw the same numbers for the fit.
 
-test_that("the grid-search AB fit reproduces r-scantk 1.2.13", {
+test_that("the grid-search AB fit reproduces r-scan2 1.2.13", {
     linux <- identical(Sys.info()[['sysname']], 'Linux')
     base <- readRDS(test_path('baselines',
         if (linux) 'grid_fit_legacy_tiny_v1.2.13_linux.rds' else 'grid_fit_legacy_tiny_v1.2.13.rds'))
