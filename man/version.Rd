@@ -2,23 +2,23 @@
 % Please edit documentation in R/accessors.R
 \name{version}
 \alias{version}
-\alias{version,SCAN2-method}
-\alias{version,summary.SCAN2-method}
+\alias{version,scantk-method}
+\alias{version,summary.scantk-method}
 \alias{version,list-method}
-\title{Package and pipeline versions that made a SCAN2 object}
+\title{Package and pipeline versions that made a scantk object}
 \usage{
 version(x)
 
-\S4method{version}{SCAN2}(x)
+\S4method{version}{scantk}(x)
 
-\S4method{version}{summary.SCAN2}(x)
+\S4method{version}{summary.scantk}(x)
 
 \S4method{version}{list}(x)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 }
 \value{
 A list with elements \code{package.version} (character) and
@@ -28,24 +28,24 @@ pipeline). For a list of objects, a list of such lists named by single
 cell ID.
 }
 \description{
-Returns the version of the scan2 R package and of the SCAN2 pipeline that
+Returns the version of the scantk R package and of the SCAN2 pipeline that
 made an object, so you can tell which software produced a result.
 }
 \details{
-When scan2 is attached, this generic masks the \code{version} object of base R
+When scantk is attached, this generic masks the \code{version} object of base R
 (the same as \link{R.version}); use \code{base::version} or \code{R.version} for that.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 version(s)
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -56,6 +56,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -69,4 +70,4 @@ Other scan2 object data access:
 \code{\link[=target_fdr]{target_fdr()}},
 \code{\link[=training]{training()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

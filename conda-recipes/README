@@ -1,9 +1,9 @@
 Mutation signature channels
 ---------------------------
-r-scan2 no longer depends on SigProfilerMatrixGenerator, reticulate or the
+r-scantk no longer depends on SigProfilerMatrixGenerator, reticulate or the
 BSgenome genome packages. The SCAN2 pipeline annotates SBS96 and ID83 channels
 with the bcftools +mutsigs plugin (https://github.com/jluquette/bcftools-mutsigs),
-which matches SigProfilerMatrixGenerator, and r-scan2 reads them from the GATK
+which matches SigProfilerMatrixGenerator, and r-scantk reads them from the GATK
 tables. The recipes for the SigProfiler suite were removed.
 
 

@@ -67,7 +67,7 @@ Fits the parameters of the Gaussian process that models allele balance
 along one chromosome of a single cell, from the phased germline het SNPs
 (training sites) in the integrated table. This is the allele balance
 model fitting step of the SCAN2 pipeline; the fits of all chromosomes
-become the \code{ab.fits} slot of a \link[=SCAN2-class]{SCAN2} object.
+become the \code{ab.fits} slot of a \link[=scantk-class]{scantk} object.
 }
 \details{
 The model: at each training SNP the reads on haplotype 1 are binomial
@@ -87,13 +87,13 @@ with many SNPs (e.g. crossbred mice).
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 if (nzchar(Sys.which("tabix"))) {
-    x <- example_scan2()
-    path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+    x <- example_scantk()
+    path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
     # Far fewer samples and steps than a real fit, to run quickly
     fit <- abmodel_fit_one_chrom(path, sc.sample="h25", chrom="22",
         genome.seqinfo=x@genome.seqinfo, n.logp.samples.per.chunk=100,

@@ -10,7 +10,7 @@
 #
 # Values are the plugin's VCF spelling: the SBS96 label for SNVs
 # (`G[C>T]T`), the ID83 label for indels (`1_Del_C_0`), `.` for none.
-# annotate_gatk() converts them to scan2's labels (`GCT:C>T`, `1:Del:C:0`).
+# annotate_gatk() converts them to scantk's labels (`GCT:C>T`, `1:Del:C:0`).
 #
 # Needs bcftools built with the plugin (BCFTOOLS, BCFTOOLS_PLUGINS) and a
 # FASTA of chr22 of each genome, made from the BSgenome packages the old

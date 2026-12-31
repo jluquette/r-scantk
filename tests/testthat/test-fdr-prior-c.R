@@ -4,10 +4,10 @@
 
 compare_burden <- function(fc, kind, seed, ...) {
     set.seed(seed, kind=kind)
-    a <- scan2:::estimate_somatic_burden_r(fc, ...)
+    a <- scantk:::estimate_somatic_burden_r(fc, ...)
     ra <- .Random.seed
     set.seed(seed, kind=kind)
-    b <- scan2:::estimate_somatic_burden(fc, ...)
+    b <- scantk:::estimate_somatic_burden(fc, ...)
     rb <- .Random.seed
     list(a=a, b=b, ra=ra, rb=rb)
 }
@@ -42,7 +42,7 @@ test_that("estimate_somatic_burden() matches at default sizes and with no overla
 })
 
 test_that("the C simulations reject bad weights", {
-    expect_error(.Call(scan2:::C_fdr_prior_fraction_embedded, c(0, 0), c(1, 1), 1L, 10L), "no positive weight")
-    expect_error(.Call(scan2:::C_fdr_prior_fraction_embedded, c(1, -1), c(1, 1), 1L, 10L), "bad weight")
-    expect_error(.Call(scan2:::C_fdr_prior_fraction_embedded, c(1, 1), c(1, 1, 1), 1L, 10L), "differ in length")
+    expect_error(.Call(scantk:::C_fdr_prior_fraction_embedded, c(0, 0), c(1, 1), 1L, 10L), "no positive weight")
+    expect_error(.Call(scantk:::C_fdr_prior_fraction_embedded, c(1, -1), c(1, 1), 1L, 10L), "bad weight")
+    expect_error(.Call(scantk:::C_fdr_prior_fraction_embedded, c(1, 1), c(1, 1, 1), 1L, 10L), "differ in length")
 })

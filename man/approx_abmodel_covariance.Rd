@@ -7,7 +7,7 @@
 approx_abmodel_covariance(object, bin.breaks = 10^(0:5))
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with its \code{gatk} table.}
+\item{object}{A \link[=scantk-class]{scantk} object with its \code{gatk} table.}
 
 \item{bin.breaks}{Distance breaks of the bins, in base pairs.}
 }
@@ -36,11 +36,11 @@ fail.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 set.seed(1)
 cors <- approx_abmodel_covariance(x)
 print(cors)

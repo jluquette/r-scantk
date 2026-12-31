@@ -2,26 +2,26 @@
 % Please edit documentation in R/accessors.R
 \name{target_fdr}
 \alias{target_fdr}
-\alias{target_fdr,SCAN2-method}
-\alias{target_fdr,summary.SCAN2-method}
+\alias{target_fdr,scantk-method}
+\alias{target_fdr,summary.scantk-method}
 \alias{target_fdr,list-method}
 \title{Target false discovery rate used to call mutations}
 \usage{
 target_fdr(x)
 
-\S4method{target_fdr}{SCAN2}(x)
+\S4method{target_fdr}{scantk}(x)
 
-\S4method{target_fdr}{summary.SCAN2}(x)
+\S4method{target_fdr}{summary.scantk}(x)
 
 \S4method{target_fdr}{list}(x)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 }
 \value{
-A number between 0 and 1. \code{NULL} for a \code{SCAN2} object whose
+A number between 0 and 1. \code{NULL} for a \code{scantk} object whose
 mutations have not been called. For a list, a numeric vector named by
 single cell ID.
 }
@@ -31,22 +31,22 @@ for a cell. Calls from \code{\link[=passing]{passing()}} and the burden from \co
 for this FDR.
 }
 \details{
-For a \link[=SCAN2-class]{SCAN2} object this is the \code{target.fdr} given to
-\code{\link[=call_mutations]{call_mutations()}}. For a \link[=summary.SCAN2-class]{summary.SCAN2} object it
+For a \link[=scantk-class]{scantk} object this is the \code{target.fdr} given to
+\code{\link[=call_mutations]{call_mutations()}}. For a \link[=summary.scantk-class]{summary.scantk} object it
 is the target FDR selected when the summary was made.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 target_fdr(s)
 target_fdr(list(s, s))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -57,6 +57,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -70,4 +71,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

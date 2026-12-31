@@ -19,22 +19,22 @@ objects named by single cell (the \verb{@single.cell} slot), without the
 skipped files.
 }
 \description{
-Loads \link[=summary.SCAN2-class]{summary.SCAN2} objects saved with \code{\link[=save]{save()}}
+Loads \link[=summary.scantk-class]{summary.scantk} objects saved with \code{\link[=save]{save()}}
 in \code{.rda} files, one per file.
 }
 \details{
 Each file must contain exactly one object. Files whose object is not a
-\code{summary.SCAN2} are skipped with a warning. With \code{paths} missing, every
+\code{summary.scantk} are skipped with a warning. With \code{paths} missing, every
 \code{.rda} file in the working directory is loaded: this is slow if some of
-them hold large objects such as full SCAN2 objects.
+them hold large objects such as full scantk objects.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 f <- tempfile(fileext=".rda")
 save(s, file=f)
 s2 <- load_summary(f, quiet=TRUE)
@@ -49,7 +49,7 @@ Other summary objects:
 \code{\link[=filter_gatk_potentially_shared]{filter_gatk_potentially_shared()}},
 \code{\link[=quantize_raw1]{quantize_raw1()}},
 \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}

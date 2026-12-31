@@ -24,10 +24,10 @@ test_that("Kalman log-likelihood equals the dense Laplace approximation (Matern 
 test_that("tiles likelihood with the Gaussian kernel is the grid search's objective", {
     h <- sim_hsnps(n=500)
     h$tile.id <- rep(1:5, each=100)
-    ctx <- scan2:::abmodel_approx_ctx(x=h$pos, y=h$phased.hap1, d=h$phased.hap1 + h$phased.hap2,
+    ctx <- scantk:::abmodel_approx_ctx(x=h$pos, y=h$phased.hap1, d=h$phased.hap1 + h$phased.hap2,
         hsnp.chunksize=100)
     old <- sapply(seq_len(nrow(params)), function(i)
-        scan2:::abmodel_approx_logp(params$a[i], params$b[i], params$c[i], params$d[i], ctx))
+        scantk:::abmodel_approx_logp(params$a[i], params$b[i], params$c[i], params$d[i], ctx))
     expect_equal(abmodel_logq(h, params, likelihood='tiles', kernel='gaussian'), old, tolerance=1e-12)
 })
 
@@ -112,7 +112,7 @@ test_that("minimal inputs", {
 })
 
 test_that("Kalman AB estimates of a region-restricted object use the whole chromosome", {
-    ext <- function(f) system.file("extdata", f, package="scan2")
+    ext <- function(f) system.file("extdata", f, package="scantk")
     int.tab <- ext("legacy_tiny_production_integrated_table.tab.gz")
     fits <- get(load(ext("legacy_tiny_fits.rda")))
     fits$kernel <- 'matern52'

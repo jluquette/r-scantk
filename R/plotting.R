@@ -143,7 +143,7 @@ id83.cols <- rep(c('#FBBD75', '#FC7F24', '#B0DB8E', '#3B9F36',
 #' `x` can be given in several forms:
 #' * a character vector of channel names, or a factor from [sbs96()] or
 #'   [id83()];
-#' * a [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class] object,
+#' * a [scantk][scantk-class] or [summary.scantk][summary.scantk-class] object,
 #'   or a list of either (not mixed): the passing calls are plotted, via
 #'   [mutsig()];
 #' * a spectrum ([base::table]), e.g. from [as_spectrum()];
@@ -190,7 +190,7 @@ id83.cols <- rep(c('#FBBD75', '#FC7F24', '#B0DB8E', '#3B9F36',
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_sbs96(s, show.types=TRUE)
 #' plot_id83(s)
 #'
@@ -253,7 +253,7 @@ prehelper_plot_mutsig <- function(x, factor.fn, eps=0, fraction=FALSE) {
             stop('factor.fn() does not match sbs96 or id83')
         }
 
-        if (is(x, 'SCAN2') || is(x, 'summary.SCAN2') || is(x, 'list')) {
+        if (is(x, 'scantk') || is(x, 'summary.scantk') || is(x, 'list')) {
             spectrum <- mutsig(x, sigtype=mode, eps=eps, fraction=fraction)
         } else {
             if (is.data.table(x)) {
@@ -270,7 +270,7 @@ prehelper_plot_mutsig <- function(x, factor.fn, eps=0, fraction=FALSE) {
                 # nothing to do
                 spectrum <- x
             } else {
-                stop("x must be character, factor, table, data.table or a SCAN2 object")
+                stop("x must be character, factor, table, data.table or a scantk object")
             }
             spectrum <- t(t(spectrum))
             colnames(spectrum) <- sample.name
@@ -416,7 +416,7 @@ helper_plot_mutsig_one <- function(spectrum, colors, ylim, mar, title=NULL, titl
 #' @keywords internal
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' d <- dat(s)
 #' fc <- fcontrol(germ.df=d[training.site == TRUE & muttype == "snv"],
 #'     som.df=d[somatic.candidate == TRUE & muttype == "snv"], bins=10)
@@ -424,7 +424,7 @@ helper_plot_mutsig_one <- function(spectrum, colors, ylim, mar, title=NULL, titl
 #' \dontrun{
 #' # Needs a SCAN-SNV per-site AB object
 #' plot_ab(ab)
-#' # Fails: match.fdr() is not defined in scan2
+#' # Fails: match.fdr() is not defined in scantk
 #' plot_fdr(fc)
 #' }
 plot_ab <- function(ab) {
@@ -487,7 +487,7 @@ plot_fdr <- function(fc, dps=c(10,20,30,60,100,200), target.fdr=0.1, div=2) {
 # NOTE: `site` plots the `site`th row in the raw data table, whether that is
 # a candidate somatic mutation, germline variant, or not even a valid candidate
 # in this cell. Since the raw data table rows differ, `site` corresponds to
-# different locations in full SCAN2 objects and summary objects!
+# different locations in full scantk objects and summary objects!
 
 #' Plot the allele balance model around a site
 #'
@@ -499,7 +499,7 @@ plot_fdr <- function(fc, dps=c(10,20,30,60,100,200), target.fdr=0.1, div=2) {
 #'
 #' Choose the site either by `site`, a row number of the object's raw GATK
 #' table, or by `chrom` and `position`. Row numbers differ between a full
-#' [SCAN2][SCAN2-class] object and its [summary.SCAN2][summary.SCAN2-class],
+#' [scantk][scantk-class] object and its [summary.scantk][summary.scantk-class],
 #' so the same `site` is a different locus in each. The chosen site's row is
 #' printed.
 #'
@@ -526,12 +526,12 @@ plot_fdr <- function(fc, dps=c(10,20,30,60,100,200), target.fdr=0.1, div=2) {
 #' stored at each site is used instead; each site is flipped on its own to
 #' match its VAF, so the curve can look jagged.
 #'
-#' The `summary.SCAN2` method uses 10 kb flanks by default, because a summary
+#' The `summary.scantk` method uses 10 kb flanks by default, because a summary
 #' keeps only sites near each candidate. `helper_plot_region()` does the
 #' work on a GATK table and AB fits.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object.
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object.
 #' @param site Row number of the site in the object's raw GATK table. Give
 #'   either `site` or both `chrom` and `position`.
 #' @param chrom Chromosome of the site.
@@ -551,16 +551,16 @@ plot_fdr <- function(fc, dps=c(10,20,30,60,100,200), target.fdr=0.1, div=2) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' plot_region(x, site=1)
 #' plot_region(x, chrom="22", position=30008461, upstream=2e4, downstream=2e4)
 #'
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_region(s, site=1, recompute=FALSE)
 setGeneric("plot_region", function(object, site=NA, chrom=NA, position=NA, upstream=5e4, downstream=5e4, gp.extend=1e5, n.gp.points=100, recompute=TRUE, show.all.candidates=FALSE)
     standardGeneric("plot_region"))
 #' @rdname plot_region
-setMethod("plot_region", "SCAN2", function(object, site=NA, chrom=NA, position=NA,
+setMethod("plot_region", "scantk", function(object, site=NA, chrom=NA, position=NA,
     upstream=5e4, downstream=5e4, gp.extend=1e5, n.gp.points=100, recompute=TRUE, show.all.candidates=FALSE)
 {
     check_slots(object, c('gatk', 'ab.estimates'))
@@ -575,7 +575,7 @@ setMethod("plot_region", "SCAN2", function(object, site=NA, chrom=NA, position=N
 
 
 #' @rdname plot_region
-setMethod("plot_region", "summary.SCAN2", function(object, site=NA, chrom=NA, position=NA,
+setMethod("plot_region", "summary.scantk", function(object, site=NA, chrom=NA, position=NA,
     upstream=1e4, downstream=1e4, gp.extend=1e5, n.gp.points=100, recompute=TRUE, show.all.candidates=FALSE)
 {
     check_slots(object, c('gatk'))
@@ -805,15 +805,15 @@ plot_gp_confidence <- function(pos, gp.mu, gp.sd, df, sd.mult=2,
 #' approximation from neighboring hSNPs, the same corrected, and the fitted
 #' model averaged over chromosomes (red). Dotted vertical lines mark 150 and
 #' 300 bp. For a list of objects, only the fitted curve of each object is
-#' drawn, to avoid clutter. A full [SCAN2][SCAN2-class] object computes the
+#' drawn, to avoid clutter. A full [scantk][scantk-class] object computes the
 #' neighbor correlations on the fly, which takes several seconds; a summary
 #' stores them.
 #'
 #' `helper_plot_abmodel_cov()` plots a matrix from `abmodel_cov(type="all")`.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects.
 #' @param approx A matrix with columns `dist`, `neighbor`,
 #'   `neighbor.corrected` and `fit`, from `abmodel_cov(x, type="all")`.
 #' @param ... Passed to [graphics::plot()] or, for a list, to
@@ -823,23 +823,23 @@ plot_gp_confidence <- function(pos, gp.mu, gp.sd, df, sd.mult=2,
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_abmodel_cov(s)
 #' plot_abmodel_cov(list(s, s))
 setGeneric("plot_abmodel_cov", function(x, ...) standardGeneric("plot_abmodel_cov"))
 #' @rdname plot_abmodel_cov
-setMethod("plot_abmodel_cov", "SCAN2", function(x, ...) {
+setMethod("plot_abmodel_cov", "scantk", function(x, ...) {
     helper_plot_abmodel_cov(abmodel_cov(x, type='all'), ...)
 })
 
 #' @rdname plot_abmodel_cov
-setMethod("plot_abmodel_cov", "summary.SCAN2", function(x, ...) {
+setMethod("plot_abmodel_cov", "summary.scantk", function(x, ...) {
     helper_plot_abmodel_cov(abmodel_cov(x, type='all'), ...)
 })
 
 #' @rdname plot_abmodel_cov
 setMethod("plot_abmodel_cov", "list", function(x, ...) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     # Only allow fit plotting since other lines would be too crowded
     m <- abmodel_cov(x, type='fit')
@@ -878,8 +878,8 @@ helper_plot_abmodel_cov <- function(approx, ...) {
 #'
 #' `helper_plot_depth_profile()` plots depth tables directly.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object.
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object.
 #' @param maxdp Highest depth in the depth table. Defaults to the depth at
 #'   which the table was clamped (`clamp.dp`).
 #' @param keep.zero If `TRUE`, keep positions with depth 0.
@@ -895,13 +895,13 @@ helper_plot_abmodel_cov <- function(approx, ...) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_depth_profile(s)
 #' plot_depth_profile(s, quantile=0.9)
 setGeneric("plot_depth_profile", function(object, maxdp, keep.zero=FALSE, quantile=0.99)
     standardGeneric("plot_depth_profile"))
 #' @rdname plot_depth_profile
-setMethod("plot_depth_profile", "SCAN2", function(object, maxdp, keep.zero=FALSE, quantile=0.99) {
+setMethod("plot_depth_profile", "scantk", function(object, maxdp, keep.zero=FALSE, quantile=0.99) {
     d <- object@depth.profile$dptab
     if (missing(maxdp))
         maxdp <- object@depth.profile$clamp.dp
@@ -909,7 +909,7 @@ setMethod("plot_depth_profile", "SCAN2", function(object, maxdp, keep.zero=FALSE
 })
 
 #' @rdname plot_depth_profile
-setMethod("plot_depth_profile", "summary.SCAN2", function(object, maxdp, keep.zero=FALSE, quantile=0.99) {
+setMethod("plot_depth_profile", "summary.scantk", function(object, maxdp, keep.zero=FALSE, quantile=0.99) {
     d <- decompress_dt(object@depth.profile$dptab)
     if (missing(maxdp))
         maxdp <- object@depth.profile$clamp.dp
@@ -974,12 +974,12 @@ helper_plot_depth_profile <- function(d, sex.ds, maxdp, keep.zero=FALSE, quantil
 #' at least `min.tiles` tiles are drawn: with about one germline het SNP
 #' per 1.5 kb in humans, 150 tiles of 1 kb hold roughly 100 hSNPs.
 #'
-#' A [SCAN2][SCAN2-class] object recomputes the assessment; a
-#' [summary.SCAN2][summary.SCAN2-class] object uses the stored one.
+#' A [scantk][scantk-class] object recomputes the assessment; a
+#' [summary.scantk][summary.scantk-class] object uses the stored one.
 #' `helper_plot_sensitivity()` draws one panel from two assessment tables.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object with spatial sensitivity
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object with spatial sensitivity
 #'   computed.
 #' @param min.tiles Minimum number of tiles for a group to be plotted.
 #' @param maj,min Assessment tables for the major and minor allele, with
@@ -992,12 +992,12 @@ helper_plot_depth_profile <- function(d, sex.ds, maxdp, keep.zero=FALSE, quantil
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' # The tiny example region has few tiles, so lower min.tiles
 #' plot_sensitivity(s, min.tiles=10)
 setGeneric('plot_sensitivity', function(object, min.tiles=150) standardGeneric('plot_sensitivity'))
 #' @rdname plot_sensitivity
-setMethod('plot_sensitivity', 'SCAN2', function(object, min.tiles=150) {
+setMethod('plot_sensitivity', 'scantk', function(object, min.tiles=150) {
     layout(t(1:2))
     for (mt in c('snv', 'indel')) {
         helper_plot_sensitivity(
@@ -1008,7 +1008,7 @@ setMethod('plot_sensitivity', 'SCAN2', function(object, min.tiles=150) {
 })
 
 #' @rdname plot_sensitivity
-setMethod('plot_sensitivity', 'summary.SCAN2', function(object, min.tiles=150) {
+setMethod('plot_sensitivity', 'summary.scantk', function(object, min.tiles=150) {
     layout(t(1:2))
     for (mt in c('snv', 'indel')) {
         helper_plot_sensitivity(
@@ -1052,13 +1052,13 @@ helper_plot_sensitivity <- function(maj, min, main, min.tiles=150) {
 #' sensitivity are not expected to agree closely. Bins with fewer than
 #' `min.tiles` tiles are dropped.
 #'
-#' A [summary.SCAN2][summary.SCAN2-class] object uses its stored assessment
-#' and plots all covariates by default. A [SCAN2][SCAN2-class] object
+#' A [summary.scantk][summary.scantk-class] object uses its stored assessment
+#' and plots all covariates by default. A [scantk][scantk-class] object
 #' computes the assessment for `covs`, which must then be given.
 #' `helper_plot_sensitivity_covs()` plots an assessment table.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object with spatial sensitivity
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object with spatial sensitivity
 #'   computed.
 #' @param covs Covariate names, e.g. `"gp.sd"`, `"abs(gp.mu)"` or
 #'   `"mean.sc.dp"`. Optional for summary objects.
@@ -1072,24 +1072,24 @@ helper_plot_sensitivity <- function(maj, min, main, min.tiles=150) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_sensitivity_covs(s, covs=c("gp.sd", "mean.sc.dp"), min.tiles=10)
 #'
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' plot_sensitivity_covs(x, covs="gp.sd", muttype="snv", min.tiles=10)
 setGeneric('plot_sensitivity_covs', function(object, covs, muttype=c('snv', 'indel'), min.tiles=150)
     standardGeneric('plot_sensitivity_covs'))
 #' @rdname plot_sensitivity_covs
-setMethod('plot_sensitivity_covs', 'SCAN2',
+setMethod('plot_sensitivity_covs', 'scantk',
     function(object, covs, muttype=c('snv', 'indel'), min.tiles=150) {
     if (missing(covs))
-        stop("covs must be given for a SCAN2 object (only summary objects store an assessment of all covariates)")
+        stop("covs must be given for a scantk object (only summary objects store an assessment of all covariates)")
     tab <- rbindlist(lapply(covs, function(cov) assess_covariate(object=object, cov=cov)[n.tiles >= min.tiles]))
     helper_plot_sensitivity_covs(tab=tab, muttype=muttype)
 })
 
 #' @rdname plot_sensitivity_covs
-setMethod('plot_sensitivity_covs', 'summary.SCAN2',
+setMethod('plot_sensitivity_covs', 'summary.scantk',
     function(object, covs, muttype=c('snv', 'indel'), min.tiles=150) {
     tab <- object@spatial.sensitivity$covariate.assessment[n.tiles >= min.tiles]
     if (missing(covs))
@@ -1150,9 +1150,9 @@ helper_plot_sensitivity_covs <- function(tab, muttype=c('snv', 'indel'), covs=un
 #' control the FDR. A dashed line marks the target FDR used for the calls.
 #'
 #' The metrics come from [summarize_call_mutations_and_mutburden()]. For a
-#' [SCAN2][SCAN2-class] object they are computed on the fly, which repeats
+#' [scantk][scantk-class] object they are computed on the fly, which repeats
 #' mutation calling over a grid of parameters and is slow (about 40 minutes
-#' on 30x data); a [summary.SCAN2][summary.SCAN2-class] object stores them.
+#' on 30x data); a [summary.scantk][summary.scantk-class] object stores them.
 #' The table holds every combination of the tested `min.sc.dp` and
 #' `max.bulk.alt` values, and the plots draw all rows for the mutation type
 #' without separating these combinations.
@@ -1160,8 +1160,8 @@ helper_plot_sensitivity_covs <- function(tab, muttype=c('snv', 'indel'), covs=un
 #' `helper_plot_target_fdr_effect()` draws both panels from a metrics table;
 #' `helper_plot_ideal_fdr_interpretation()` draws only the bottom one.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object with mutations called.
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object with mutations called.
 #' @param muttype `"snv"` or `"indel"`.
 #' @param tab Rows of the `metrics` table from
 #'   [summarize_call_mutations_and_mutburden()] for one mutation type, with
@@ -1174,16 +1174,16 @@ helper_plot_sensitivity_covs <- function(tab, muttype=c('snv', 'indel'), covs=un
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_target_fdr_effect(s, muttype="snv")
 #' \dontrun{
 #' # Slow: recomputes calls over a grid of parameters
-#' plot_target_fdr_effect(example_scan2())
+#' plot_target_fdr_effect(example_scantk())
 #' }
 setGeneric('plot_target_fdr_effect', function(object, muttype=c('snv', 'indel'))
     standardGeneric('plot_target_fdr_effect'))
 #' @rdname plot_target_fdr_effect
-setMethod('plot_target_fdr_effect', 'SCAN2',
+setMethod('plot_target_fdr_effect', 'scantk',
     function(object, muttype=c('snv', 'indel'))
 {
     # this.muttype - don't name this "muttype" because that matches a column name in
@@ -1195,7 +1195,7 @@ setMethod('plot_target_fdr_effect', 'SCAN2',
 })
 
 #' @rdname plot_target_fdr_effect
-setMethod('plot_target_fdr_effect', 'summary.SCAN2',
+setMethod('plot_target_fdr_effect', 'summary.scantk',
     function(object, muttype=c('snv', 'indel'))
 {
     # this.muttype - don't name this "muttype" because that matches a column name in
@@ -1264,8 +1264,8 @@ helper_plot_ideal_fdr_interpretation <- function(tab, selected.target.fdr) {
 #' FDR used for the calls.
 #'
 #' The burdens come from [summarize_call_mutations_and_mutburden()]: on the
-#' fly (slow) for a [SCAN2][SCAN2-class] object, stored for a
-#' [summary.SCAN2][summary.SCAN2-class] object. As in
+#' fly (slow) for a [scantk][scantk-class] object, stored for a
+#' [summary.scantk][summary.scantk-class] object. As in
 #' [plot_target_fdr_effect()], all tested `min.sc.dp` and `max.bulk.alt`
 #' combinations are drawn together. If no burden could be estimated (for
 #' example too few germline sites), the plot stops with an error about
@@ -1295,7 +1295,7 @@ helper_plot_ideal_fdr_interpretation <- function(tab, selected.target.fdr) {
 setGeneric('plot_mutburden', function(object, muttype=c('snv', 'indel'))
     standardGeneric('plot_mutburden'))
 #' @rdname plot_mutburden
-setMethod('plot_mutburden', 'SCAN2',
+setMethod('plot_mutburden', 'scantk',
     function(object, muttype=c('snv', 'indel'))
 {
     # this.muttype - don't name this "muttype" because that matches a column name in
@@ -1308,7 +1308,7 @@ setMethod('plot_mutburden', 'SCAN2',
 })
 
 #' @rdname plot_mutburden
-setMethod('plot_mutburden', 'summary.SCAN2',
+setMethod('plot_mutburden', 'summary.scantk',
     function(object, muttype=c('snv', 'indel'))
 {
     # this.muttype - don't name this "muttype" because that matches a column name in
@@ -1350,13 +1350,13 @@ helper_plot_mutburden <- function(tab, selected.fdr) {
 #' curves are drawn, overlaid in one panel. Single objects default to
 #' `separate=TRUE` and lists to `separate=FALSE`.
 #'
-#' A [SCAN2][SCAN2-class] object computes the binned counts on the fly; a
-#' [summary.SCAN2][summary.SCAN2-class] object stores them.
+#' A [scantk][scantk-class] object computes the binned counts on the fly; a
+#' [summary.scantk][summary.scantk-class] object stores them.
 #' `helper_plot_gc_bias()` plots precomputed matrices.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects.
 #' @param separate If `TRUE`, one panel per cell with the binned data; if
 #'   `FALSE`, overlaid bias curves only.
 #' @param gc.bias A matrix from [gc_bias()]: GC fraction, then one column
@@ -1372,23 +1372,23 @@ helper_plot_mutburden <- function(tab, selected.fdr) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_gc_bias(s)
 #' plot_gc_bias(list(s, s))
 setGeneric('plot_gc_bias', function(x, separate=TRUE, ...) standardGeneric('plot_gc_bias'))
 #' @rdname plot_gc_bias
-setMethod('plot_gc_bias', 'SCAN2', function(x, separate=TRUE, ...) {
+setMethod('plot_gc_bias', 'scantk', function(x, separate=TRUE, ...) {
     helper_plot_gc_bias(gc_bias(x), binned.counts=binned_counts(x, type='ratio', along='gc'), separate=separate, ...)
 })
 
 #' @rdname plot_gc_bias
-setMethod('plot_gc_bias', 'summary.SCAN2', function(x, separate=TRUE, ...) {
+setMethod('plot_gc_bias', 'summary.scantk', function(x, separate=TRUE, ...) {
     helper_plot_gc_bias(gc_bias(x), binned.counts=binned_counts(x, type='ratio', along='gc'), separate=separate, ...)
 })
 
 #' @rdname plot_gc_bias
 setMethod('plot_gc_bias', 'list', function(x, separate=FALSE, ...) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     helper_plot_gc_bias(gc_bias(x), binned.counts=binned_counts(x, type='ratio', along='gc'), separate=separate, ...)
 })
@@ -1449,13 +1449,13 @@ helper_plot_gc_bias <- function(gc.bias, binned.counts, separate=FALSE, max.nrow
 #' columns of at most `max.nrow` panels. The `type` default of the methods
 #' is `"cnv"`.
 #'
-#' A [SCAN2][SCAN2-class] object collapses, corrects and segments the bins
-#' on the fly; a [summary.SCAN2][summary.SCAN2-class] object stores them.
+#' A [scantk][scantk-class] object collapses, corrects and segments the bins
+#' on the fly; a [summary.scantk][summary.scantk-class] object stores them.
 #' `helper_plot_binned_counts()` plots one binned count table.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects.
 #' @param type `"cnv"`, `"count"`, `"ratio"` or `"ratio.gcnorm"`; see
 #'   Details.
 #' @param max.nrow Maximum number of panels per column for a list.
@@ -1470,13 +1470,13 @@ helper_plot_gc_bias <- function(gc.bias, binned.counts, separate=FALSE, max.nrow
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_binned_counts(s)
 #' plot_binned_counts(s, type="ratio.gcnorm")
 #' plot_binned_counts(list(s, s), type="count")
 setGeneric('plot_binned_counts', function(x, type=c('cnv', 'count', 'ratio', 'ratio.gcnorm'), max.nrow=7) standardGeneric('plot_binned_counts'))
 #' @rdname plot_binned_counts
-setMethod('plot_binned_counts', 'SCAN2',
+setMethod('plot_binned_counts', 'scantk',
     function(x, type=c('cnv', 'count', 'ratio', 'ratio.gcnorm'), max.nrow=7)
 {
     bc <- summarize_binned_counts(x, quiet=FALSE)$sc
@@ -1484,7 +1484,7 @@ setMethod('plot_binned_counts', 'SCAN2',
 })
 
 #' @rdname plot_binned_counts
-setMethod('plot_binned_counts', 'summary.SCAN2',
+setMethod('plot_binned_counts', 'summary.scantk',
     function(x, type=c('cnv', 'count', 'ratio', 'ratio.gcnorm'), max.nrow=7)
 {
     helper_plot_binned_counts(x@binned.counts$sc, sample.name=x@single.cell, type=type)
@@ -1494,7 +1494,7 @@ setMethod('plot_binned_counts', 'summary.SCAN2',
 setMethod('plot_binned_counts', 'list',
     function(x, type=c('cnv', 'count', 'ratio', 'ratio.gcnorm'), max.nrow=7)
 {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     nrow <- min(length(x), max.nrow)
     layout(matrix(1:(ceiling(length(x)/nrow)*nrow), nrow=nrow))
@@ -1578,9 +1578,9 @@ helper_plot_binned_counts <- function(binned.counts, sample.name, ylim, ylab, ty
 #' [ab_distn()]. [stats::density()] may warn that the bandwidth ignores the
 #' weights; this is expected.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects.
 #' @param type `"af"` for observed VAF or `"ab"` for the allele balance
 #'   estimate.
 #' @param abmat A matrix from [ab_distn()]: the grid, then one density
@@ -1591,23 +1591,23 @@ helper_plot_binned_counts <- function(binned.counts, sample.name, ylim, ylab, ty
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_ab_distn(s)
 #' plot_ab_distn(list(s, s), type="ab", col=1:2)
 setGeneric('plot_ab_distn', function(x, type=c('af', 'ab'), ...) standardGeneric('plot_ab_distn'))
 #' @rdname plot_ab_distn
-setMethod('plot_ab_distn', 'SCAN2', function(x, type=c('af', 'ab'), ...) {
+setMethod('plot_ab_distn', 'scantk', function(x, type=c('af', 'ab'), ...) {
     helper_plot_ab_distn(ab_distn(x, type), ...)
 })
 
 #' @rdname plot_ab_distn
-setMethod('plot_ab_distn', 'summary.SCAN2', function(x, type=c('af', 'ab'), ...) {
+setMethod('plot_ab_distn', 'summary.scantk', function(x, type=c('af', 'ab'), ...) {
     helper_plot_ab_distn(ab_distn(x, type), ...)
 })
 
 #' @rdname plot_ab_distn
 setMethod('plot_ab_distn', 'list', function(x, type=c('af', 'ab'), ...) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     helper_plot_ab_distn(ab_distn(x, type=type), ...)
 })
@@ -1635,9 +1635,9 @@ helper_plot_ab_distn <- function(abmat, ...) {
 #' [plot_depth_profile()] for single cell depth against bulk depth.
 #' `helper_plot_dp_distn()` plots a matrix from [dp_distn()].
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects.
 #' @param dpmat A matrix from [dp_distn()]: depth (from 0), then one column
 #'   of base counts per cell.
 #' @param ... Passed to [graphics::matplot()] and [graphics::points()].
@@ -1646,22 +1646,22 @@ helper_plot_ab_distn <- function(abmat, ...) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_dp_distn(s)
 setGeneric('plot_dp_distn', function(x, ...) standardGeneric('plot_dp_distn'))
 #' @rdname plot_dp_distn
-setMethod('plot_dp_distn', 'SCAN2', function(x, ...) {
+setMethod('plot_dp_distn', 'scantk', function(x, ...) {
     helper_plot_dp_distn(dp_distn(x), ...)
 })
 
 #' @rdname plot_dp_distn
-setMethod('plot_dp_distn', 'summary.SCAN2', function(x, ...) {
+setMethod('plot_dp_distn', 'summary.scantk', function(x, ...) {
     helper_plot_dp_distn(dp_distn(x), ...)
 })
 
 #' @rdname plot_dp_distn
 setMethod('plot_dp_distn', 'list', function(x, ...) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
 
     helper_plot_dp_distn(dp_distn(x), ...)
@@ -1697,9 +1697,9 @@ helper_plot_dp_distn <- function(dpmat, ...) {
 #'
 #' `helper_plot_mapd()` plots the output of [mapd()].
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects.
 #' @param type `"curve"` for MAPD by bin size or `"canonical"` for one
 #'   value per cell.
 #' @param mapds Output of [mapd()] with the same `type`.
@@ -1709,23 +1709,23 @@ helper_plot_dp_distn <- function(dpmat, ...) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_mapd(s)
 #' plot_mapd(list(s, s), type="canonical")
 setGeneric('plot_mapd', function(x, type=c('curve', 'canonical'), ...) standardGeneric('plot_mapd'))
 #' @rdname plot_mapd
-setMethod('plot_mapd', 'SCAN2', function(x, type=c('curve', 'canonical'), ...) {
+setMethod('plot_mapd', 'scantk', function(x, type=c('curve', 'canonical'), ...) {
     helper_plot_mapd(mapd(x, type), type=type, ...)
 })
 
 #' @rdname plot_mapd
-setMethod('plot_mapd', 'summary.SCAN2', function(x, type=c('curve', 'canonical'), ...) {
+setMethod('plot_mapd', 'summary.scantk', function(x, type=c('curve', 'canonical'), ...) {
     helper_plot_mapd(mapd(x, type), type=type, ...)
 })
 
 #' @rdname plot_mapd
 setMethod('plot_mapd', 'list', function(x, type=c('curve', 'canonical'), ...) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     helper_plot_mapd(mapd(x, type=type), type=type, ...)
 })
@@ -1770,9 +1770,9 @@ helper_plot_mapd <- function(mapds, type=c('curve', 'canonical'), ...) {
 #' `helper_plot_mutsig_rescue()` draws the figure from objects and one
 #' rescue result.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
-#'   object, or a non-empty list whose elements are all `SCAN2` or all
-#'   `summary.SCAN2` objects, with signature-based rescue applied.
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
+#'   object, or a non-empty list whose elements are all `scantk` or all
+#'   `summary.scantk` objects, with signature-based rescue applied.
 #' @param muttype `"snv"` or `"indel"`.
 #' @param mutsig.rescue One element of the `mutsig.rescue` slot, with
 #'   `true.sig` and `artifact.sig` spectra.
@@ -1788,13 +1788,13 @@ helper_plot_mapd <- function(mapds, type=c('curve', 'canonical'), ...) {
 #' }
 setGeneric('plot_mutsig_rescue', function(x, muttype=c('snv', 'indel')) standardGeneric('plot_mutsig_rescue'))
 #' @rdname plot_mutsig_rescue
-setMethod('plot_mutsig_rescue', 'SCAN2', function(x, muttype=c('snv', 'indel')) {
+setMethod('plot_mutsig_rescue', 'scantk', function(x, muttype=c('snv', 'indel')) {
     muttype <- match.arg(muttype)
     helper_plot_mutsig_rescue(x=x, mutsig.rescue=x@mutsig.rescue[[muttype]], muttype=muttype)
 })
 
 #' @rdname plot_mutsig_rescue
-setMethod('plot_mutsig_rescue', 'summary.SCAN2', function(x, muttype=c('snv', 'indel')) {
+setMethod('plot_mutsig_rescue', 'summary.scantk', function(x, muttype=c('snv', 'indel')) {
     muttype <- match.arg(muttype)
     helper_plot_mutsig_rescue(x=x, mutsig.rescue=x@mutsig.rescue[[muttype]], muttype=muttype)
 })
@@ -1802,7 +1802,7 @@ setMethod('plot_mutsig_rescue', 'summary.SCAN2', function(x, muttype=c('snv', 'i
 #' @rdname plot_mutsig_rescue
 setMethod('plot_mutsig_rescue', 'list', function(x, muttype=c('snv', 'indel')) {
     muttype <- match.arg(muttype)
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     # Assumes the whole list comes from the same batch.  No perfect way
     # to assert that.
@@ -1864,8 +1864,8 @@ helper_plot_mutsig_rescue <- function(x, mutsig.rescue, muttype=c('snv', 'indel'
 #'
 #' `helper_plot_shared()` plots a table of shared sites.
 #'
-#' @param x A non-empty list whose elements are all [SCAN2][SCAN2-class] or
-#'   all [summary.SCAN2][summary.SCAN2-class] objects.
+#' @param x A non-empty list whose elements are all [scantk][scantk-class] or
+#'   all [summary.scantk][summary.scantk-class] objects.
 #' @param muttype `"both"`, `"snv"` or `"indel"`.
 #' @param method `"calls"` or `"classifier"`: how sharing is determined;
 #'   see [shared()].
@@ -1879,7 +1879,7 @@ helper_plot_mutsig_rescue <- function(x, mutsig.rescue, muttype=c('snv', 'indel'
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' plot_shared(list(s, s))   # the example cell shares nothing
 #'
 #' # A toy table of shared sites
@@ -1890,7 +1890,7 @@ setGeneric('plot_shared', function(x, muttype=c('both', 'snv', 'indel'), method=
 
 #' @rdname plot_shared
 setMethod('plot_shared', 'list', function(x, muttype=c('both', 'snv', 'indel'), method=c('calls', 'classifier')) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     helper_plot_shared(shared(x, muttype=muttype, method=method))
 })

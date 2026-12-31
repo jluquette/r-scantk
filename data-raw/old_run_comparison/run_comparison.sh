@@ -1,10 +1,10 @@
 #!/bin/bash
-# Compare the modernized scan2 package with a pre-modernization pipeline run.
+# Compare the modernized scantk package with a pre-modernization pipeline run.
 # See compare_with_old_run.R for what is compared.
 #
 # Usage: run_comparison.sh old_run_dir work_dir n_cores [ steps ]
 #
-# Needs: Rscript with the modernized scan2 first on .libPaths() (e.g. via
+# Needs: Rscript with the modernized scantk first on .libPaths() (e.g. via
 # R_LIBS), bcftools built with the +mutsigs plugin (BCFTOOLS,
 # BCFTOOLS_PLUGINS; see add_mutsig_column.sh), bedtools, bgzip and tabix.
 set -euo pipefail

@@ -34,11 +34,11 @@ a numerically safer form that cannot overflow, though it still rounds to
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 fit <- x@ab.fits
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"][1:150]
 ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,

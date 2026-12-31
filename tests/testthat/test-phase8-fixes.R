@@ -1,10 +1,10 @@
 # Unit tests for bugs fixed in plan Phase 8 (fixes that keep computed output).
 
 fresh_scan <- function()
-    make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"),
+    make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"),
         single.cell="h25")
 
-test_that("show() works on a fresh SCAN2 object", {
+test_that("show() works on a fresh scantk object", {
     x <- fresh_scan()
     out <- capture.output(show(x))
     expect_true(any(grepl("AB model parameters: (no data)", out, fixed=TRUE)))
@@ -15,7 +15,7 @@ test_that("summarize_ab_fits() handles an object without AB model fits", {
     expect_equal(summarize_ab_fits(x, quiet=TRUE)$message, "AB model fit not computed")
 })
 
-test_that("validity checks accept a real SCAN2 object and reject a malformed one", {
+test_that("validity checks accept a real scantk object and reject a malformed one", {
     x <- readRDS(baseline_path("legacy_tiny", legacy=FALSE))
     expect_true(validObject(x))
     x@ab.fits <- x@ab.fits[, c("a", "b")]
@@ -23,7 +23,7 @@ test_that("validity checks accept a real SCAN2 object and reject a malformed one
 })
 
 test_that("show() prints a summary object", {
-    s <- methods::new("summary.SCAN2", genome.string="hs37d5", single.cell="cell1",
+    s <- methods::new("summary.scantk", genome.string="hs37d5", single.cell="cell1",
         bulk="bulk1", sex="female", amplification="MDA",
         gatk.calls=data.table::data.table(muttype=c("snv", "snv", "indel"),
             pass=c(TRUE, FALSE, TRUE), rescue=c(FALSE, TRUE, FALSE)))
@@ -37,7 +37,7 @@ test_that("load_summary() returns NULL with a warning for one non-summary file",
     f <- tempfile(fileext=".rda")
     not.a.summary <- 1:3
     save(not.a.summary, file=f)
-    expect_warning(r <- load_summary(f, quiet=TRUE), "non-summary.SCAN2")
+    expect_warning(r <- load_summary(f, quiet=TRUE), "non-summary.scantk")
     expect_null(r)
 })
 
@@ -47,7 +47,7 @@ test_that("estimate_somatic_burden_r()'s diagnostic plot runs", {
     # the simulations; evaluate its definition
     stmts <- as.list(body(estimate_somatic_burden_r))[-1]
     is.sim <- vapply(stmts, function(st) is.call(st) && identical(st[[2]], as.name("sim")), logical(1))
-    e <- new.env(parent=asNamespace("scan2"))
+    e <- new.env(parent=asNamespace("scantk"))
     eval(stmts[[which(is.sim)]], e)
     g <- c(1, 5, 20, 40, 20, 5, 1) * 10
     s <- c(30, 20, 10, 8, 4, 1, 0)
@@ -111,7 +111,7 @@ test_that("plot_sbs96() titles unnamed input without error", {
     expect_no_error(with_null_device(plot_sbs96(c("ACA:C>A", "ACA:C>A", "TCT:C>T"))))
 })
 
-test_that("plot_sensitivity_covs() on a SCAN2 object asks for covs", {
+test_that("plot_sensitivity_covs() on a scantk object asks for covs", {
     x <- run_testpipe("legacy_tiny", legacy=FALSE)
     expect_error(plot_sensitivity_covs(x), "covs must be given")
 })
@@ -121,7 +121,7 @@ test_that("target FDR plots draw one line per min.sc.dp and max.bulk.alt", {
     tab[, burden := seq_len(.N)]
     with_null_device({
         plot(1, xlim=c(0.001, 0.1), ylim=c(0, 12), log='x')
-        expect_equal(scan2:::lines_by_param_set(tab[, .(target.fdr, burden, min.sc.dp, max.bulk.alt)]), 4)
+        expect_equal(scantk:::lines_by_param_set(tab[, .(target.fdr, burden, min.sc.dp, max.bulk.alt)]), 4)
         expect_no_error(helper_plot_mutburden(tab, selected.fdr=0.01))
     })
 })
@@ -137,14 +137,14 @@ test_that("canonical MAPD plot works for one cell", {
 })
 
 test_that("dat() replaces data() and no longer masks utils::data()", {
-    expect_false(exists("data", envir=asNamespace("scan2"), inherits=FALSE))
-    s <- example_scan2(summary=TRUE)
+    expect_false(exists("data", envir=asNamespace("scantk"), inherits=FALSE))
+    s <- example_scantk(summary=TRUE)
     expect_s3_class(dat(s), "data.table")
-    expect_true(exists("dat", envir=asNamespace("scan2"), inherits=FALSE))
+    expect_true(exists("dat", envir=asNamespace("scantk"), inherits=FALSE))
 })
 
 test_that("dat(), training() and dptab() have list methods", {
-    s <- example_scan2(summary=TRUE)
+    s <- example_scantk(summary=TRUE)
     l <- list(s, s)
     expect_equal(nrow(dat(l)), 2*nrow(dat(s)))
     expect_equal(nrow(dat(l, type="shared")), 2*nrow(dat(s, type="shared")))
@@ -155,7 +155,7 @@ test_that("dat(), training() and dptab() have list methods", {
 })
 
 test_that("mean_coverage() passes include.sex.chroms on for lists", {
-    s <- example_scan2(summary=TRUE)
+    s <- example_scantk(summary=TRUE)
     local_mocked_bindings(
         dptab=function(x, include.sex.chroms=FALSE) include.sex.chroms,
         helper_mean_coverage=function(x, dptab) dptab)
@@ -169,7 +169,7 @@ test_that("write_integrated_table() names the compressed table after out.tab", {
 test_that("functions that returned through an assignment now return visibly", {
     skip_if_covr()  # reads function bodies, which covr rewrites
     last_expr <- function(f) { b <- body(f); b[[length(b)]] }
-    expect_identical(last_expr(make_summary_scan2), as.name("summary.object"))
+    expect_identical(last_expr(make_summary_scantk), as.name("summary.object"))
     expect_false(identical(last_expr(process_binned_counts)[[1]], as.name("<-")))
     expect_false(identical(last_expr(make_permuted_mutations)[[1]], as.name("<-")))
 })
@@ -195,7 +195,7 @@ test_that("combine_permutations() warns about duplicate seeds", {
 })
 
 test_that("check_slots() names current functions", {
-    x <- new("SCAN2")
+    x <- new("scantk")
     out <- capture.output(try(check_slots(x, c("gatk", "ab.estimates", "static.filter.params"), abort=TRUE), silent=TRUE))
     expect_match(out, "read_integrated_table()", fixed=TRUE, all=FALSE)
     expect_match(out, "compute_ab_estimates()", fixed=TRUE, all=FALSE)
@@ -212,7 +212,7 @@ test_that("the VCF header says ABC is a -log10 p-value", {
 })
 
 test_that("compute_mapds() leaves its input unchanged", {
-    s <- example_scan2(summary=TRUE)
+    s <- example_scantk(summary=TRUE)
     bc <- data.table::copy(s@binned.counts$sc)[, .(chr, start, end, count, GC)]
     before <- data.table::copy(bc)
     m <- compute_mapds(bc, nbins.max=4)

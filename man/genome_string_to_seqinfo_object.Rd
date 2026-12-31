@@ -13,18 +13,18 @@ genome_string_to_seqinfo_object(
 \item{genome}{Genome string: one of \code{"hs37d5"}, \code{"hg38"} or \code{"mm10"}.}
 
 \item{update}{If \code{TRUE}, fetch the Seqinfo again from NCBI or UCSC and
-overwrite the copy in the installed scan2 package. Needs internet access
+overwrite the copy in the installed scantk package. Needs internet access
 and write access to the package's installation directory. This is
 intended: it lets an installation pick up current Seqinfo when another
 Bioconductor package has been updated and no longer matches the copy
-shipped with scan2.}
+shipped with scantk.}
 }
 \value{
 A \link[GenomeInfoDb:Seqinfo]{GenomeInfoDb::Seqinfo} object.
 }
 \description{
 Returns the chromosome names, lengths and circularity for a genome, from a
-copy distributed with scan2, so that no internet connection is needed.
+copy distributed with scantk, so that no internet connection is needed.
 }
 \details{
 The copies were fetched with \code{GenomeInfoDb::Seqinfo(genome=...)} using the
@@ -36,7 +36,7 @@ but not hs37d5's unplaced contigs, EBV (NC_007605) or decoy (hs37d5).
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

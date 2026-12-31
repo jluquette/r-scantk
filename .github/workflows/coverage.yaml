@@ -19,13 +19,13 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       # Tests that read function bodies skip under covr, which rewrites them
-      # (skip_if_covr() in tests/testthat/helper-scan2.R).
+      # (skip_if_covr() in tests/testthat/helper-scantk.R).
       R_COVR: true
       # Also cover integrated table building from the raw test tables.
-      SCAN2_TEST_REBUILD: true
+      SCANTK_TEST_REBUILD: true
       # One worker: covr counts lines in the R process it instruments, so
       # pipeline code run in forked workers would be missed.
-      SCAN2_TEST_CORES: 1
+      SCANTK_TEST_CORES: 1
     steps:
       - uses: actions/checkout@v4
         with:

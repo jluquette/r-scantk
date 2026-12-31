@@ -15,7 +15,7 @@ vary_static_filter_param(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 
 \item{param.name}{Name of the static filter parameter, e.g.
 \code{"min.sc.dp"}.}
@@ -36,7 +36,7 @@ A list of two \link[data.table:data.table]{data.table::data.table}s, \code{metri
 with the results for all values stacked (see \code{\link[=vary_get_metrics]{vary_get_metrics()}}).
 }
 \description{
-Recomputes the calls and mutation burden of a \link[=SCAN2-class]{SCAN2} object
+Recomputes the calls and mutation burden of a \link[=scantk-class]{scantk} object
 for each value of one static filter parameter (applied to both SNVs and
 indels) and collects the results. Use it to see how a parameter affects
 the call set.
@@ -53,11 +53,11 @@ automatically. This works for a few parameters but does not scale well.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 # copy() so that the example object is not modified
 v <- vary_static_filter_param(data.table::copy(x), "min.sc.dp", c(6, 10),
     progress=FALSE)

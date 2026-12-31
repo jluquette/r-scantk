@@ -8,7 +8,7 @@ reduce_table(gatk, target.fdr)
 }
 \arguments{
 \item{gatk}{A \link[data.table:data.table]{data.table::data.table} of sites, such as \code{dat(x)} for a
-\link[=SCAN2-class]{SCAN2} object \code{x}, with the static filter, FDR and test
+\link[=scantk-class]{scantk} object \code{x}, with the static filter, FDR and test
 columns.}
 
 \item{target.fdr}{Target FDR used to compute the filter reasons.}
@@ -29,11 +29,11 @@ recommended target FDR is 1\%. The filter reasons are computed by
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 r <- reduce_table(dat(x), target.fdr=0.01)
 table(r$filter.reasons)
 }

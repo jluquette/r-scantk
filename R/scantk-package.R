@@ -1,4 +1,4 @@
-#' scan2: Single Cell ANalysis 2
+#' scantk: R library of the scantk single-cell mutation caller
 #'
 #' Somatic mutation calling for single cell whole-genome sequencing, using a
 #' spatial model of allele balance.
@@ -10,7 +10,7 @@
 # here, then run roxygen2::roxygenise().
 #
 # Every function below was previously found on the search path because
-# library(scan2) attaches the Depends packages (data.table, GenomicRanges,
+# library(scantk) attaches the Depends packages (data.table, GenomicRanges,
 # GenomeInfoDb and, through them, IRanges, S4Vectors and BiocGenerics). Each is
 # imported from the package that provided it on that search path, so behavior
 # is unchanged: e.g., start/end/width are the Bioconductor S4 generics, not
@@ -21,10 +21,10 @@
 # files. The gunzip import is only there so R CMD check counts it as used.
 #
 # Exports are declared with @export next to each function, S4 generic and
-# class. Methods that scan2 adds to generics it does not own (show, summary)
+# class. Methods that scantk adds to generics it does not own (show, summary)
 # are exported here.
 
-#' @useDynLib scan2, .registration = TRUE, .fixes = "C_"
+#' @useDynLib scantk, .registration = TRUE, .fixes = "C_"
 #' @exportMethod show summary
 #' @importFrom methods show
 #' @importFrom R.utils gunzip

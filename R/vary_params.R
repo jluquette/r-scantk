@@ -1,7 +1,7 @@
 #' Change static filter parameters and redo the later steps
 #'
 #' Changes static filter parameters (such as the minimum single cell depth)
-#' of an analyzed [SCAN2][SCAN2-class] object and recomputes everything that
+#' of an analyzed [scantk][scantk-class] object and recomputes everything that
 #' depends on them, in minutes rather than rerunning SCAN2. Use it to
 #' explore the effect of a parameter; [vary_static_filter_param()] does
 #' this over a range of values.
@@ -22,7 +22,7 @@
 #' The `gatk` table is modified by reference, so the original object
 #' changes too; pass a copy (`data.table::copy(x)`) to keep it.
 #'
-#' @param object A [SCAN2][SCAN2-class] object.
+#' @param object A [scantk][scantk-class] object.
 #' @param fdr.prior.mode,fdr.mode,compute.static.filters.mode Mode
 #'   (`"new"` or `"legacy"`) for that step; if missing, the mode recorded in
 #'   the object.
@@ -32,13 +32,13 @@
 #'   are set anyway, with a warning.
 #' @param quiet 0: print all messages; 1: only this function's messages;
 #'   2: none.
-#' @return The updated [SCAN2][SCAN2-class] object. An error if `new.params`
+#' @return The updated [scantk][scantk-class] object. An error if `new.params`
 #'   has elements other than `snv` and `indel`.
-#' @family scan2 objects: building and pipeline steps
+#' @family scantk objects: building and pipeline steps
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' y <- update_static_filter_params(data.table::copy(x),
 #'     new.params=list(snv=list(min.sc.dp=8), indel=list()), quiet=1)
 #' y@static.filter.params$snv$min.sc.dp
@@ -46,7 +46,7 @@
 setGeneric("update_static_filter_params", function(object, fdr.prior.mode, fdr.mode, compute.static.filters.mode, new.params=list(snv=list(), indel=list()), quiet=0)
     standardGeneric("update_static_filter_params"))
 #' @rdname update_static_filter_params
-setMethod("update_static_filter_params", "SCAN2", function(object, fdr.prior.mode, fdr.mode, compute.static.filters.mode, new.params=list(snv=list(), indel=list()), quiet=0) {
+setMethod("update_static_filter_params", "scantk", function(object, fdr.prior.mode, fdr.mode, compute.static.filters.mode, new.params=list(snv=list(), indel=list()), quiet=0) {
     # It is important to understand that simply filtering the callset using different
     # hard cutoff parameters (e.g., min.sc.dp, which increases the minimum sequencing
     # depth in the single cell required for calling) is invalid.  This is because
@@ -142,13 +142,13 @@ setMethod("update_static_filter_params", "SCAN2", function(object, fdr.prior.mod
 
 #' Call counts and burden of a parameter setting
 #'
-#' Small summaries of a [SCAN2][SCAN2-class] object's calls, tagged with the
+#' Small summaries of a [scantk][scantk-class] object's calls, tagged with the
 #' value of a parameter, for parameter sweeps. `vary_get_metrics()` reports
 #' the number of calls and the mutation burden; `vary_get_calls()` lists the
 #' calls as row numbers of the `gatk` table, which takes far less memory
 #' than the rows themselves.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with called mutations and a
+#' @param object A [scantk][scantk-class] object with called mutations and a
 #'   mutation burden.
 #' @param param.name Name of the parameter, used as the first column name.
 #' @param param.value Value of the parameter, stored in that column.
@@ -163,7 +163,7 @@ setMethod("update_static_filter_params", "SCAN2", function(object, fdr.prior.mod
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' vary_get_metrics(x, "target.fdr", 0.01)
 #' vary_get_calls(x, "target.fdr", 0.01)
 vary_get_metrics <- function(object, param.name, param.value) {
@@ -216,7 +216,7 @@ vary_get_calls <- function(object, param.name, param.value) {
 
 #' Sweep a static filter parameter
 #'
-#' Recomputes the calls and mutation burden of a [SCAN2][SCAN2-class] object
+#' Recomputes the calls and mutation burden of a [scantk][scantk-class] object
 #' for each value of one static filter parameter (applied to both SNVs and
 #' indels) and collects the results. Use it to see how a parameter affects
 #' the call set.
@@ -230,7 +230,7 @@ vary_get_calls <- function(object, param.name, param.value) {
 #' outer loops are passed down in `new.params` and added as columns
 #' automatically. This works for a few parameters but does not scale well.
 #'
-#' @param object A [SCAN2][SCAN2-class] object.
+#' @param object A [scantk][scantk-class] object.
 #' @param param.name Name of the static filter parameter, e.g.
 #'   `"min.sc.dp"`.
 #' @param param.values Values to try.
@@ -245,7 +245,7 @@ vary_get_calls <- function(object, param.name, param.value) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' # copy() so that the example object is not modified
 #' v <- vary_static_filter_param(data.table::copy(x), "min.sc.dp", c(6, 10),
 #'     progress=FALSE)
@@ -309,7 +309,7 @@ vary_static_filter_param <- function(object, param.name, param.values, new.param
 #' Sweep the target FDR
 #'
 #' Recalls mutations and recomputes the mutation burden of a
-#' [SCAN2][SCAN2-class] object at several target FDRs and collects the
+#' [scantk][scantk-class] object at several target FDRs and collects the
 #' results. Use it to see how `--target-fdr` would change the calls and
 #' burden. Only the summaries are kept, since storing a full object per
 #' value is not feasible.
@@ -322,7 +322,7 @@ vary_static_filter_param <- function(object, param.name, param.values, new.param
 #' of that order. The target FDR used for the object is always included.
 #' The object is not changed.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with called mutations.
+#' @param object A [scantk][scantk-class] object with called mutations.
 #' @param target.fdrs Target FDRs to try.
 #' @param selected.target.fdr The object's own target FDR, added to
 #'   `target.fdrs`.
@@ -336,7 +336,7 @@ vary_static_filter_param <- function(object, param.name, param.values, new.param
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' v <- vary_target_fdr(x, target.fdrs=c(0.05, 0.1), progress=FALSE)
 #' v$metrics[, .(target.fdr, muttype, n.pass, burden)]
 vary_target_fdr <- function(object, target.fdrs, selected.target.fdr=object@call.mutations$target.fdr, make.copy=TRUE, progress=TRUE) {
@@ -467,7 +467,7 @@ vary_target_fdr_r <- function(object, target.fdrs, selected.target.fdr=object@ca
     # Just encapsulates the work so we can optionally call with_progress
     do_work <- function(p) {
         # No limit on the size of globals: with a finite limit, future
-        # measures every global (objectSize() walks the whole SCAN2 object)
+        # measures every global (objectSize() walks the whole scantk object)
         # before each run. The limit was 10 GB; a whole-genome object is 2-2.5 GB.
         withr::local_options(future.globals.maxSize=+Inf)
         ret <- future.apply::future_lapply(target.fdrs, function(target.fdr) {

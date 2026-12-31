@@ -7,7 +7,7 @@
 cigar_get_null_sites(object, path = NULL, legacy = TRUE)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object on which \code{\link[=add_cigar_data]{add_cigar_data()}}
+\item{object}{A \link[=scantk-class]{scantk} object on which \code{\link[=add_cigar_data]{add_cigar_data()}}
 has been run. Not used if \code{path} is given.}
 
 \item{path}{Path to a table of null sites, read with
@@ -35,14 +35,14 @@ slow.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 nrow(cigar_get_null_sites(x))
 nrow(cigar_get_null_sites(x, legacy=FALSE))
-path <- system.file("extdata", "legacy_tiny_cigardata.tab.gz", package="scan2")
+path <- system.file("extdata", "legacy_tiny_cigardata.tab.gz", package="scantk")
 head(cigar_get_null_sites(path=path))
 }
 \seealso{

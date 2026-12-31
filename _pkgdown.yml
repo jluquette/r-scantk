@@ -1,28 +1,32 @@
-url: https://jluquette.github.io/r-scan2/
+url: https://jluquette.github.io/r-scantk/
 
 template:
   bootstrap: 5
 
 reference:
-- title: SCAN2 objects
+- title: scantk objects
   desc: >
-    Build a SCAN2 object for one single cell and run the pipeline steps
+    Build a scantk object for one single cell and run the pipeline steps
     on it.
   contents:
-  - 'has_concept("scan2 objects: building and pipeline steps")'
+  - 'has_concept("scantk objects: building and pipeline steps")'
+- title: Reading CREV files
+  desc: Results that the scantk command-line tools store in a cell's CREV file.
+  contents:
+  - 'has_concept("reading CREV files")'
 - title: Running the pipeline
   desc: Entry points used by the SCAN2 Snakemake pipeline.
   contents:
   - 'has_concept("pipeline entry points")'
 - title: Data access
-  desc: Get calls, tables and model fits out of SCAN2 objects.
+  desc: Get calls, tables and model fits out of scantk objects.
   contents:
-  - 'has_concept("scan2 object data access")'
+  - 'has_concept("scantk object data access")'
 - title: Printing
   contents:
   - 'has_concept("printing")'
 - title: Summary objects
-  desc: Small summaries of SCAN2 objects, for analyses of many cells.
+  desc: Small summaries of scantk objects, for analyses of many cells.
   contents:
   - 'has_concept("summary objects")'
 - title: Plotting

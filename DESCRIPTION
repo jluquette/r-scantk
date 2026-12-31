@@ -1,13 +1,13 @@
-Package: scan2
-Title: Single Cell ANalysis 2
-Version: 2.0.0.9000
+Package: scantk
+Title: R Library of the scantk Single-Cell Mutation Caller
+Version: 3.0.0
 Authors@R:
     person("Lovelace J.", "Luquette", email = "lovelace_luquette@hms.harvard.edu",
            role = c("aut", "cre"))
 Description: Single cell genotyper using a spatial model of allele balance.
 License: file LICENSE
-URL: https://github.com/jluquette/r-scan2
-BugReports: https://github.com/jluquette/r-scan2/issues
+URL: https://github.com/jluquette/r-scantk
+BugReports: https://github.com/jluquette/r-scantk/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Depends:

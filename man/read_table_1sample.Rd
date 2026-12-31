@@ -49,12 +49,12 @@ with \code{gunzip}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 if (nzchar(Sys.which("tabix"))) {
-    f <- function(name) system.file("extdata", name, package="scan2")
+    f <- function(name) system.file("extdata", name, package="scantk")
     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30000000, 30100000))
     print(read_gatk_1sample(f("legacy_tiny_mmq60.tab.gz"), sample.id="h25",
         region=region, quiet=TRUE))

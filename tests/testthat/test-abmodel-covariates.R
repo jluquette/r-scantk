@@ -6,10 +6,10 @@
 
 for (g in c('legacy', 'hg38')) {
     test_that(paste("one-pass AB covariates equal the per-tile version,", g, "set"), {
-        f <- function(name) system.file('extdata', paste0(g, '_tiny_', name), package='scan2')
+        f <- function(name) system.file('extdata', paste0(g, '_tiny_', name), package='scantk')
         fits <- get(load(f('fits.rda')))
         config <- yaml::read_yaml(f('config.yaml'))
-        si <- scan2:::genome_string_to_seqinfo_object(config$genome)
+        si <- scantk:::genome_string_to_seqinfo_object(config$genome)
         chrom <- if (g == 'hg38') 'chr22' else '22'
         # 10 kb windows over the hSNPs and past them (29.5-32.5 Mb), and a
         # stretch 8 Mb away from any hSNP (40-40.5 Mb)
@@ -22,11 +22,11 @@ for (g in c('legacy', 'hg38')) {
         old.plan <- future::plan(future::sequential)
         on.exit(future::plan(old.plan), add=TRUE)
         # the per-tile version's trim() warns at the chromosome's end
-        r <- suppressWarnings(scan2:::compute_spatial_sensitivity_abmodel_r(single.cell.id='h25',
+        r <- suppressWarnings(scantk:::compute_spatial_sensitivity_abmodel_r(single.cell.id='h25',
             ab.fits=fits, integrated.table.path=f('integrated_table.tab.gz'), grs.for.sens=windows,
             grs.for.parallelization=tiles, report.mem=FALSE))
         for (threads in c(1L, 3L)) {
-            withr::local_options(scan2.threads=threads)
+            withr::local_options(scantk.threads=threads)
             n <- compute_spatial_sensitivity_abmodel(single.cell.id='h25', ab.fits=fits,
                 integrated.table.path=f('integrated_table.tab.gz'), grs.for.sens=windows,
                 grs.for.parallelization=tiles, report.mem=FALSE)

@@ -1,30 +1,30 @@
-# Stops unless x is a non-empty list whose elements are all SCAN2 objects or
-# all summary.SCAN2 objects (subclasses included). Used by the list methods.
-check_scan2_list <- function(x) {
+# Stops unless x is a non-empty list whose elements are all scantk objects or
+# all summary.scantk objects (subclasses included). Used by the list methods.
+check_scantk_list <- function(x) {
     all_are <- function(cls) all(vapply(x, methods::is, logical(1), class2=cls))
-    if (length(x) == 0 || !(all_are('SCAN2') || all_are('summary.SCAN2')))
-        stop('x must be a non-empty list of SCAN2 or summary.SCAN2 objects', call.=FALSE)
+    if (length(x) == 0 || !(all_are('scantk') || all_are('summary.scantk')))
+        stop('x must be a non-empty list of scantk or summary.scantk objects', call.=FALSE)
     invisible(x)
 }
 
-#' Sample names, amplification, bulk and sex of SCAN2 objects
+#' Sample names, amplification, bulk and sex of scantk objects
 #'
-#' Read the basic sample metadata stored in a SCAN2 object: the single cell
+#' Read the basic sample metadata stored in a scantk object: the single cell
 #' ID, the whole-genome amplification protocol, the matched bulk ID and the
 #' sex. Use them to label results or to split a list of cells into groups.
 #'
-#' Each function has a method for [SCAN2][SCAN2-class] objects, for
-#' [summary.SCAN2][summary.SCAN2-class] objects and for a list of either. The
+#' Each function has a method for [scantk][scantk-class] objects, for
+#' [summary.scantk][summary.scantk-class] objects and for a list of either. The
 #' list methods apply the function to every element and simplify the result
-#' with [base::sapply()]. A list that is empty or mixes `SCAN2` and
-#' `summary.SCAN2` objects is an error.
+#' with [base::sapply()]. A list that is empty or mixes `scantk` and
+#' `summary.scantk` objects is an error.
 #'
 #' The values are set from the configuration when the object is made by
 #' [make_scan()].
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @return
 #' * `name()`: the single cell ID, a character string. For a list, a
 #'   character vector with one ID per element.
@@ -36,11 +36,11 @@ check_scan2_list <- function(x) {
 #'
 #' For a list, `amp()`, `bulk()` and `sex()` return a named character vector
 #' with one element per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' name(s)
 #' amp(s)
 #' bulk(s)
@@ -50,18 +50,18 @@ check_scan2_list <- function(x) {
 #' sex(list(s, s))
 setGeneric("name", function(x) standardGeneric("name"))
 #' @rdname name
-setMethod("name", "SCAN2", function(x) {
+setMethod("name", "scantk", function(x) {
     x@single.cell
 })
 
 #' @rdname name
-setMethod("name", "summary.SCAN2", function(x) {
+setMethod("name", "summary.scantk", function(x) {
     x@single.cell
 })
 
 #' @rdname name
 setMethod("name", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     sapply(x, name)
 })
 
@@ -71,18 +71,18 @@ setMethod("name", "list", function(x) {
 #' @export
 setGeneric("amp", function(x) standardGeneric("amp"))
 #' @rdname name
-setMethod("amp", "SCAN2", function(x) {
+setMethod("amp", "scantk", function(x) {
     setNames(x@amplification, name(x))
 })
 
 #' @rdname name
-setMethod("amp", "summary.SCAN2", function(x) {
+setMethod("amp", "summary.scantk", function(x) {
     setNames(x@amplification, name(x))
 })
 
 #' @rdname name
 setMethod("amp", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     sapply(x, amp)
 })
 
@@ -92,18 +92,18 @@ setMethod("amp", "list", function(x) {
 #' @export
 setGeneric("bulk", function(x) standardGeneric("bulk"))
 #' @rdname name
-setMethod("bulk", "SCAN2", function(x) {
+setMethod("bulk", "scantk", function(x) {
     setNames(x@bulk, name(x))
 })
 
 #' @rdname name
-setMethod("bulk", "summary.SCAN2", function(x) {
+setMethod("bulk", "summary.scantk", function(x) {
     setNames(x@bulk, name(x))
 })
 
 #' @rdname name
 setMethod("bulk", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     sapply(x, bulk)
 })
 
@@ -113,101 +113,101 @@ setMethod("bulk", "list", function(x) {
 #' @export
 setGeneric("sex", function(x) standardGeneric("sex"))
 #' @rdname name
-setMethod("sex", "SCAN2", function(x) {
+setMethod("sex", "scantk", function(x) {
     setNames(x@sex, name(x))
 })
 
 #' @rdname name
-setMethod("sex", "summary.SCAN2", function(x) {
+setMethod("sex", "summary.scantk", function(x) {
     setNames(x@sex, name(x))
 })
 
 #' @rdname name
 setMethod("sex", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     sapply(x, sex)
 })
 
 
 
-#' Configuration used to make a SCAN2 object
+#' Configuration used to make a scantk object
 #'
 #' Returns the configuration that the SCAN2 pipeline run used for this cell:
 #' sample names, BAM paths, genome, analysis regions and calling parameters.
 #' Use it to check how a result was produced.
 #'
 #' The configuration is the parsed YAML file given to [make_scan()], stored
-#' unchanged in the object. A [summary.SCAN2][summary.SCAN2-class] object
+#' unchanged in the object. A [summary.scantk][summary.scantk-class] object
 #' keeps the same list.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @return A named list of configuration values. For a list of objects, a
 #'   list of such lists named by single cell ID.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' cfg <- config(s)
 #' cfg$genome
 #' cfg$analysis_regions
 setGeneric("config", function(x) standardGeneric("config"))
 #' @rdname config
-setMethod("config", "SCAN2", function(x) {
+setMethod("config", "scantk", function(x) {
     x@config
 })
 
 #' @rdname config
-setMethod("config", "summary.SCAN2", function(x) {
+setMethod("config", "summary.scantk", function(x) {
     x@config
 })
 
 #' @rdname config
 setMethod("config", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     setNames(lapply(x, config), name(x))
 })
 
 
 
-#' Package and pipeline versions that made a SCAN2 object
+#' Package and pipeline versions that made a scantk object
 #'
-#' Returns the version of the scan2 R package and of the SCAN2 pipeline that
+#' Returns the version of the scantk R package and of the SCAN2 pipeline that
 #' made an object, so you can tell which software produced a result.
 #'
-#' When scan2 is attached, this generic masks the `version` object of base R
+#' When scantk is attached, this generic masks the `version` object of base R
 #' (the same as [R.version]); use `base::version` or `R.version` for that.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @return A list with elements `package.version` (character) and
 #'   `pipeline.version` (a character vector with elements `version`,
 #'   `buildnum` and `githash`; `NA` when the object was not made by the
 #'   pipeline). For a list of objects, a list of such lists named by single
 #'   cell ID.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' version(s)
 setGeneric("version", function(x) standardGeneric("version"))
 #' @rdname version
-setMethod("version", "SCAN2", function(x) {
+setMethod("version", "scantk", function(x) {
     list(package.version=x@package.version, pipeline.version=x@pipeline.version)
 })
 
 #' @rdname version
-setMethod("version", "summary.SCAN2", function(x) {
+setMethod("version", "summary.scantk", function(x) {
     list(package.version=x@package.version, pipeline.version=x@pipeline.version)
 })
 
 #' @rdname version
 setMethod("version", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     setNames(lapply(x, version), name(x))
 })
 
@@ -218,37 +218,37 @@ setMethod("version", "list", function(x) {
 #' for a cell. Calls from [passing()] and the burden from [mutburden()] are
 #' for this FDR.
 #'
-#' For a [SCAN2][SCAN2-class] object this is the `target.fdr` given to
-#' [call_mutations()]. For a [summary.SCAN2][summary.SCAN2-class] object it
+#' For a [scantk][scantk-class] object this is the `target.fdr` given to
+#' [call_mutations()]. For a [summary.scantk][summary.scantk-class] object it
 #' is the target FDR selected when the summary was made.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
-#' @return A number between 0 and 1. `NULL` for a `SCAN2` object whose
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
+#' @return A number between 0 and 1. `NULL` for a `scantk` object whose
 #'   mutations have not been called. For a list, a numeric vector named by
 #'   single cell ID.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' target_fdr(s)
 #' target_fdr(list(s, s))
 setGeneric("target_fdr", function(x) standardGeneric("target_fdr"))
 #' @rdname target_fdr
-setMethod("target_fdr", "SCAN2", function(x) {
+setMethod("target_fdr", "scantk", function(x) {
     x@call.mutations$target.fdr
 })
 
 #' @rdname target_fdr
-setMethod("target_fdr", "summary.SCAN2", function(x) {
+setMethod("target_fdr", "summary.scantk", function(x) {
     x@call.mutations.and.mutburden$selected.target.fdr
 })
 
 #' @rdname target_fdr
 setMethod("target_fdr", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     setNames(sapply(x, target_fdr), name(x))
 })
 
@@ -271,26 +271,26 @@ setMethod("target_fdr", "list", function(x) {
 #' access. For a list, the tables are returned in a named list, one per
 #' cell, because their sizes can differ.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
 #'   object with a depth profile, or a non-empty list of either.
 #' @param include.sex.chroms If `TRUE`, add the counts for the sex
 #'   chromosomes to the autosomal table.
-#' @return A numeric matrix (a `table` for `SCAN2` objects) of position
+#' @return A numeric matrix (a `table` for `scantk` objects) of position
 #'   counts. When `include.sex.chroms=TRUE` but the object has no sex
 #'   chromosome tables, an empty numeric vector. For a list, a list of these
 #'   named by cell.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' tab <- dptab(x)
 #' dim(tab)
 #' # positions with single cell depth 10-12 and bulk depth 30-32
 #' tab[11:13, 31:33]
 setGeneric("dptab", function(x, include.sex.chroms=FALSE) standardGeneric("dptab"))
 #' @rdname dptab
-setMethod("dptab", "SCAN2", function(x, include.sex.chroms=FALSE) {
+setMethod("dptab", "scantk", function(x, include.sex.chroms=FALSE) {
     dptab <- x@depth.profile$dptab
     if (include.sex.chroms)
         dptab <- dptab + base::Reduce(`+`, x@depth.profile$dptabs.sex)
@@ -298,7 +298,7 @@ setMethod("dptab", "SCAN2", function(x, include.sex.chroms=FALSE) {
 })
 
 #' @rdname dptab
-setMethod("dptab", "summary.SCAN2", function(x, include.sex.chroms=FALSE) {
+setMethod("dptab", "summary.scantk", function(x, include.sex.chroms=FALSE) {
     dptab <- decompress_dt(x@depth.profile$dptab)
     if (include.sex.chroms)
         dptab <- dptab + base::Reduce(`+`, lapply(x@depth.profile$dptabs.sex, decompress_dt))
@@ -307,7 +307,7 @@ setMethod("dptab", "summary.SCAN2", function(x, include.sex.chroms=FALSE) {
 
 #' @rdname dptab
 setMethod("dptab", "list", function(x, include.sex.chroms=FALSE) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     lapply(setNames(x, name(x)), dptab, include.sex.chroms=include.sex.chroms)
 })
 
@@ -330,8 +330,8 @@ setMethod("dptab", "list", function(x, include.sex.chroms=FALSE) {
 #' `helper_analyzable_basepairs()` does the counting on a depth table and a
 #' list of static filter parameters.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list of
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list of
 #'   either.
 #' @param include.sex.chroms If `TRUE`, include the sex chromosomes. By
 #'   default only autosomes are counted.
@@ -344,11 +344,11 @@ setMethod("dptab", "list", function(x, include.sex.chroms=FALSE) {
 #'   row per object, named by single cell ID. Warns when `min.sc.dp` is 0,
 #'   because then the analyzable base pairs can exceed the bulk accessible
 #'   ones.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' analyzable_basepairs(s)
 #' analyzable_basepairs(list(s, s))
 #'
@@ -358,18 +358,18 @@ setMethod("dptab", "list", function(x, include.sex.chroms=FALSE) {
 #'               indel=list(min.sc.dp=3, min.bulk.dp=1)))
 setGeneric("analyzable_basepairs", function(x, include.sex.chroms=FALSE) standardGeneric("analyzable_basepairs"))
 #' @rdname analyzable_basepairs
-setMethod("analyzable_basepairs", "SCAN2", function(x, include.sex.chroms=FALSE) {
+setMethod("analyzable_basepairs", "scantk", function(x, include.sex.chroms=FALSE) {
     helper_analyzable_basepairs(dptab=dptab(x, include.sex.chroms=include.sex.chroms), sfps=x@static.filter.params)
 })
 
 #' @rdname analyzable_basepairs
-setMethod("analyzable_basepairs", "summary.SCAN2", function(x, include.sex.chroms=FALSE) {
+setMethod("analyzable_basepairs", "summary.scantk", function(x, include.sex.chroms=FALSE) {
     helper_analyzable_basepairs(dptab=dptab(x, include.sex.chroms=include.sex.chroms), sfps=x@static.filters$params)
 })
 
 #' @rdname analyzable_basepairs
 setMethod("analyzable_basepairs", "list", function(x, include.sex.chroms=FALSE) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     do.call(rbind, lapply(setNames(x, name(x)), analyzable_basepairs, include.sex.chroms=include.sex.chroms))
 })
 
@@ -417,17 +417,17 @@ helper_analyzable_basepairs <- function(dptab, sfps) {
 #'   [approx_abmodel_covariance()].
 #' * `all`: all three.
 #'
-#' Sex chromosomes are excluded. For a [SCAN2][SCAN2-class] object the
+#' Sex chromosomes are excluded. For a [scantk][scantk-class] object the
 #' neighbor correlations are computed from the object's training sites, which
-#' takes some time; a [summary.SCAN2][summary.SCAN2-class] object stores
+#' takes some time; a [summary.scantk][summary.scantk-class] object stores
 #' them. The list method always returns `type="fit"` and ignores `type`.
 #'
 #' `helper_abmodel_cov()` builds the table from the averaged parameters and
 #' the neighbor table.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param type Which curve to return: `"fit"`, `"neighbor"`,
 #'   `"neighbor.corrected"` or `"all"`.
 #' @param ab.params Allele balance model parameters with elements `a`, `b`,
@@ -442,16 +442,16 @@ helper_analyzable_basepairs <- function(dptab, sfps) {
 #'   one column named by the single cell ID. For `type="all"`, columns
 #'   `neighbor`, `neighbor.corrected` and `fit`. For a list of objects, a
 #'   `dist` column and one `fit` column per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' abmodel_cov(s, type="all")
 #' abmodel_cov(list(s, s))
 setGeneric("abmodel_cov", function(x, type=c('fit', 'neighbor', 'neighbor.corrected', 'all')) standardGeneric("abmodel_cov"))
 #' @rdname abmodel_cov
-setMethod("abmodel_cov", "SCAN2", function(x, type=c('fit', 'neighbor', 'neighbor.corrected', 'all')) {
+setMethod("abmodel_cov", "scantk", function(x, type=c('fit', 'neighbor', 'neighbor.corrected', 'all')) {
     helper_abmodel_cov(
         single.cell=name(x),
         ab.params=ab_fits(x, type='mean'),
@@ -465,7 +465,7 @@ setMethod("abmodel_cov", "SCAN2", function(x, type=c('fit', 'neighbor', 'neighbo
 })
 
 #' @rdname abmodel_cov
-setMethod("abmodel_cov", "summary.SCAN2", function(x, type=c('fit', 'neighbor', 'neighbor.corrected', 'all')) {
+setMethod("abmodel_cov", "summary.scantk", function(x, type=c('fit', 'neighbor', 'neighbor.corrected', 'all')) {
     helper_abmodel_cov(
         single.cell=name(x),
         ab.params=ab_fits(x, type='mean'),
@@ -476,7 +476,7 @@ setMethod("abmodel_cov", "summary.SCAN2", function(x, type=c('fit', 'neighbor', 
 
 #' @rdname abmodel_cov
 setMethod("abmodel_cov", "list", function(x, type=c('fit', 'neighbor', 'neighbor.corrected')) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- lapply(x, abmodel_cov)
     ret <- cbind(ret[[1]][,'dist'], do.call(cbind, lapply(ret, function(abcov) abcov[,2,drop=FALSE])))
@@ -526,9 +526,9 @@ helper_abmodel_cov <- function(ab.params, approx, single.cell, at=10^seq(1,5,len
 #'
 #' `helper_ab_fits()` does this on a parameter table.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param type `"chromosome"` for one row per chromosome or `"mean"` for one
 #'   row averaged over autosomes.
 #' @param keep.cols If `TRUE`, add a `sample` column (and, for
@@ -541,11 +541,11 @@ helper_abmodel_cov <- function(ab.params, approx, single.cell, at=10^seq(1,5,len
 #' @param sex.chroms Chromosome names left out of the mean.
 #' @return A data.frame of parameters. For a list of objects, a data.table
 #'   of the rows of all objects.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' ab_fits(s)
 #' ab_fits(s, type="mean")
 #' ab_fits(list(s, s))
@@ -555,13 +555,13 @@ helper_abmodel_cov <- function(ab.params, approx, single.cell, at=10^seq(1,5,len
 #' helper_ab_fits(p, single.cell="cell1", type="mean", sex.chroms="X")
 setGeneric("ab_fits", function(x, type=c('chromosome', 'mean'), keep.cols=FALSE) standardGeneric("ab_fits"))
 #' @rdname ab_fits
-setMethod("ab_fits", "SCAN2", function(x, type=c('chromosome', 'mean'), keep.cols=FALSE) {
+setMethod("ab_fits", "scantk", function(x, type=c('chromosome', 'mean'), keep.cols=FALSE) {
     helper_ab_fits(ab.params=x@ab.fits, single.cell=name(x),
         sex.chroms=get_sex_chroms(x), type=type, keep.cols=keep.cols)
 })
 
 #' @rdname ab_fits
-setMethod("ab_fits", "summary.SCAN2", function(x, type=c('chromosome', 'mean'), keep.cols=FALSE) {
+setMethod("ab_fits", "summary.scantk", function(x, type=c('chromosome', 'mean'), keep.cols=FALSE) {
     helper_ab_fits(ab.params=x@ab.fits$params, single.cell=name(x),
         sex.chroms=get_sex_chroms(x), type=type, keep.cols=keep.cols)
 })
@@ -569,7 +569,7 @@ setMethod("ab_fits", "summary.SCAN2", function(x, type=c('chromosome', 'mean'), 
 #' @rdname ab_fits
 setMethod("ab_fits", "list", function(x, type=c('chromosome', 'mean'), keep.cols=TRUE) {
     # NOTE: for the list method, keep.cols=TRUE by default
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- rbindlist(lapply(x, ab_fits, type=type, keep.cols=keep.cols))
     ret
@@ -600,12 +600,12 @@ helper_ab_fits <- function(ab.params, single.cell, type=c('chromosome', 'mean'),
 
 #' Table of all candidate sites and their metrics
 #'
-#' Returns the main table of a SCAN2 object: one row per site, with the read
+#' Returns the main table of a scantk object: one row per site, with the read
 #' counts, allele balance estimates, filter results and call status used to
 #' call mutations. Use it to look at any site, not only the calls.
 #'
-#' For a [SCAN2][SCAN2-class] object this is the whole `@gatk` table, and
-#' `type="filtered"` changes nothing. A [summary.SCAN2][summary.SCAN2-class]
+#' For a [scantk][scantk-class] object this is the whole `@gatk` table, and
+#' `type="filtered"` changes nothing. A [summary.scantk][summary.scantk-class]
 #' object keeps only a subset of sites, compressed, and `dat()`
 #' decompresses it, which takes a moment.
 #'
@@ -620,12 +620,12 @@ helper_ab_fits <- function(ab.params, single.cell, type=c('chromosome', 'mean'),
 #' because that name masked [utils::data()].
 #'
 #' For a list, the tables of all cells are stacked; the `sample` column
-#' tells them apart. With full SCAN2 objects this table is very large.
+#' tells them apart. With full scantk objects this table is very large.
 #'
 #' `helper_dat()` does the column selection on a plain table.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list of
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list of
 #'   either.
 #' @param type `"filtered"` for all columns, or `"shared"` for the reduced
 #'   columns (and, for summaries, extra sites) described in Details.
@@ -637,25 +637,25 @@ helper_ab_fits <- function(ab.params, single.cell, type=c('chromosome', 'mean'),
 #' @param single.cell The single cell ID for the `sample` column.
 #' @return A data.table with one row per site.
 #' @usage NULL
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' d <- dat(x)
 #' dim(d)
 #' head(d[, .(sample, chr, pos, refnt, altnt, muttype, af, dp, pass)])
 #'
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' head(dat(s, type="shared"))
 setGeneric("dat", function(object, type=c('filtered', 'shared'), add.sample.column=TRUE) standardGeneric("dat"))
 #' @rdname dat
-setMethod("dat", "SCAN2", function(object, type=c('filtered', 'shared'), add.sample.column=TRUE) {
+setMethod("dat", "scantk", function(object, type=c('filtered', 'shared'), add.sample.column=TRUE) {
     helper_dat(object@gatk, single.cell=name(object), type=type, add.sample.column=add.sample.column)
 })
 
 #' @rdname dat
-setMethod("dat", "summary.SCAN2", function(object, type=c('filtered', 'shared'), add.sample.column=TRUE) {
+setMethod("dat", "summary.scantk", function(object, type=c('filtered', 'shared'), add.sample.column=TRUE) {
     type <- match.arg(type)
 
     ret <- helper_dat(decompress_dt(object@gatk), single.cell=name(object), type=type, add.sample.column=add.sample.column)
@@ -676,7 +676,7 @@ setMethod("dat", "summary.SCAN2", function(object, type=c('filtered', 'shared'),
 
 #' @rdname dat
 setMethod("dat", "list", function(object, type=c('filtered', 'shared'), add.sample.column=TRUE) {
-    check_scan2_list(object)
+    check_scantk_list(object)
     rbindlist(lapply(object, dat, type=type, add.sample.column=add.sample.column), fill=TRUE)
 })
 
@@ -699,7 +699,7 @@ helper_dat <- function(tab, single.cell, type=c('filtered', 'shared'), add.sampl
 #'
 #' Returns the somatic mutations called in a cell: by default the VAF-based
 #' calls, optionally the calls rescued by mutation signature, or both. This is
-#' the usual way to get the calls out of a SCAN2 object.
+#' the usual way to get the calls out of a scantk object.
 #'
 #' `passtype="vafbased"` returns sites with `pass == TRUE`, the first-pass
 #' calls made by [call_mutations()]. `passtype="rescued"` returns sites with
@@ -707,7 +707,7 @@ helper_dat <- function(tab, single.cell, type=c('filtered', 'shared'), add.sampl
 #' `passtype="any"` returns both. `rescued()` and `all_calls()` are
 #' shortcuts for `passtype="rescued"` and `passtype="any"`.
 #'
-#' For a [summary.SCAN2][summary.SCAN2-class] object the calls come from a
+#' For a [summary.scantk][summary.scantk-class] object the calls come from a
 #' small uncompressed table, so this is fast. For a list of objects, the
 #' calls of all objects are stacked into one table.
 #'
@@ -722,11 +722,11 @@ helper_dat <- function(tab, single.cell, type=c('filtered', 'shared'), add.sampl
 #' @return A data.table with one row per call: a `sample` column followed by
 #'   all columns of [dat()]. If there are no calls, a table with 0 rows and
 #'   the same columns.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' # The small example region has no calls, so these tables have 0 rows
 #' passing(s)
 #' passing(s, muttype="snv", combine.mnv=TRUE)
@@ -734,7 +734,7 @@ helper_dat <- function(tab, single.cell, type=c('filtered', 'shared'), add.sampl
 #' all_calls(list(s, s))
 setGeneric("passing", function(x, muttype=c('both', 'snv', 'indel'), passtype=c('vafbased', 'rescued', 'any'), combine.mnv=FALSE) standardGeneric("passing"))
 #' @rdname passing
-setMethod("passing", "SCAN2", function(x, muttype=c('both', 'snv', 'indel'), passtype=c('vafbased', 'rescued', 'any'), combine.mnv=FALSE) {
+setMethod("passing", "scantk", function(x, muttype=c('both', 'snv', 'indel'), passtype=c('vafbased', 'rescued', 'any'), combine.mnv=FALSE) {
     mt <- match.arg(muttype)
     if (mt == 'both')
         mt <-c('snv', 'indel')
@@ -768,7 +768,7 @@ setMethod("passing", "SCAN2", function(x, muttype=c('both', 'snv', 'indel'), pas
 })
 
 #' @rdname passing
-setMethod("passing", "summary.SCAN2", function(x, muttype=c('both', 'snv', 'indel'), passtype=c('vafbased', 'rescued', 'any'), combine.mnv=FALSE) {
+setMethod("passing", "summary.scantk", function(x, muttype=c('both', 'snv', 'indel'), passtype=c('vafbased', 'rescued', 'any'), combine.mnv=FALSE) {
     # Summary objects have a special, uncompressed data.table with all
     # calls that allows quick access without decompression.
     mt <- match.arg(muttype)
@@ -816,7 +816,7 @@ helper_combine_mnv <- function(tab) {
 
 #' @rdname passing
 setMethod("passing", "list", function(x, muttype=c('both', 'snv', 'indel'), passtype=c('vafbased', 'rescued', 'any'), combine.mnv=FALSE) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     rbindlist(lapply(x, function(x) {
         tab <- passing(x, muttype=muttype, passtype=passtype, combine.mnv=combine.mnv)
@@ -832,11 +832,11 @@ setMethod("passing", "list", function(x, muttype=c('both', 'snv', 'indel'), pass
 #' @export
 setGeneric("rescued", function(x, muttype=c('both', 'snv', 'indel')) standardGeneric("rescued"))
 #' @rdname passing
-setMethod("rescued", "SCAN2", function(x, muttype=c('both', 'snv', 'indel'))
+setMethod("rescued", "scantk", function(x, muttype=c('both', 'snv', 'indel'))
     passing(x, muttype=muttype, passtype='rescued')
 )
 #' @rdname passing
-setMethod("rescued", "summary.SCAN2", function(x, muttype=c('both', 'snv', 'indel'))
+setMethod("rescued", "summary.scantk", function(x, muttype=c('both', 'snv', 'indel'))
     passing(x, muttype=muttype, passtype='rescued')
 )
 #' @rdname passing
@@ -862,18 +862,18 @@ setMethod("rescued", "list", function(x, muttype=c('both', 'snv', 'indel'))
 #'   `rescue.candidate`.
 #' @return A data.table with one row per candidate and a `sample` column.
 #'   With no candidates, 0 rows with the same columns.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' rc <- rescue_candidates(s, muttype="snv")
 #' nrow(rc)
 #' # candidates that were not rescued
 #' rc[rescue == FALSE]
 setGeneric("rescue_candidates", function(x, muttype=c('both', 'snv', 'indel')) standardGeneric("rescue_candidates"))
 #' @rdname rescue_candidates
-setMethod("rescue_candidates", "SCAN2", function(x, muttype=c('both', 'snv', 'indel')) {
+setMethod("rescue_candidates", "scantk", function(x, muttype=c('both', 'snv', 'indel')) {
     ret <- helper_rescue_candidates(dat(x, add.sample.column=FALSE), muttype=muttype)
     # see dat(SCAN2) above for why this is done
     zero.rows <- nrow(ret) == 0
@@ -884,12 +884,12 @@ setMethod("rescue_candidates", "SCAN2", function(x, muttype=c('both', 'snv', 'in
         ret
 })
 #' @rdname rescue_candidates
-setMethod("rescue_candidates", "summary.SCAN2", function(x, muttype=c('both', 'snv', 'indel'))
+setMethod("rescue_candidates", "summary.scantk", function(x, muttype=c('both', 'snv', 'indel'))
     helper_rescue_candidates(data.table(sample=name(x), x@gatk.calls), muttype=muttype)
 )
 #' @rdname rescue_candidates
 setMethod("rescue_candidates", "list", function(x, muttype=c('both', 'snv', 'indel')) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     rbindlist(lapply(x, function(object) {
         tab <- rescue_candidates(object, muttype=muttype)
         # the data table contains a column named after the single cell ID.  cannot
@@ -915,11 +915,11 @@ helper_rescue_candidates <- function(tab, muttype=c('both', 'snv', 'indel')) {
 #' @export
 setGeneric("all_calls", function(x, muttype=c('both', 'snv', 'indel')) standardGeneric("all_calls"))
 #' @rdname passing
-setMethod("all_calls", "SCAN2", function(x, muttype=c('both', 'snv', 'indel'))
+setMethod("all_calls", "scantk", function(x, muttype=c('both', 'snv', 'indel'))
     passing(x, muttype=muttype, passtype='any')
 )
 #' @rdname passing
-setMethod("all_calls", "summary.SCAN2", function(x, muttype=c('both', 'snv', 'indel'))
+setMethod("all_calls", "summary.scantk", function(x, muttype=c('both', 'snv', 'indel'))
     passing(x, muttype=muttype, passtype='any')
 )
 #' @rdname passing
@@ -946,11 +946,11 @@ setMethod("all_calls", "list", function(x, muttype=c('both', 'snv', 'indel'))
 #'
 #' The classifier decompresses [dat()] with `type="shared"` for every
 #' object at once: about 20 MB per summary object and about 500 MB per full
-#' `SCAN2` object, plus about 1 GB while comparing a pair. Prefer summary
+#' `scantk` object, plus about 1 GB while comparing a pair. Prefer summary
 #' objects, and use fewer than about 25 full objects.
 #'
 #' @param x A non-empty list whose elements are all
-#'   [SCAN2][SCAN2-class] or all [summary.SCAN2][summary.SCAN2-class]
+#'   [scantk][scantk-class] or all [summary.scantk][summary.scantk-class]
 #'   objects. There is only a list method.
 #' @param muttype Which mutation type to consider: `"both"`, `"snv"` or
 #'   `"indel"`.
@@ -962,11 +962,11 @@ setMethod("all_calls", "list", function(x, muttype=c('both', 'snv', 'indel'))
 #'   cell carrying the mutation, with a `sample` column. With
 #'   `method="classifier"` there is one row per shared pair, with columns
 #'   from both cells suffixed `.x` and `.y`, and `n.way` is always 2.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' # With only one example cell (used twice), no mutations are shared
 #' shared(list(s, s))
 setGeneric("shared", function(x, muttype=c('both', 'snv', 'indel'), method=c('calls', 'classifier')) standardGeneric("shared"))
@@ -974,7 +974,7 @@ setGeneric("shared", function(x, muttype=c('both', 'snv', 'indel'), method=c('ca
 setMethod("shared", 'list', function(x, muttype=c('both', 'snv', 'indel'), method=c('calls', 'classifier')) {
     muttype <- match.arg(muttype)
     method <- match.arg(method)
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     if (method == 'calls') {
         calls <- passing(x, muttype=muttype)
@@ -985,8 +985,8 @@ setMethod("shared", 'list', function(x, muttype=c('both', 'snv', 'indel'), metho
             allowed.muttypes <- c("snv", 'indel')
 
         # Uncompress everything once and take a small subset of the columns.
-        # For summary.SCAN2 objects, typically ~20 Mb of RAM per object, easily scalable to 100s of objects.
-        # For SCAN2 objects, typically ~500 Mb of RAM per object, so limit analyses to <25 objects.
+        # For summary.scantk objects, typically ~20 Mb of RAM per object, easily scalable to 100s of objects.
+        # For scantk objects, typically ~500 Mb of RAM per object, so limit analyses to <25 objects.
         # Note that the inner loop creates approx. 2 dat() copies at a time, so ~1 Gb of temp
         # memory usage per comparison.
         datas <- lapply(x, function(object) {
@@ -1023,8 +1023,8 @@ setMethod("shared", 'list', function(x, muttype=c('both', 'snv', 'indel'), metho
 #'
 #' `helper_training()` does the selection on a plain table.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list of
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list of
 #'   either.
 #' @param muttype Which site type to return: `"both"`, `"snv"` or
 #'   `"indel"`.
@@ -1032,28 +1032,28 @@ setMethod("shared", 'list', function(x, muttype=c('both', 'snv', 'indel'), metho
 #'   `muttype`.
 #' @return A data.table with one row per training site, with all columns of
 #'   [dat()].
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' tr <- training(s, muttype="snv")
 #' nrow(tr)
 #' head(tr[, .(chr, pos, refnt, altnt, af, phased.gt)])
 setGeneric("training", function(object, muttype=c('both', 'snv', 'indel')) standardGeneric("training"))
 #' @rdname training
-setMethod("training", "SCAN2", function(object, muttype=c('both', 'snv', 'indel')) {
+setMethod("training", "scantk", function(object, muttype=c('both', 'snv', 'indel')) {
     helper_training(data=dat(object), muttype=muttype)
 })
 
 #' @rdname training
-setMethod("training", "summary.SCAN2", function(object, muttype=c('both', 'snv', 'indel')) {
+setMethod("training", "summary.scantk", function(object, muttype=c('both', 'snv', 'indel')) {
     helper_training(data=dat(object), muttype=muttype)
 })
 
 #' @rdname training
 setMethod("training", "list", function(object, muttype=c('both', 'snv', 'indel')) {
-    check_scan2_list(object)
+    check_scantk_list(object)
     rbindlist(lapply(object, training, muttype=muttype), fill=TRUE)
 })
 
@@ -1087,9 +1087,9 @@ helper_training <- function(data, muttype=c('both', 'snv', 'indel')) {
 #'
 #' `helper_mutsig()` does this on a table of calls.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param sigtype `"sbs96"` for SNVs or `"id83"` for indels.
 #' @param eps Number added to every channel before conversion to fractions.
 #'   Ignored when `fraction=FALSE`.
@@ -1101,11 +1101,11 @@ helper_training <- function(data, muttype=c('both', 'snv', 'indel')) {
 #' @return A one-column matrix with one row per channel (96 or 83), named by
 #'   channel, and the column named by the single cell ID. For a list of
 #'   objects, one column per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' head(mutsig(s))
 #' dim(mutsig(list(s, s), sigtype="id83"))
 #'
@@ -1116,18 +1116,18 @@ helper_training <- function(data, muttype=c('both', 'snv', 'indel')) {
 #' sp[sp > 0, , drop=FALSE]
 setGeneric("mutsig", function(x, sigtype=c('sbs96', 'id83'), eps=0, fraction=FALSE) standardGeneric("mutsig"))
 #' @rdname mutsig
-setMethod("mutsig", "SCAN2", function(x, sigtype=c('sbs96', 'id83'), eps=0, fraction=FALSE) {
+setMethod("mutsig", "scantk", function(x, sigtype=c('sbs96', 'id83'), eps=0, fraction=FALSE) {
     helper_mutsig(passing(x, muttype='both'), single.cell=name(x), sigtype=sigtype, eps=eps, fraction=fraction)
 })
 
 #' @rdname mutsig
-setMethod("mutsig", "summary.SCAN2", function(x, sigtype=c('sbs96', 'id83'), eps=0, fraction=FALSE) {
+setMethod("mutsig", "summary.scantk", function(x, sigtype=c('sbs96', 'id83'), eps=0, fraction=FALSE) {
     helper_mutsig(passing(x, muttype='both'), single.cell=name(x), sigtype=sigtype, eps=eps, fraction=fraction)
 })
 
 #' @rdname mutsig
 setMethod("mutsig", "list", function(x, sigtype=c('sbs96', 'id83'), eps=0, fraction=FALSE) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     do.call(cbind, lapply(x, mutsig, sigtype=sigtype, eps=eps, fraction=fraction))
 })
@@ -1166,15 +1166,15 @@ helper_mutsig <- function(passtab, single.cell, sigtype=c('sbs96', 'id83'), eps=
 #' \[0, 1\] with bandwidth `adjust=1/5`, from a binned summary of the values,
 #' which may warn that the bandwidth ignores the weights.
 #'
-#' For a [SCAN2][SCAN2-class] object the binned summary is computed on the
+#' For a [scantk][scantk-class] object the binned summary is computed on the
 #' fly by [summarize_ab_distn()], which prints a message; a
-#' [summary.SCAN2][summary.SCAN2-class] object stores it.
+#' [summary.scantk][summary.scantk-class] object stores it.
 #'
 #' `helper_ab_distn()` computes the density from a stored summary.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param type `"af"` for the observed VAF or `"ab"` for the model's allele
 #'   balance estimate.
 #' @param ab An allele balance summary as made by [summarize_ab_distn()].
@@ -1182,22 +1182,22 @@ helper_mutsig <- function(passtab, single.cell, sigtype=c('sbs96', 'id83'), eps=
 #' @return A two-column matrix: the grid of 512 values on \[0, 1\] (column
 #'   named `af` or `ab`) and the density (column named by the single cell ID).
 #'   For a list of objects, the grid and one density column per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' head(ab_distn(s))
 #' head(ab_distn(list(s, s), type="ab"))
 setGeneric("ab_distn", function(x, type=c('af', 'ab')) standardGeneric("ab_distn"))
 #' @rdname ab_distn
-setMethod("ab_distn", "SCAN2", function(x, type=c('af', 'ab')) {
+setMethod("ab_distn", "scantk", function(x, type=c('af', 'ab')) {
     ab <- summarize_ab_distn(x)
     helper_ab_distn(ab=ab, type=type, single.cell=name(x))
 })
 
 #' @rdname ab_distn
-setMethod("ab_distn", "summary.SCAN2", function(x, type=c('af', 'ab')) {
+setMethod("ab_distn", "summary.scantk", function(x, type=c('af', 'ab')) {
     helper_ab_distn(ab=x@ab.distn, type=type, single.cell=name(x))
 })
 
@@ -1217,7 +1217,7 @@ helper_ab_distn <- function(ab, single.cell, type=c('af', 'ab')) {
 #' @rdname ab_distn
 setMethod("ab_distn", "list", function(x, type=c('af', 'ab')) {
     type <- match.arg(type)
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- lapply(x, ab_distn, type=type)
     ret <- cbind(ret[[1]][,type], do.call(cbind, lapply(ret, function(ab) ab[,2,drop=FALSE])))
@@ -1239,31 +1239,31 @@ setMethod("ab_distn", "list", function(x, type=c('af', 'ab')) {
 #'
 #' `helper_dp_distn()` builds the matrix from a vector of counts.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param dp Numeric vector of position counts; element `i` is the count at
 #'   depth `i-1`.
 #' @param single.cell The single cell ID, used as the column name.
 #' @return A two-column matrix: `dp` (depth from 0) and the number of
 #'   positions (column named by the single cell ID). For a list of objects,
 #'   one count column per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' d <- dp_distn(s)
 #' d[25:35, ]
 #' helper_dp_distn(c(10, 20, 5), single.cell="cell1")
 setGeneric("dp_distn", function(x) standardGeneric("dp_distn"))
 #' @rdname dp_distn
-setMethod("dp_distn", "SCAN2", function(x) {
+setMethod("dp_distn", "scantk", function(x) {
     helper_dp_distn(dp=rowSums(x@depth.profile$dptab), single.cell=name(x))
 })
 
 #' @rdname dp_distn
-setMethod("dp_distn", "summary.SCAN2", function(x) {
+setMethod("dp_distn", "summary.scantk", function(x) {
     helper_dp_distn(dp=rowSums(decompress_dt(x@depth.profile$dptab)),single.cell=name(x))
 })
 
@@ -1277,7 +1277,7 @@ helper_dp_distn <- function(dp, single.cell) {
 
 #' @rdname dp_distn
 setMethod("dp_distn", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- lapply(x, dp_distn)
     ret <- cbind(ret[[1]][,'dp'], do.call(cbind, lapply(ret, function(ab) ab[,2,drop=FALSE])))
@@ -1300,13 +1300,13 @@ setMethod("dp_distn", "list", function(x) {
 #' takes the MAPD of the GC-corrected ratios (see [compute_mapd()]). The
 #' curve gives the MAPD at bin sizes that double from the smallest bins.
 #'
-#' For a [SCAN2][SCAN2-class] object the MAPDs are computed on the fly by
-#' [summarize_mapd()]; a [summary.SCAN2][summary.SCAN2-class] object stores
+#' For a [scantk][scantk-class] object the MAPDs are computed on the fly by
+#' [summarize_mapd()]; a [summary.scantk][summary.scantk-class] object stores
 #' them.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param type `"curve"` for MAPD by bin size or `"canonical"` for one
 #'   number.
 #' @return For `type="curve"`, a data.frame with columns `binsize` (bp) and
@@ -1314,17 +1314,17 @@ setMethod("dp_distn", "list", function(x) {
 #'   `binsize` column and one column per object (an error if the bin sizes
 #'   differ). For `type="canonical"`, a number named by the single cell ID;
 #'   for a list, a named numeric vector.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' mapd(s)
 #' mapd(s, type="canonical")
 #' mapd(list(s, s), type="canonical")
 setGeneric("mapd", function(x, type=c('curve', 'canonical')) standardGeneric("mapd"))
 #' @rdname mapd
-setMethod("mapd", "SCAN2", function(x, type=c('curve', 'canonical')) {
+setMethod("mapd", "scantk", function(x, type=c('curve', 'canonical')) {
     type <- match.arg(type)
     s <- summarize_mapd(x)
     if (type == 'canonical')
@@ -1334,7 +1334,7 @@ setMethod("mapd", "SCAN2", function(x, type=c('curve', 'canonical')) {
 })
 
 #' @rdname mapd
-setMethod("mapd", "summary.SCAN2", function(x, type=c('curve', 'canonical')) {
+setMethod("mapd", "summary.scantk", function(x, type=c('curve', 'canonical')) {
     type <- match.arg(type)
     if (type == 'canonical')
         setNames(x@mapd$canonical.mapd, name(x))
@@ -1345,7 +1345,7 @@ setMethod("mapd", "summary.SCAN2", function(x, type=c('curve', 'canonical')) {
 #' @rdname mapd
 setMethod("mapd", "list", function(x, type=c('curve', 'canonical')) {
     type <- match.arg(type)
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     mapds <- lapply(x, mapd, type=type)
     if (type == 'curve') {
@@ -1376,36 +1376,36 @@ setMethod("mapd", "list", function(x, type=c('curve', 'canonical')) {
 #' followed by a gap of 0.05 or more in GC fraction is dropped as an
 #' outlier.
 #'
-#' For a [SCAN2][SCAN2-class] object the binned counts are collapsed,
+#' For a [scantk][scantk-class] object the binned counts are collapsed,
 #' corrected and segmented on the fly, which takes some time; a
-#' [summary.SCAN2][summary.SCAN2-class] object stores them.
+#' [summary.scantk][summary.scantk-class] object stores them.
 #'
 #' `helper_gc_bias()` does this on a binned count table.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param bc A binned count table with columns `GC`, `ratio` and
 #'   `ratio.gcnorm`, such as `summarize_binned_counts(x)$sc`.
 #' @param single.cell The single cell ID, used as the column name.
 #' @return A two-column matrix: `gc` (GC fraction) and the mean log2
 #'   correction (column named by the single cell ID). For a list of objects,
 #'   one correction column per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' head(gc_bias(s))
 setGeneric("gc_bias", function(x) standardGeneric("gc_bias"))
 #' @rdname gc_bias
-setMethod("gc_bias", "SCAN2", function(x) {
+setMethod("gc_bias", "scantk", function(x) {
     bc <- summarize_binned_counts(x)$sc
     helper_gc_bias(bc, single.cell=name(x))
 })
 
 #' @rdname gc_bias
-setMethod("gc_bias", "summary.SCAN2", function(x) {
+setMethod("gc_bias", "summary.scantk", function(x) {
     helper_gc_bias(x@binned.counts$sc, single.cell=name(x))
 })
 
@@ -1428,7 +1428,7 @@ helper_gc_bias <- function(bc, single.cell) {
 
 #' @rdname gc_bias
 setMethod("gc_bias", "list", function(x) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- lapply(x, gc_bias)
     ret <- cbind(ret[[1]][,'gc'], do.call(cbind, lapply(ret, function(gc) gc[,2,drop=FALSE])))
@@ -1459,15 +1459,15 @@ setMethod("gc_bias", "list", function(x) {
 #' GC fraction (rounded to 0.001), with the same outlier removal as
 #' [gc_bias()].
 #'
-#' For a [SCAN2][SCAN2-class] object the counts are collapsed, corrected and
+#' For a [scantk][scantk-class] object the counts are collapsed, corrected and
 #' segmented on the fly, which takes some time; a
-#' [summary.SCAN2][summary.SCAN2-class] object stores them.
+#' [summary.scantk][summary.scantk-class] object stores them.
 #'
 #' `helper_binned_counts()` does this on a binned count table.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param type Which value to return: `"cnv"`, `"ratio.gcnorm"`, `"ratio"`
 #'   or `"count"`.
 #' @param along `"pos"` for one row per bin, or `"gc"` for one row per GC
@@ -1480,21 +1480,21 @@ setMethod("gc_bias", "list", function(x) {
 #'   chromosomes. With `along="gc"`: `gc` and the mean value. For a list of
 #'   objects, one value column per object, with the first object's
 #'   positions and row names.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' head(binned_counts(s))
 #' head(binned_counts(s, type="ratio", along="gc"))
 setGeneric("binned_counts", function(x, type=c('cnv', 'ratio.gcnorm', 'ratio', 'count'), along=c('pos', 'gc')) standardGeneric("binned_counts"))
 #' @rdname binned_counts
-setMethod("binned_counts", "SCAN2", function(x, type=c('cnv', 'ratio.gcnorm', 'ratio', 'count'), along=c('pos', 'gc')) {
+setMethod("binned_counts", "scantk", function(x, type=c('cnv', 'ratio.gcnorm', 'ratio', 'count'), along=c('pos', 'gc')) {
     helper_binned_counts(tab=summarize_binned_counts(x)$sc, type=type, along=along, single.cell=name(x))
 })
 
 #' @rdname binned_counts
-setMethod("binned_counts", "summary.SCAN2", function(x, type=c('cnv', 'ratio.gcnorm', 'ratio', 'count'), along=c('pos', 'gc')) {
+setMethod("binned_counts", "summary.scantk", function(x, type=c('cnv', 'ratio.gcnorm', 'ratio', 'count'), along=c('pos', 'gc')) {
     helper_binned_counts(tab=x@binned.counts$sc, type=type, along=along, single.cell=name(x))
 })
 
@@ -1522,7 +1522,7 @@ helper_binned_counts <- function(tab, single.cell, type=c('cnv', 'ratio.gcnorm',
 #' @rdname binned_counts
 setMethod("binned_counts", "list", function(x, type=c('cnv', 'ratio.gcnorm', 'ratio', 'count'), along=c('pos', 'gc')) {
     along <- match.arg(along)
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- lapply(x, binned_counts, type=type, along=along)
     rns <- rownames(ret[[1]])
@@ -1552,9 +1552,9 @@ setMethod("binned_counts", "list", function(x, type=c('cnv', 'ratio.gcnorm', 'ra
 #'
 #' `helper_mutburden()` applies these checks to one row of a burden table.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param muttype Which burden to return: `"both"`, `"snv"` or `"indel"`.
 #' @param tab.one.row One row of a burden table from [compute_mutburden()],
 #'   with columns `burden`, `unsupported.filters` and `reason`.
@@ -1563,11 +1563,11 @@ setMethod("binned_counts", "list", function(x, type=c('cnv', 'ratio.gcnorm', 'ra
 #' @return A numeric vector of burdens named by mutation type (`snv`,
 #'   `indel`). For a list of objects, a matrix with one row per object, named
 #'   by single cell ID.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' # NA here: the small example region has too few germline sites
 #' mutburden(s)
 #'
@@ -1578,7 +1578,7 @@ setMethod("binned_counts", "list", function(x, type=c('cnv', 'ratio.gcnorm', 'ra
 setGeneric("mutburden", function(x, muttype=c('both', 'snv', 'indel'))
     standardGeneric("mutburden"))
 #' @rdname mutburden
-setMethod("mutburden", "SCAN2", function(x, muttype=c('both', 'snv', 'indel')) {
+setMethod("mutburden", "scantk", function(x, muttype=c('both', 'snv', 'indel')) {
     muttype <- match.arg(muttype)
     if (muttype == 'both')
         muttype <- c('snv', 'indel')
@@ -1595,7 +1595,7 @@ setMethod("mutburden", "SCAN2", function(x, muttype=c('both', 'snv', 'indel')) {
 })
 
 #' @rdname mutburden
-setMethod("mutburden", "summary.SCAN2", function(x, muttype=c('both', 'snv', 'indel')) {
+setMethod("mutburden", "summary.scantk", function(x, muttype=c('both', 'snv', 'indel')) {
     muttype <- match.arg(muttype)
     if (muttype == 'both')
         muttype <- c('snv', 'indel')
@@ -1610,7 +1610,7 @@ setMethod("mutburden", "summary.SCAN2", function(x, muttype=c('both', 'snv', 'in
 
 #' @rdname mutburden
 setMethod("mutburden", "list", function(x, muttype=c('both', 'snv', 'indel')) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     ret <- do.call(rbind, lapply(x, mutburden, muttype=muttype))
     rownames(ret) <- name(x)
@@ -1661,9 +1661,9 @@ helper_mutburden <- function(tab.one.row, suppress, muttype) {
 #' table of calls by the MNV rows, keeping indels and other SNVs; it is used
 #' by `passing(combine.mnv=TRUE)`.
 #'
-#' @param x A [SCAN2][SCAN2-class] object, a
-#'   [summary.SCAN2][summary.SCAN2-class] object, or a non-empty list whose
-#'   elements are all `SCAN2` or all `summary.SCAN2` objects.
+#' @param x A [scantk][scantk-class] object, a
+#'   [summary.scantk][summary.scantk-class] object, or a non-empty list whose
+#'   elements are all `scantk` or all `summary.scantk` objects.
 #' @param max.read.diff Maximum range of alt read counts, and of ref read
 #'   counts, among the SNVs of one MNV.
 #' @param tab A data.table of calls with columns `chr`, `pos`, `refnt`,
@@ -1680,11 +1680,11 @@ helper_mutburden <- function(tab.one.row, suppress, muttype) {
 #'   `helper_combine_mnv()`, `tab` with merged SNVs replaced by MNV rows,
 #'   sorted by position.
 #' @order 1
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' print(mnv(s))   # no calls in the small example region
 #'
 #' # The helpers on a toy table of SNV calls: two adjacent pairs
@@ -1697,18 +1697,18 @@ helper_mutburden <- function(tab.one.row, suppress, muttype) {
 #' helper_combine_mnv(calls)
 setGeneric("mnv", function(x, max.read.diff=2) standardGeneric("mnv"))
 #' @rdname mnv
-setMethod("mnv", "SCAN2", function(x, max.read.diff=2) {
+setMethod("mnv", "scantk", function(x, max.read.diff=2) {
     helper_mnv(passing(x, muttype='snv', combine.mnv=FALSE))
 })
 
 #' @rdname mnv
-setMethod("mnv", "summary.SCAN2", function(x, max.read.diff=2) {
+setMethod("mnv", "summary.scantk", function(x, max.read.diff=2) {
     helper_mnv(passing(x, muttype='snv', combine.mnv=FALSE))
 })
 
 #' @rdname mnv
 setMethod("mnv", "list", function(x, max.read.diff=2) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     
     # must be applied to each sample separately unless we can guarantee
     # that passing(.) will ALWAYS be sample-sorted. easier to just apply
@@ -1808,8 +1808,8 @@ helper_mnv <- function(tab, max.read.diff=2, return.rowids=FALSE, nearest.by.sam
 #' and FDR for SNVs, indels and DNVs. Use it to report calling quality across
 #' cells.
 #'
-#' Only [summary.SCAN2][summary.SCAN2-class] objects are supported; a full
-#' [SCAN2][SCAN2-class] object is an error.
+#' Only [summary.scantk][summary.scantk-class] objects are supported; a full
+#' [scantk][scantk-class] object is an error.
 #'
 #' * `sequencing.depth`: mean single cell depth from [mean_coverage()].
 #' * `sens`: the fraction of resampled germline training sites that pass
@@ -1829,7 +1829,7 @@ helper_mnv <- function(tab, max.read.diff=2, return.rowids=FALSE, nearest.by.sam
 #'
 #' `helper_callstats()` computes the table for one summary object.
 #'
-#' @param x A [summary.SCAN2][summary.SCAN2-class] object, or a non-empty
+#' @param x A [summary.scantk][summary.scantk-class] object, or a non-empty
 #'   list of them.
 #' @param pdata A table of calls with columns `sample`, `muttype` and
 #'   `pass`, by default `passing(x)`. Rows for other cells are ignored.
@@ -1838,26 +1838,26 @@ helper_mnv <- function(tab, max.read.diff=2, return.rowids=FALSE, nearest.by.sam
 #' @return A long data.table with columns `sample`, `muttype` (`NA` for
 #'   `sequencing.depth`), `variable` and `value`. For a list of objects, the
 #'   rows of all objects.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' callstats(s)
 setGeneric("callstats", function(x, pdata=passing(x)) standardGeneric("callstats"))
 #' @rdname callstats
-setMethod("callstats", "SCAN2", function(x, pdata=passing(x)) {
-    stop('not implemented for full SCAN2 objects, please use a summary object instead')
+setMethod("callstats", "scantk", function(x, pdata=passing(x)) {
+    stop('not implemented for full scantk objects, please use a summary object instead')
 })
 
 #' @rdname callstats
-setMethod("callstats", "summary.SCAN2", function(x, pdata=passing(x)) {
+setMethod("callstats", "summary.scantk", function(x, pdata=passing(x)) {
     helper_callstats(x, pdata)
 })
 
 #' @rdname callstats
 setMethod("callstats", "list", function(x, pdata=passing(x)) {
-    check_scan2_list(x)
+    check_scantk_list(x)
 
     rbindlist(lapply(x, function(s) helper_callstats(x=s, pdata=pdata)))
 })

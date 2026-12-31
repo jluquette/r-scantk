@@ -1,6 +1,6 @@
 # Build the pkgdown site so that broken help pages, examples or reference
 # sections fail CI. Pushes to main also publish the site with GitHub Pages
-# (source: GitHub Actions, no branch) at https://jluquette.github.io/r-scan2/.
+# (source: GitHub Actions, no branch) at https://jluquette.github.io/r-scantk/.
 name: pkgdown
 
 on:

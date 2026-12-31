@@ -14,7 +14,7 @@ test_output(
 )
 }
 \arguments{
-\item{pipeline.output}{A \link[=SCAN2-class]{SCAN2} object from \code{\link[=testpipe]{testpipe()}}.}
+\item{pipeline.output}{A \link[=scantk-class]{scantk} object from \code{\link[=testpipe]{testpipe()}}.}
 
 \item{test.data, custom, legacy}{The test set, custom file list and mode
 used; read from the attributes \code{\link[=testpipe]{testpipe()}} sets.}
@@ -59,7 +59,7 @@ legacy counts (samtools) exactly.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
@@ -72,7 +72,7 @@ res[!is.na(res$nfail) & res$nfail > 0, ]
 }
 \seealso{
 Other testing:
-\code{\link[=example_scan2]{example_scan2()}},
+\code{\link[=example_scantk]{example_scantk()}},
 \code{\link[=testpipe]{testpipe()}}
 }
 \concept{testing}

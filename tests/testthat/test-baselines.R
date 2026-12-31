@@ -1,6 +1,6 @@
-# Comparison of the whole SCAN2 object with a recorded baseline, in legacy
+# Comparison of the whole scantk object with a recorded baseline, in legacy
 # and production (mimic_legacy: false) modes, from the prebuilt integrated
-# tables; with SCAN2_TEST_REBUILD=true, also from tables rebuilt from the raw
+# tables; with SCANTK_TEST_REBUILD=true, also from tables rebuilt from the raw
 # test data, which must give the same result. Baselines are recorded on
 # x86-64 by data-raw/test_baselines/record_test_baselines.R; re-record them
 # only for intended changes to results.

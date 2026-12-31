@@ -2,17 +2,17 @@
 % Please edit documentation in R/accessors.R
 \name{abmodel_cov}
 \alias{abmodel_cov}
-\alias{abmodel_cov,SCAN2-method}
-\alias{abmodel_cov,summary.SCAN2-method}
+\alias{abmodel_cov,scantk-method}
+\alias{abmodel_cov,summary.scantk-method}
 \alias{abmodel_cov,list-method}
 \alias{helper_abmodel_cov}
 \title{Allele balance correlation between germline sites by distance}
 \usage{
 abmodel_cov(x, type = c("fit", "neighbor", "neighbor.corrected", "all"))
 
-\S4method{abmodel_cov}{SCAN2}(x, type = c("fit", "neighbor", "neighbor.corrected", "all"))
+\S4method{abmodel_cov}{scantk}(x, type = c("fit", "neighbor", "neighbor.corrected", "all"))
 
-\S4method{abmodel_cov}{summary.SCAN2}(x, type = c("fit", "neighbor", "neighbor.corrected", "all"))
+\S4method{abmodel_cov}{summary.scantk}(x, type = c("fit", "neighbor", "neighbor.corrected", "all"))
 
 \S4method{abmodel_cov}{list}(x, type = c("fit", "neighbor", "neighbor.corrected"))
 
@@ -26,9 +26,9 @@ helper_abmodel_cov(
 )
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{type}{Which curve to return: \code{"fit"}, \code{"neighbor"},
 \code{"neighbor.corrected"} or \code{"all"}.}
@@ -75,9 +75,9 @@ binomial sampling noise of read counts, also from
 \item \code{all}: all three.
 }
 
-Sex chromosomes are excluded. For a \link[=SCAN2-class]{SCAN2} object the
+Sex chromosomes are excluded. For a \link[=scantk-class]{scantk} object the
 neighbor correlations are computed from the object's training sites, which
-takes some time; a \link[=summary.SCAN2-class]{summary.SCAN2} object stores
+takes some time; a \link[=summary.scantk-class]{summary.scantk} object stores
 them. The list method always returns \code{type="fit"} and ignores \code{type}.
 
 \code{helper_abmodel_cov()} builds the table from the averaged parameters and
@@ -85,16 +85,16 @@ the neighbor table.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 abmodel_cov(s, type="all")
 abmodel_cov(list(s, s))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=analyzable_basepairs]{analyzable_basepairs()}},
@@ -104,6 +104,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -118,4 +119,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

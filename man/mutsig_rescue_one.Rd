@@ -14,8 +14,8 @@ mutsig_rescue_one(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with called mutations. Its
-\code{gatk} table is modified by reference. \code{summary.SCAN2} objects are not
+\item{object}{A \link[=scantk-class]{scantk} object with called mutations. Its
+\code{gatk} table is modified by reference. \code{summary.scantk} objects are not
 supported.}
 
 \item{artifact.sig}{Artifact signature: a probability vector over the
@@ -40,7 +40,7 @@ candidates), \code{weight.true}, \code{weight.artifact} and \code{relative.error
 the fit. \code{\link[=mutsig_rescue]{mutsig_rescue()}} stores it in \code{object@mutsig.rescue[[muttype]]}.
 }
 \description{
-Rescues candidate mutations of one type in a \link[=SCAN2-class]{SCAN2} object
+Rescues candidate mutations of one type in a \link[=scantk-class]{scantk} object
 whose only reason for failing was a likely pre-amplification artifact,
 when their mutation channel is much more typical of true mutations than of
 artifacts. \code{\link[=mutsig_rescue]{mutsig_rescue()}} runs it on many cells with a shared true
@@ -65,12 +65,12 @@ it is not copied. Finally the signature homogeneity test
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
-utils::data(snv.artifact.signature.v3, package="scan2")
+x <- example_scantk()
+utils::data(snv.artifact.signature.v3, package="scantk")
 # A flat true signature, for illustration only
 flat <- as_spectrum(sbs96(levels(sbs96(character(0)))))
 y <- data.table::copy(x)   # rescue modifies the table by reference

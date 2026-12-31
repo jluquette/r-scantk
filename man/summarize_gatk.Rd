@@ -16,7 +16,7 @@
 \alias{summarize_depth_profile}
 \alias{summarize_mutsig_rescue}
 \alias{summarize_spatial_sensitivity}
-\title{Summarize one part of a SCAN2 object}
+\title{Summarize one part of a scantk object}
 \usage{
 filter_gatk_potentially_shared(object, quiet = FALSE)
 
@@ -49,7 +49,7 @@ summarize_mutsig_rescue(object, quiet = FALSE)
 summarize_spatial_sensitivity(object, quiet = FALSE)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 
 \item{quiet}{If \code{TRUE}, print no progress messages.}
 
@@ -64,9 +64,9 @@ analysis that were not run give \code{NULL} elements, sometimes with a
 \code{\link[=compress_dt]{compress_dt()}}.
 }
 \description{
-The parts of \code{\link[=make_summary_scan2]{make_summary_scan2()}}: each function summarizes one part of
-a \link[=SCAN2-class]{SCAN2} object into the corresponding slot of the
-\link[=summary.SCAN2-class]{summary.SCAN2} object. They are rarely called
+The parts of \code{\link[=make_summary_scantk]{make_summary_scantk()}}: each function summarizes one part of
+a \link[=scantk-class]{scantk} object into the corresponding slot of the
+\link[=summary.scantk-class]{summary.scantk} object. They are rarely called
 directly.
 }
 \details{
@@ -96,11 +96,11 @@ bins of Baslan et al.).
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 g <- summarize_gatk(x, quiet=TRUE)
 g$gatk.info
 dim(decompress_dt(g$filtered.gatk))
@@ -116,8 +116,8 @@ Other summary objects:
 \code{\link[=load_summary]{load_summary()}},
 \code{\link[=quantize_raw1]{quantize_raw1()}},
 \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}
 \keyword{internal}

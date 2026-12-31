@@ -43,11 +43,11 @@ positions because they share the alignability of real sites.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 cands <- x@gatk[somatic.candidate == TRUE & muttype == "snv"]
 r <- resample_germline(cands, hsnps, M=20)

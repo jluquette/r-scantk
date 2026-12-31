@@ -21,8 +21,8 @@
 #' @export
 #' @examples
 #' bc <- read_binned_counts(
-#'     bin.path=system.file("extdata", "legacy_tiny_sc_binned_counts.tab.gz", package="scan2"),
-#'     gc.path=system.file("extdata", "legacy_tiny_gc_content_bins.tab.gz", package="scan2"))
+#'     bin.path=system.file("extdata", "legacy_tiny_sc_binned_counts.tab.gz", package="scantk"),
+#'     gc.path=system.file("extdata", "legacy_tiny_gc_content_bins.tab.gz", package="scantk"))
 #' head(bc)
 read_binned_counts <- function(bin.path, gc.path) {
     binned.counts <- read_tabix_data(path=bin.path,
@@ -48,7 +48,7 @@ read_binned_counts <- function(bin.path, gc.path) {
 #' [mimic_ginkgo()]. Only autosomes and sex chromosomes are used. The
 #' object is not modified.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with binned counts (see
+#' @param object A [scantk][scantk-class] object with binned counts (see
 #'   [add_binned_counts()]).
 #' @param n.bins Number of adjacent bins to merge into one before
 #'   processing. 1 or less keeps the original bins.
@@ -60,7 +60,7 @@ read_binned_counts <- function(bin.path, gc.path) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' cn <- process_binned_counts(x, n.bins=10)
 #' table(cn$garvin.seg.integer)
 process_binned_counts <- function(object, n.bins=100) {
@@ -97,7 +97,7 @@ process_binned_counts <- function(object, n.bins=100) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' nrow(x@binned.counts$sc)
 #' bc10 <- collapse_binned_counts(x@binned.counts$sc, n.bins=10)
 #' head(bc10)
@@ -141,7 +141,7 @@ collapse_binned_counts <- function(binned.counts, n.bins) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' # copy() so that the object's own table is not modified
 #' bc <- gc_correct(data.table::copy(x@binned.counts$sc))
 #' head(bc)
@@ -178,7 +178,7 @@ gc_correct <- function(binned.counts) {
 #' then repeatedly merges `nbins.cum` adjacent bins with
 #' [collapse_binned_counts()] and recomputes it, until merged bins would hold
 #' more than `nbins.max` original bins. Feeding each binning into the next
-#' keeps this fast. [summary()] of a [SCAN2][SCAN2-class] object reports
+#' keeps this fast. [summary()] of a [scantk][scantk-class] object reports
 #' these values, and also MAPD at 50 merged bins.
 #'
 #' @param ratios Numeric vector of read depth ratios of consecutive bins,
@@ -199,7 +199,7 @@ gc_correct <- function(binned.counts) {
 #' @examples
 #' compute_mapd(c(1, 1.1, 0.9, 1.05, 2, 1.9))
 #'
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' compute_mapds(data.table::copy(x@binned.counts$sc), nbins.max=16)
 compute_mapd <- function(ratios) {
     #   https://assets.thermofisher.com/TFS-Assets/LSG/brochures/mapd_snp6_whitepaper.pdf
@@ -255,7 +255,7 @@ compute_mapds <- function(binned.counts, starting.width=1000, nbins.cum=2, nbins
 #'
 #' Splits each chromosome into segments of constant copy number with
 #' [DNAcopy::segment()], using the settings of a published single cell
-#' copy number pipeline. scan2 uses it as a diagnostic of amplification
+#' copy number pipeline. scantk uses it as a diagnostic of amplification
 #' quality, not to call copy number changes.
 #'
 #' The `log2(ratio.gcnorm)` values are smoothed with
@@ -284,7 +284,7 @@ compute_mapds <- function(binned.counts, starting.width=1000, nbins.cum=2, nbins
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' bc <- gc_correct(collapse_binned_counts(x@binned.counts$sc, n.bins=10))
 #' bc <- segment_cbs(bc, genome.string="hs37d5", method="garvin")
 #' length(unique(bc$seg.id))
@@ -373,7 +373,7 @@ segment_cbs <- function(binned.counts, genome.string, method=c('baslan', 'baslan
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' bc <- gc_correct(collapse_binned_counts(x@binned.counts$sc, n.bins=10))
 #' bc <- segment_cbs(bc, genome.string="hs37d5", method="garvin")
 #' mimic_ginkgo(bc)

@@ -3,8 +3,8 @@
 \name{mnv}
 \alias{mnv}
 \alias{helper_combine_mnv}
-\alias{mnv,SCAN2-method}
-\alias{mnv,summary.SCAN2-method}
+\alias{mnv,scantk-method}
+\alias{mnv,summary.scantk-method}
 \alias{mnv,list-method}
 \alias{helper_mnv}
 \title{Multi-nucleotide variants from adjacent SNV calls}
@@ -13,9 +13,9 @@ mnv(x, max.read.diff = 2)
 
 helper_combine_mnv(tab)
 
-\S4method{mnv}{SCAN2}(x, max.read.diff = 2)
+\S4method{mnv}{scantk}(x, max.read.diff = 2)
 
-\S4method{mnv}{summary.SCAN2}(x, max.read.diff = 2)
+\S4method{mnv}{summary.scantk}(x, max.read.diff = 2)
 
 \S4method{mnv}{list}(x, max.read.diff = 2)
 
@@ -27,9 +27,9 @@ helper_mnv(
 )
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{max.read.diff}{Maximum range of alt read counts, and of ref read
 counts, among the SNVs of one MNV.}
@@ -76,11 +76,11 @@ by \code{passing(combine.mnv=TRUE)}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 print(mnv(s))   # no calls in the small example region
 
 # The helpers on a toy table of SNV calls: two adjacent pairs
@@ -93,7 +93,7 @@ print(helper_mnv(calls))
 helper_combine_mnv(calls)
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -104,6 +104,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -117,4 +118,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

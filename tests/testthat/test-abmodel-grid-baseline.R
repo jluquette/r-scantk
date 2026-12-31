@@ -13,7 +13,7 @@ test_that("the grid-search AB fit reproduces r-scan2 1.2.13", {
     linux <- identical(Sys.info()[['sysname']], 'Linux')
     base <- readRDS(test_path('baselines',
         if (linux) 'grid_fit_legacy_tiny_v1.2.13_linux.rds' else 'grid_fit_legacy_tiny_v1.2.13.rds'))
-    f <- function(name) system.file('extdata', paste0('legacy_tiny_', name), package='scan2')
+    f <- function(name) system.file('extdata', paste0('legacy_tiny_', name), package='scantk')
     old.plan <- future::plan(future::sequential)
     on.exit(future::plan(old.plan), add=TRUE)
     si <- genome_string_to_seqinfo_object('hs37d5')

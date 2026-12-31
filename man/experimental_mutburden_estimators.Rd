@@ -15,7 +15,7 @@ experimental_mutburden_estimators(
 compare_mutburden_estimators(object, muttype = c("snv", "indel"))
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object on which
+\item{object}{A \link[=scantk-class]{scantk} object on which
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}} has been run.}
 
 \item{muttype}{\code{"snv"} or \code{"indel"}. For \code{compare_mutburden_estimators()},
@@ -33,7 +33,7 @@ experimental estimator, rounded to one decimal.
 \description{
 \code{experimental_mutburden_estimators()} collects the burden estimates of
 the experimental spatial sensitivity estimators stored in a
-\link[=SCAN2-class]{SCAN2} object. \code{compare_mutburden_estimators()} puts them
+\link[=scantk-class]{scantk} object. \code{compare_mutburden_estimators()} puts them
 next to the standard SCAN2 burden from \code{\link[=mutburden]{mutburden()}}.
 }
 \details{
@@ -45,11 +45,11 @@ methods. The standard estimate applies to both alleles, so its \code{maj},
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 experimental_mutburden_estimators(x, "snv")
 compare_mutburden_estimators(x)
 }

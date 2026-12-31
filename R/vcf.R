@@ -15,9 +15,9 @@ helper_vcf_header <- function(object, ref.genome) {
     vcf.header <- c(
         '##fileformat=VCFv4.4',
         paste0('##fileDate=', Sys.Date()),
-        '##source=r-scan2',
-        paste0('##r-scan2_version_for_analysis=', object@package.version),
-        paste0('##r-scan2_version_for_vcf=', get_rscan2_version()),
+        '##source=r-scantk',
+        paste0('##r-scantk_version_for_analysis=', object@package.version),
+        paste0('##r-scantk_version_for_vcf=', get_rscantk_version()),
         sprintf('##FILTER=<ID=%s,Description="%s">', names(filter.descs), filter.descs),
         '##INFO=<ID=DB,Number=0,Type=Flag,Description="dbSNP common variant.">',
         '##INFO=<ID=MSC,Number=A,Type=String,Description="Mutation signature channel assigned to each allele at this locus">',
@@ -70,8 +70,8 @@ helper_build_info_string <- function(gatk) {
 #' based or signature rescued) get genotype `0/1` in the single cell, all
 #' other sites `./.`. The FILTER column is `PASS`, `RESCUE` or the list of
 #' failed filters from [compute_filter_reasons()], at the target FDR used
-#' for the calls (from `call.mutations` for a [SCAN2][SCAN2-class] object,
-#' from the stored summary for a [summary.SCAN2][summary.SCAN2-class]
+#' for the calls (from `call.mutations` for a [scantk][scantk-class] object,
+#' from the stored summary for a [summary.scantk][summary.scantk-class]
 #' object). With `simple.filters=TRUE` the hard filters are reported as one
 #' `hard.filters` reason. The ID column holds the dbSNP ID and QUAL is `.`.
 #'
@@ -94,8 +94,8 @@ helper_build_info_string <- function(gatk) {
 #' `helper_vcf_header()` builds the header lines and
 #' `helper_build_info_string()` the INFO column.
 #'
-#' @param object A [SCAN2][SCAN2-class] or
-#'   [summary.SCAN2][summary.SCAN2-class] object with mutations called.
+#' @param object A [scantk][scantk-class] or
+#'   [summary.scantk][summary.scantk-class] object with mutations called.
 #' @param file Output path. `NULL` returns the VCF rows as a data.table
 #'   instead; `"/dev/stdout"` writes to standard output.
 #' @param gatktab Site table to write; by default `dat(object)`.
@@ -115,19 +115,19 @@ helper_build_info_string <- function(gatk) {
 #' @template ai-note
 #' @export
 #' @examples
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' helper_build_info_string(dat(s)[1:3])
 #' v <- write_vcf(s, file=NULL)
 #' v[1:3, .(chr, pos, filter, info)]
 #' \dontrun{
 #' # Writing a file needs the reference FASTA and its .fai index
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' write_vcf(x, file="h25.vcf", config=list(ref="/path/to/hs37d5.fa"))
 #' }
 setGeneric("write_vcf", function(object, file, gatktab=dat(object), simple.filters=FALSE, overwrite=FALSE, config=object@config)
     standardGeneric("write_vcf"))
 #' @rdname write_vcf
-setMethod("write_vcf", "SCAN2", function(object, file, gatktab=dat(object), simple.filters=FALSE, overwrite=FALSE, config=object@config)
+setMethod("write_vcf", "scantk", function(object, file, gatktab=dat(object), simple.filters=FALSE, overwrite=FALSE, config=object@config)
 {
     helper_write_vcf(gatktab=gatktab, file=file,
         header=helper_vcf_header(object, ref.genome=config$ref),
@@ -139,7 +139,7 @@ setMethod("write_vcf", "SCAN2", function(object, file, gatktab=dat(object), simp
 })
 
 #' @rdname write_vcf
-setMethod("write_vcf", "summary.SCAN2", function(object, file, gatktab=dat(object), simple.filters=FALSE, overwrite=FALSE, config=object@config)
+setMethod("write_vcf", "summary.scantk", function(object, file, gatktab=dat(object), simple.filters=FALSE, overwrite=FALSE, config=object@config)
 {
     helper_write_vcf(gatktab=gatktab, file=file,
         header=helper_vcf_header(object, ref.genome=config$ref),

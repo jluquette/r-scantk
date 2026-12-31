@@ -4,7 +4,7 @@
 #' along one chromosome of a single cell, from the phased germline het SNPs
 #' (training sites) in the integrated table. This is the allele balance
 #' model fitting step of the SCAN2 pipeline; the fits of all chromosomes
-#' become the `ab.fits` slot of a [SCAN2][SCAN2-class] object.
+#' become the `ab.fits` slot of a [scantk][scantk-class] object.
 #'
 #' The model: at each training SNP the reads on haplotype 1 are binomial
 #' with probability `1/(1 + exp(-B))`, where the latent allele balance `B`
@@ -51,8 +51,8 @@
 #' @export
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
-#'     x <- example_scan2()
-#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+#'     x <- example_scantk()
+#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
 #'     # Far fewer samples and steps than a real fit, to run quickly
 #'     fit <- abmodel_fit_one_chrom(path, sc.sample="h25", chrom="22",
 #'         genome.seqinfo=x@genome.seqinfo, n.logp.samples.per.chunk=100,
@@ -136,7 +136,7 @@ abmodel_grid_fit_row <- function(row, kernel) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' kept <- abmodel_downsample_hsnps(hsnps, hsnp.tilesize=100, n.tiles=3)
 #' table(kept$tile.id)
@@ -170,7 +170,7 @@ abmodel_downsample_hsnps <- function(hsnps, hsnp.tilesize=100, n.tiles=250, seed
 #' reproducible random number stream (the streams of
 #' `future.apply::future_lapply(future.seed=0)`, which earlier versions
 #' ran the chunks with), and the log-likelihoods of all sets are computed
-#' on `scan2.threads` threads (else as many as the [future::plan()] has
+#' on `scantk.threads` threads (else as many as the [future::plan()] has
 #' workers). The log-likelihood is approximated in blocks of
 #' `hsnp.tilesize` consecutive SNPs (see [abmodel_approx_logp()]).
 #'
@@ -193,7 +193,7 @@ abmodel_downsample_hsnps <- function(hsnps, hsnp.tilesize=100, n.tiles=250, seed
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' step <- abmodel_refine_parameter_space(hsnps, n.logp.samples.per.chunk=50, top.n=10)
 #' head(step$logp.samples, 3)
@@ -214,11 +214,11 @@ abmodel_refine_parameter_space <-
     # window.
     params <- with_future_seed_streams(n.chunks, seed=0, function(i)
         abmodel_draw_params(n=n.logp.samples.per.chunk, alim=alim, blim=blim, clim=clim, dlim=dlim))
-    # All the likelihoods at once, on scan2.threads threads
+    # All the likelihoods at once, on scantk.threads threads
     ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,
         d=hsnps$phased.hap1 + hsnps$phased.hap2, hsnp.chunksize=hsnp.tilesize)
     logps <- .Call(C_abmodel_logp_many, ctx$hsnp.chunksize,
-        as.matrix(rbindlist(params)), ctx$x, ctx$y, ctx$d, 50L, scan2_threads(), ab_kernel_code(kernel))
+        as.matrix(rbindlist(params)), ctx$x, ctx$y, ctx$d, 50L, scantk_threads(), ab_kernel_code(kernel))
     # the table the chunks' results stacked into
     ends <- cumsum(vapply(params, nrow, integer(1)))
     logp.samples <- do.call(rbind, lapply(seq_along(params), function(i)
@@ -290,7 +290,7 @@ abmodel_refine_parameter_space_r <-
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,
 #'     d=hsnps$phased.hap1 + hsnps$phased.hap2)
@@ -374,7 +374,7 @@ abmodel_approx_ctx <- function(x, y, d, hsnp.chunksize=100) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,
 #'     d=hsnps$phased.hap1 + hsnps$phased.hap2, hsnp.chunksize=100)
@@ -396,7 +396,7 @@ abmodel_approx_logp <- function(a, b, c, d, ctx,
         ctx$U, ctx$V, ctx$B, ctx$sqrtW,
         ctx$K, ctx$A,
         max.it, verbose, ab_kernel_code(kernel),
-        PACKAGE="scan2")
+        PACKAGE="scantk")
     return(result)
 }
 
@@ -432,7 +432,7 @@ abmodel_draw_params <- function(n, alim, blim, clim, dlim) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,
 #'     d=hsnps$phased.hap1 + hsnps$phased.hap2)
@@ -468,13 +468,13 @@ abmodel_sample <- function(n=1000, alim=c(-7,2), blim=c(2,4), clim=c(-7,2), dlim
 #'
 #' @param x,y Positions (vectors are recycled).
 #' @param a,b,c,d Model parameters, as in the `ab.fits` slot of a
-#'   [SCAN2][SCAN2-class] object.
+#'   [scantk][scantk-class] object.
 #' @return A numeric vector of covariances.
 #' @family allele balance model: gaussian process fitting
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' fit <- x@ab.fits
 #' # Covariance with a site at 0, from 0 to 50 kb away
 #' d <- seq(0, 50000, by=1000)
@@ -507,7 +507,7 @@ K_func <- function(x, y, a, b, c, d) exp(a - (x - y)^2 / b^2) + exp(c - (x-y)^2 
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' fit <- x@ab.fits
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"][1:150]
 #' ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,
@@ -703,7 +703,7 @@ infer_gp <- function(ssnvs, fit, hsnps, chunk=2500, flank=1e5, max.hsnps=150,
 #' @param ssnvs A data.frame of sites on one chromosome with a column `pos`.
 #' @param fit The model parameters for that chromosome: a one-row
 #'   data.frame with columns `a`, `b`, `c` and `d`, e.g. a row of the
-#'   `ab.fits` slot of a [SCAN2][SCAN2-class] object.
+#'   `ab.fits` slot of a [scantk][scantk-class] object.
 #' @param hsnps Training SNPs on the same chromosome, sorted by position,
 #'   with columns `pos`, `phased.hap1` and `phased.hap2`.
 #' @param ctx Working memory from [abmodel_approx_ctx()] with
@@ -713,7 +713,7 @@ infer_gp <- function(ssnvs, fit, hsnps, chunk=2500, flank=1e5, max.hsnps=150,
 #' @param max.hsnps Maximum number of training SNPs used on each side.
 #' @param verbose If `TRUE`, report progress (`infer_gp()` only).
 #' @param n.threads Number of threads `infer_gp1()` uses (default: option
-#'   `scan2.threads`, else 1). Results do not depend on it. Keep BLAS
+#'   `scantk.threads`, else 1). Results do not depend on it. Keep BLAS
 #'   single-threaded (e.g. `OPENBLAS_NUM_THREADS=1`) when using several.
 #' @param spikein If `TRUE`, leave out sites that are training SNPs.
 #' @return The mean `gp.mu` and standard deviation `gp.sd` of the latent
@@ -724,7 +724,7 @@ infer_gp <- function(ssnvs, fit, hsnps, chunk=2500, flank=1e5, max.hsnps=150,
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' sites <- x@gatk[somatic.candidate == TRUE & muttype == "snv"][1:3, .(chr, pos)]
 #' infer_gp1(sites, fit=x@ab.fits, hsnps=hsnps)
@@ -734,7 +734,7 @@ infer_gp <- function(ssnvs, fit, hsnps, chunk=2500, flank=1e5, max.hsnps=150,
 #' # A training SNP is estimated without itself
 #' infer_gp1(hsnps[100], fit=x@ab.fits, hsnps=hsnps)
 infer_gp1 <- function(ssnvs, fit, hsnps, flank=1e5, max.hsnps=150,
-    verbose=FALSE, n.threads=getOption('scan2.threads', 1L))
+    verbose=FALSE, n.threads=getOption('scantk.threads', 1L))
 {
     # Compiled and threaded (libscantk: src/libscantk/src/infer_gp.c); gives results identical to
     # infer_gp1_r(), the R implementation run with single-threaded BLAS (as
@@ -747,7 +747,7 @@ infer_gp1 <- function(ssnvs, fit, hsnps, flank=1e5, max.hsnps=150,
         as.integer(hsnps$phased.hap1), as.integer(hsnps$phased.hap2),
         as.numeric(c(fit$a, fit$b, fit$c, fit$d)), as.numeric(flank),
         as.integer(max.hsnps), 50L, as.integer(n.threads), ab_kernel_code(abmodel_fit_kernel(fit)),
-        PACKAGE="scan2")
+        PACKAGE="scantk")
     colnames(ret) <- c('gp.mu', 'gp.sd')
     ret
 }

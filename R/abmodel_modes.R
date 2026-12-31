@@ -17,7 +17,7 @@
 #' * `"kalman"`: Laplace approximation on whole chromosomes by Kalman filter and smoother, in time linear in
 #'   the number of SNPs. Matern kernels only: the Gaussian kernel has no exact state-space form.
 #'
-#' AB at candidate sites can be estimated two ways (`estimator`, option `scan2.ab.estimator`):
+#' AB at candidate sites can be estimated two ways (`estimator`, option `scantk.ab.estimator`):
 #'
 #' * `"per_site"`: for each site, the Laplace approximation on the nearby training SNPs ([infer_gp1()]).
 #' * `"kalman"`: one Kalman smoother pass per chromosome over all its training SNPs ([infer_gp_kalman()]).
@@ -54,7 +54,7 @@ abmodel_fit_kernel <- function(fit) {
 
 #' @rdname abmodel_kernels
 #' @export
-abmodel_estimator <- function(fit, estimator=getOption('scan2.ab.estimator', 'auto')) {
+abmodel_estimator <- function(fit, estimator=getOption('scantk.ab.estimator', 'auto')) {
     estimator <- match.arg(estimator, c('auto', 'kalman', 'per_site'))
     kernel <- abmodel_fit_kernel(fit)
     if (estimator == 'auto')
@@ -105,11 +105,11 @@ ab_blocks <- function(hsnps, likelihood) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' abmodel_logq(hsnps, data.frame(a=-2, b=500, c=0.7, d=20000), likelihood="kalman", kernel="matern52")
 abmodel_logq <- function(hsnps, params, likelihood=c('kalman', 'tiles'), kernel='matern52',
-    n.threads=scan2_threads())
+    n.threads=scantk_threads())
 {
     likelihood <- match.arg(likelihood)
     p <- as.matrix(as.data.frame(params)[, c('a', 'b', 'c', 'd')])
@@ -169,13 +169,13 @@ ab_gradient_search_preset <- function(likelihood, search) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' abmodel_fit_gradient(hsnps, likelihood="kalman", kernel="matern52",
 #'     n.random=16, n.best=1, n.runs=1)$fit
 abmodel_fit_gradient <- function(hsnps, likelihood=c('kalman', 'tiles'), kernel='matern52',
     search=c('thorough', 'fast'), n.random=NULL, n.best=NULL, n.runs=NULL, seed=1,
-    n.threads=scan2_threads(), maxit=200L)
+    n.threads=scantk_threads(), maxit=200L)
 {
     likelihood <- match.arg(likelihood)
     kernel <- match.arg(kernel, abmodel_kernels())
@@ -220,7 +220,7 @@ abmodel_fit_one_chrom_gradient <- function(path, sc.sample, chrom, genome.seqinf
     likelihood=c('kalman', 'tiles'), kernel='matern52',
     hsnp.tilesize=100, n.tiles=250, hsnp.tile.downsample.seed=1,
     search=c('thorough', 'fast'), n.random=NULL, n.best=NULL, n.runs=NULL, seed=1,
-    n.threads=scan2_threads())
+    n.threads=scantk_threads())
 {
     likelihood <- match.arg(likelihood)
     chrom <- as.character(chrom)
@@ -261,7 +261,7 @@ abmodel_fit_one_chrom_gradient <- function(path, sc.sample, chrom, genome.seqinf
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 #' fit <- data.frame(a=-2, b=500, c=0.7, d=20000, kernel="matern52")
 #' infer_gp_kalman(data.frame(pos=hsnps$pos[1:3] + 1), fit, hsnps)
@@ -328,7 +328,7 @@ abmodel_mode <- function(mode=c('modern', 'legacy-fast', 'legacy'), method=NULL,
     if (!is.null(method)) m$method <- match.arg(method, c('gradient_descent', 'grid_search'))
     if (!is.null(likelihood)) m$likelihood <- match.arg(likelihood, c('kalman', 'tiles'))
     if (!is.null(kernel)) m$kernel <- match.arg(kernel, abmodel_kernels())
-    # unless given, the estimator follows the kernel, as option scan2.ab.estimator='auto'
+    # unless given, the estimator follows the kernel, as option scantk.ab.estimator='auto'
     # does (each mode's own estimator is already the one its kernel implies)
     m$estimator <- if (is.null(estimator)) { if (m$kernel == 'gaussian') 'per_site' else 'kalman' }
         else match.arg(estimator, c('kalman', 'per_site'))

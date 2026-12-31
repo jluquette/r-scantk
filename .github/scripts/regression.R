@@ -11,10 +11,10 @@ allow.mismatch <- "--allow-legacy-mismatch" %in% args
 n.cores <- max(1L, parallel::detectCores() - 1L)
 cat("Running", test.data, "with", n.cores, "workers\n")
 t0 <- Sys.time()
-res <- scan2::testpipe(test.data = test.data, n.cores = n.cores, rebuild.integrated.table = FALSE)
+res <- scantk::testpipe(test.data = test.data, n.cores = n.cores, rebuild.integrated.table = FALSE)
 cat("Pipeline runtime:", format(Sys.time() - t0), "\n")
 
-out <- capture.output(scan2::test_output(res, verbose = TRUE))
+out <- capture.output(scantk::test_output(res, verbose = TRUE))
 writeLines(out)
 n.pass <- sum(grepl("PASS", out))
 n.fail <- sum(grepl("FAILED", out))

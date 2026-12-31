@@ -2,25 +2,25 @@
 % Please edit documentation in R/plotting.R
 \name{plot_target_fdr_effect}
 \alias{plot_target_fdr_effect}
-\alias{plot_target_fdr_effect,SCAN2-method}
-\alias{plot_target_fdr_effect,summary.SCAN2-method}
+\alias{plot_target_fdr_effect,scantk-method}
+\alias{plot_target_fdr_effect,summary.scantk-method}
 \alias{helper_plot_target_fdr_effect}
 \alias{helper_plot_ideal_fdr_interpretation}
 \title{Plot how the target FDR changes the calls}
 \usage{
 plot_target_fdr_effect(object, muttype = c("snv", "indel"))
 
-\S4method{plot_target_fdr_effect}{SCAN2}(object, muttype = c("snv", "indel"))
+\S4method{plot_target_fdr_effect}{scantk}(object, muttype = c("snv", "indel"))
 
-\S4method{plot_target_fdr_effect}{summary.SCAN2}(object, muttype = c("snv", "indel"))
+\S4method{plot_target_fdr_effect}{summary.scantk}(object, muttype = c("snv", "indel"))
 
 helper_plot_target_fdr_effect(tab, selected.target.fdr)
 
 helper_plot_ideal_fdr_interpretation(tab, selected.target.fdr)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object with mutations called.}
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object with mutations called.}
 
 \item{muttype}{\code{"snv"} or \code{"indel"}.}
 
@@ -52,9 +52,9 @@ longer a reasonable FDR estimate. The target FDR does not formally
 control the FDR. A dashed line marks the target FDR used for the calls.
 
 The metrics come from \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}}. For a
-\link[=SCAN2-class]{SCAN2} object they are computed on the fly, which repeats
+\link[=scantk-class]{scantk} object they are computed on the fly, which repeats
 mutation calling over a grid of parameters and is slow (about 40 minutes
-on 30x data); a \link[=summary.SCAN2-class]{summary.SCAN2} object stores them.
+on 30x data); a \link[=summary.scantk-class]{summary.scantk} object stores them.
 The table holds every combination of the tested \code{min.sc.dp} and
 \code{max.bulk.alt} values, and the plots draw all rows for the mutation type
 without separating these combinations.
@@ -64,15 +64,15 @@ without separating these combinations.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_target_fdr_effect(s, muttype="snv")
 \dontrun{
 # Slow: recomputes calls over a grid of parameters
-plot_target_fdr_effect(example_scan2())
+plot_target_fdr_effect(example_scantk())
 }
 }
 \seealso{

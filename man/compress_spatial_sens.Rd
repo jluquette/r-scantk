@@ -18,7 +18,7 @@ decompress_spatial_training(comptab)
 \arguments{
 \item{tab}{For \code{compress_spatial_sens()}, a tile table with columns
 \code{chr}, \code{start}, \code{end} and the six columns above (from
-\verb{@spatial.sensitivity$data} of a \link[=SCAN2-class]{SCAN2} object). For
+\verb{@spatial.sensitivity$data} of a \link[=scantk-class]{scantk} object). For
 \code{compress_spatial_training()}, a site table with columns \code{chr}, \code{pos},
 \code{refnt}, \code{altnt}, \code{muttype}, \code{af}, \code{dp} and \code{training.pass}.}
 
@@ -38,7 +38,7 @@ columns, numeric values approximate.
 The 1 kb spatial sensitivity profile and the table of germline training
 sites are the largest tables in a summary object. These functions shrink
 them more than 10-fold for storage in the \verb{@spatial.sensitivity} slot of
-a \link[=summary.SCAN2-class]{summary.SCAN2} object, and restore them.
+a \link[=summary.scantk-class]{summary.scantk} object, and restore them.
 }
 \details{
 \code{compress_spatial_sens()} run-length encodes the chromosome column,
@@ -52,18 +52,18 @@ see \code{\link[=quantize_raw1]{quantize_raw1()}}.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 sens <- decompress_spatial_sens(s@spatial.sensitivity$predicted.sensitivity)
 sens[!is.na(pred.snv.maj)][1:3]
 training <- decompress_spatial_training(s@spatial.sensitivity$spatial.training)
 training[1:3]
 
-# Compress the full-resolution table of a SCAN2 object
-x <- example_scan2()
+# Compress the full-resolution table of a scantk object
+x <- example_scantk()
 tab <- x@spatial.sensitivity$data[, .(chr, start, end, gp.mu, gp.sd,
     pred.snv.maj, pred.snv.min, pred.indel.maj, pred.indel.min)]
 comp <- compress_spatial_sens(tab)
@@ -77,7 +77,7 @@ Other summary objects:
 \code{\link[=load_summary]{load_summary()}},
 \code{\link[=quantize_raw1]{quantize_raw1()}},
 \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}

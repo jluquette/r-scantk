@@ -13,7 +13,7 @@ td <- args[1]
 extdata <- file.path(args[2], "inst", "extdata")
 fpath <- function(x) file.path(extdata, paste0(td, "_", x))
 
-suppressPackageStartupMessages(library(scan2))
+suppressPackageStartupMessages(library(scantk))
 n.cores <- max(1L, as.integer(parallelly::availableCores()) - 1L)
 if (n.cores > 1) future::plan(future::multicore, workers = n.cores)
 

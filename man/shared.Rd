@@ -19,7 +19,7 @@ shared(
 }
 \arguments{
 \item{x}{A non-empty list whose elements are all
-\link[=SCAN2-class]{SCAN2} or all \link[=summary.SCAN2-class]{summary.SCAN2}
+\link[=scantk-class]{scantk} or all \link[=summary.scantk-class]{summary.scantk}
 objects. There is only a list method.}
 
 \item{muttype}{Which mutation type to consider: \code{"both"}, \code{"snv"} or
@@ -55,21 +55,21 @@ to call the mutation, but it only finds 2-way sharing.
 
 The classifier decompresses \code{\link[=dat]{dat()}} with \code{type="shared"} for every
 object at once: about 20 MB per summary object and about 500 MB per full
-\code{SCAN2} object, plus about 1 GB while comparing a pair. Prefer summary
+\code{scantk} object, plus about 1 GB while comparing a pair. Prefer summary
 objects, and use fewer than about 25 full objects.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 # With only one example cell (used twice), no mutations are shared
 shared(list(s, s))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -80,6 +80,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -93,4 +94,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

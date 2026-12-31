@@ -2,26 +2,26 @@
 % Please edit documentation in R/plotting.R
 \name{plot_dp_distn}
 \alias{plot_dp_distn}
-\alias{plot_dp_distn,SCAN2-method}
-\alias{plot_dp_distn,summary.SCAN2-method}
+\alias{plot_dp_distn,scantk-method}
+\alias{plot_dp_distn,summary.scantk-method}
 \alias{plot_dp_distn,list-method}
 \alias{helper_plot_dp_distn}
 \title{Plot the single cell depth distribution}
 \usage{
 plot_dp_distn(x, ...)
 
-\S4method{plot_dp_distn}{SCAN2}(x, ...)
+\S4method{plot_dp_distn}{scantk}(x, ...)
 
-\S4method{plot_dp_distn}{summary.SCAN2}(x, ...)
+\S4method{plot_dp_distn}{summary.scantk}(x, ...)
 
 \S4method{plot_dp_distn}{list}(x, ...)
 
 helper_plot_dp_distn(dpmat, ...)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects.}
 
 \item{...}{Passed to \code{\link[graphics:matplot]{graphics::matplot()}} and \code{\link[graphics:points]{graphics::points()}}.}
 
@@ -44,11 +44,11 @@ A list of objects is drawn as one curve per cell. See
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_dp_distn(s)
 }
 \seealso{

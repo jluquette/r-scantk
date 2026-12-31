@@ -20,7 +20,7 @@ for (g in c('legacy', 'hg38')) {
     test_that(paste("one-pass integrated table equals the per-tile version,", g, "set, 4 chromosomes"), {
         prefix <- if (g == 'hg38') 'chr' else ''
         d <- withr::local_tempdir()
-        f <- function(name) system.file('extdata', paste0(g, '_tiny_', name), package='scan2')
+        f <- function(name) system.file('extdata', paste0(g, '_tiny_', name), package='scantk')
         mmq60 <- multichrom_copy(f('mmq60.tab.gz'), prefix, d)
         mmq1 <- multichrom_copy(f('mmq1.tab.gz'), prefix, d)
         phase <- multichrom_copy(f('phase_info.tab.gz'), prefix, d)
@@ -45,7 +45,7 @@ for (g in c('legacy', 'hg38')) {
 
             old.plan <- future::plan(future::sequential)
             set.seed(5)
-            r <- scan2:::make_integrated_table_r(dummy, mmq60, mmq1, phase, panel=panel,
+            r <- scantk:::make_integrated_table_r(dummy, mmq60, mmq1, phase, panel=panel,
                 grs.for.parallelization=tiles)
             r.rng <- .Random.seed
             future::plan(old.plan)

@@ -3,7 +3,7 @@
 # tile, summed), including how tabix returns records for each tile.
 
 test_that("compiled depth profile equals the per-tile R version", {
-    x <- make_scan(config.path=system.file('extdata', 'legacy_tiny_config.yaml', package='scan2'),
+    x <- make_scan(config.path=system.file('extdata', 'legacy_tiny_config.yaml', package='scantk'),
         single.cell='h25')
     set.seed(3)
     n <- 3000
@@ -25,7 +25,7 @@ test_that("compiled depth profile equals the per-tile R version", {
     old.plan <- future::plan(future::sequential)
     on.exit(future::plan(old.plan), add=TRUE)
     for (clamp in c(10, 500)) {
-        r <- scan2:::digest_depth_profile_r(x, gz, clamp.dp=clamp, grs.for.parallelization=tiles, report.mem=FALSE)
+        r <- scantk:::digest_depth_profile_r(x, gz, clamp.dp=clamp, grs.for.parallelization=tiles, report.mem=FALSE)
         c <- digest_depth_profile(x, gz, clamp.dp=clamp, grs.for.parallelization=tiles, report.mem=FALSE)
         expect_identical(c, r)
     }

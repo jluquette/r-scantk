@@ -7,7 +7,7 @@
 process_binned_counts(object, n.bins = 100)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with binned counts (see
+\item{object}{A \link[=scantk-class]{scantk} object with binned counts (see
 \code{\link[=add_binned_counts]{add_binned_counts()}}).}
 
 \item{n.bins}{Number of adjacent bins to merge into one before
@@ -33,11 +33,11 @@ object is not modified.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 cn <- process_binned_counts(x, n.bins=10)
 table(cn$garvin.seg.integer)
 }

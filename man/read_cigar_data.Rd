@@ -28,13 +28,13 @@ The table must be bgzipped and tabix-indexed, with 7 columns: \code{chr},
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 if (nzchar(Sys.which("tabix"))) {
     path <- system.file("extdata", "legacy_tiny_sc_combined_4_files_cigars.tab.gz",
-        package="scan2")
+        package="scantk")
     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30000000, 30200000))
     read_cigar_data(path, region=region)
 }

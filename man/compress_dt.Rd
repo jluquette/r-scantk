@@ -25,11 +25,11 @@ large tables this way, so use \code{decompress_dt()} to read them, e.g.
 \code{decompress_dt(s@gatk)}.
 }
 \details{
-Compression uses \code{\link[qs2:qs_serialize]{qs2::qs_serialize()}}. Summaries made by scan2 before
-2.0 were compressed with the \code{qs} package, which was archived on CRAN.
+Compression uses \code{\link[qs2:qs_serialize]{qs2::qs_serialize()}}. Summaries made by the scan2 package
+before 2.0 were compressed with the \code{qs} package, which was archived on CRAN.
 \code{decompress_dt()} recognizes these by their header and reads them with
 \code{qs} if it is installed; otherwise it stops and suggests installing \code{qs}
-or re-creating the summary from the full SCAN2 object.
+or re-creating the summary from the full object.
 
 Both functions return their input unchanged if it is already in the
 target form (a raw vector for \code{compress_dt()}, a data.table for
@@ -37,7 +37,7 @@ target form (a raw vector for \code{compress_dt()}, a data.table for
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
@@ -46,7 +46,7 @@ r <- compress_dt(dt)
 class(r)
 all.equal(decompress_dt(r), dt)
 
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 decompress_dt(s@gatk)[1:3, .(chr, pos, refnt, altnt, muttype)]
 }
 \seealso{
@@ -57,7 +57,7 @@ Other summary objects:
 \code{\link[=load_summary]{load_summary()}},
 \code{\link[=quantize_raw1]{quantize_raw1()}},
 \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}

@@ -2,22 +2,22 @@
 % Please edit documentation in R/plotting.R
 \name{plot_mutburden}
 \alias{plot_mutburden}
-\alias{plot_mutburden,SCAN2-method}
-\alias{plot_mutburden,summary.SCAN2-method}
+\alias{plot_mutburden,scantk-method}
+\alias{plot_mutburden,summary.scantk-method}
 \alias{helper_plot_mutburden}
 \title{Plot how the target FDR changes the mutation burden}
 \usage{
 plot_mutburden(object, muttype = c("snv", "indel"))
 
-\S4method{plot_mutburden}{SCAN2}(object, muttype = c("snv", "indel"))
+\S4method{plot_mutburden}{scantk}(object, muttype = c("snv", "indel"))
 
-\S4method{plot_mutburden}{summary.SCAN2}(object, muttype = c("snv", "indel"))
+\S4method{plot_mutburden}{summary.scantk}(object, muttype = c("snv", "indel"))
 
 helper_plot_mutburden(tab, selected.fdr)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object with mutations called.}
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object with mutations called.}
 
 \item{muttype}{\code{"snv"} or \code{"indel"}.}
 
@@ -38,8 +38,8 @@ FDR used for the calls.
 }
 \details{
 The burdens come from \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}}: on the
-fly (slow) for a \link[=SCAN2-class]{SCAN2} object, stored for a
-\link[=summary.SCAN2-class]{summary.SCAN2} object. As in
+fly (slow) for a \link[=scantk-class]{scantk} object, stored for a
+\link[=summary.scantk-class]{summary.scantk} object. As in
 \code{\link[=plot_target_fdr_effect]{plot_target_fdr_effect()}}, all tested \code{min.sc.dp} and \code{max.bulk.alt}
 combinations are drawn together. If no burden could be estimated (for
 example too few germline sites), the plot stops with an error about
@@ -49,7 +49,7 @@ example too few germline sites), the plot stops with an error about
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

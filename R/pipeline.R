@@ -93,11 +93,11 @@ single_thread_blas <- function(envir=parent.frame(), quiet=FALSE) {
     invisible(old.omp.threads)
 }
 
-# Threads for scan2's compiled code: option scan2.threads if it is set, else
+# Threads for scantk's compiled code: option scantk.threads if it is set, else
 # the number of workers in the caller's future plan, so that callers that
 # parallelized with future workers keep their parallelism; at least 1.
-scan2_threads <- function() {
-    n <- getOption('scan2.threads')
+scantk_threads <- function() {
+    n <- getOption('scantk.threads')
     if (is.null(n)) {
         n <- future::nbrOfWorkers()
         if (!is.finite(n))
@@ -128,9 +128,9 @@ run_chunked_pipeline <- function(object, int.tab, abfits,
     cat('Will compute:', what.to.compute, '\n')
     single_thread_blas()
     # Callers that parallelized the tiles with future workers get as many
-    # threads instead, unless they set scan2.threads.
-    withr::local_options(scan2.threads=scan2_threads())
-    cat('Using', getOption('scan2.threads'), 'threads\n')
+    # threads instead, unless they set scantk.threads.
+    withr::local_options(scantk.threads=scantk_threads())
+    cat('Using', getOption('scantk.threads'), 'threads\n')
     tiles <- grs.for.parallelization
 
     # The tile-by-tile version of this function ran the tiles with
@@ -223,12 +223,12 @@ run_chunked_pipeline <- function(object, int.tab, abfits,
 #'
 #' Runs every step of the SCAN2 analysis of a single cell on the integrated
 #' table and the precomputed inputs, and returns the analyzed
-#' [SCAN2][SCAN2-class] object with mutation calls, burden and sensitivity.
+#' [scantk][scantk-class] object with mutation calls, burden and sensitivity.
 #' This is the main step of the SCAN2 pipeline (`call_mutations.R`);
 #' [testpipe()] runs it on test data.
 #'
 #' `run_chunked_pipeline()` does the per-site steps on the sites of the
-#' tiles in `grs.for.parallelization`: it makes one SCAN2 object holding
+#' tiles in `grs.for.parallelization`: it makes one scantk object holding
 #' every tile's sites, reads the integrated table ([read_integrated_table()])
 #' and, depending on `what.to.compute`, computes AB estimates and mutation
 #' models ([add_ab_fits()], [compute_ab_estimates()], [compute_models()]) and
@@ -237,7 +237,7 @@ run_chunked_pipeline <- function(object, int.tab, abfits,
 #' with [concat()], as earlier versions did: each tile's sites get AB
 #' estimates from the training hSNPs near that tile only. The work is
 #' parallelized with threads, not with `future` workers: option
-#' `scan2.threads` if set, else as many threads as the current [future::plan()]
+#' `scantk.threads` if set, else as many threads as the current [future::plan()]
 #' has workers. If a precomputed path is given, that part is read from file
 #' instead of computed. A component left
 #' out of `what.to.compute` is neither computed nor read, so its columns are
@@ -253,7 +253,7 @@ run_chunked_pipeline <- function(object, int.tab, abfits,
 #' Mersenne-Twister after the parallel step, to reproduce very old SCAN2
 #' results. Each step's time and memory are printed with [perfcheck()].
 #'
-#' @param object A [SCAN2][SCAN2-class] object for one single cell, from
+#' @param object A [scantk][scantk-class] object for one single cell, from
 #'   [make_scan()].
 #' @param int.tab Path to the tabix-indexed integrated table, from
 #'   [make_integrated_table()] and [write_integrated_table()].
@@ -280,7 +280,7 @@ run_chunked_pipeline <- function(object, int.tab, abfits,
 #'   decide which training hSNPs each site's AB estimate uses.
 #' @param report.mem Passed to [perfcheck()].
 #' @param verbose If `TRUE`, print the messages of each step.
-#' @return The analyzed [SCAN2][SCAN2-class] object. `run_chunked_pipeline()`
+#' @return The analyzed [scantk][scantk-class] object. `run_chunked_pipeline()`
 #'   returns the object after the per-chunk steps only.
 #' @family pipeline entry points
 #' @template ai-note
@@ -288,7 +288,7 @@ run_chunked_pipeline <- function(object, int.tab, abfits,
 #' @examples
 #' \dontrun{
 #' # Takes about 40 s; testpipe() runs the same on any shipped test set
-#' f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scan2")
+#' f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scantk")
 #' x <- make_scan(single.cell="h25", config.path=f("config.yaml"))
 #' x <- run_pipeline(x, int.tab=f("integrated_table.tab.gz"), abfits=f("fits.rda"),
 #'     sccigars=f("sc_combined_4_files_cigars.tab.gz"),
@@ -411,7 +411,7 @@ run_pipeline <- function(object, int.tab, abfits, sccigars, bulkcigars, training
 #' scores that depend on them like CIGAR scores, only match the old pipeline
 #' for a single-chromosome run.
 #'
-#' @param dummy.object A [SCAN2][SCAN2-class] object with the configuration
+#' @param dummy.object A [scantk][scantk-class] object with the configuration
 #'   loaded but no single cell, from `make_scan(config.path=...)`. The
 #'   integrated table covers all cells, so a cell-specific object makes no
 #'   sense; but the sex must be right, since 1|1 phased genotypes on haploid
@@ -437,7 +437,7 @@ run_pipeline <- function(object, int.tab, abfits, sccigars, bulkcigars, training
 #' @examples
 #' \dontrun{
 #' # Takes a few minutes
-#' f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scan2")
+#' f <- function(name) system.file("extdata", paste0("legacy_tiny_", name), package="scantk")
 #' dummy <- make_scan(config.path=f("config.yaml"))
 #' it <- make_integrated_table(dummy, mmq60.tab=f("mmq60.tab.gz"), mmq1.tab=f("mmq1.tab.gz"),
 #'     phased.vcf=f("phase_info.tab.gz"), panel=f("cross_sample_panel.tab.gz"),
@@ -449,10 +449,10 @@ make_integrated_table <- function(dummy.object, mmq60.tab, mmq1.tab, phased.vcf,
     grs.for.parallelization=analysis_set_tiling_for_parallelization(dummy.object),
     quiet=TRUE, report.mem=FALSE)
 {
-    # `dummy.object` - A SCAN2 object with a configuration file already loaded
+    # `dummy.object` - A scantk object with a configuration file already loaded
     #       and parsed.  Note that it doesn't make sense to have a real object
     #       here because the integrated table represents all cells from an
-    #       individual while a SCAN2 object is meant to represent only one
+    #       individual while a scantk object is meant to represent only one
     #       single cell.
     #       The dummy.object, however, MUST have the correct sex so that
     #       training sites can be selected (this only affects haploid sex
@@ -564,10 +564,10 @@ make_integrated_table_r <- function(dummy.object, mmq60.tab, mmq1.tab, phased.vc
     grs.for.parallelization=analysis_set_tiling_for_parallelization(dummy.object),
     quiet=TRUE, report.mem=FALSE)
 {
-    # `dummy.object` - A SCAN2 object with a configuration file already loaded
+    # `dummy.object` - A scantk object with a configuration file already loaded
     #       and parsed.  Note that it doesn't make sense to have a real object
     #       here because the integrated table represents all cells from an
-    #       individual while a SCAN2 object is meant to represent only one
+    #       individual while a scantk object is meant to represent only one
     #       single cell.
     #       The dummy.object, however, MUST have the correct sex so that
     #       training sites can be selected (this only affects haploid sex
@@ -677,7 +677,7 @@ make_integrated_table_r <- function(dummy.object, mmq60.tab, mmq1.tab, phased.vc
 #' of GB) is never read whole; chunks with no bulk sites skip reading the
 #' phased VCF.
 #'
-#' @param dummy.object A [SCAN2][SCAN2-class] object with the configuration
+#' @param dummy.object A [scantk][scantk-class] object with the configuration
 #'   loaded; only used for the default chunks.
 #' @param bulk.called.vcf Path to the tabix-indexed VCF of all sites called
 #'   in bulk.
@@ -697,7 +697,7 @@ make_integrated_table_r <- function(dummy.object, mmq60.tab, mmq1.tab, phased.vc
 #' @export
 #' @examples
 #' \dontrun{
-#' # Needs the bulk VCF and a phased SNP VCF, not shipped with scan2
+#' # Needs the bulk VCF and a phased SNP VCF, not shipped with scantk
 #' dummy <- make_scan(config.path="config.yaml")
 #' phased <- join_phased_hsnps(dummy, bulk.called.vcf="bulk_called.vcf.gz",
 #'     hsnps.vcf="phased_hsnps.vcf.gz")
@@ -780,12 +780,12 @@ join_phased_hsnps <- function(dummy.object, bulk.called.vcf, hsnps.vcf,
 #' code that holds no part of the matrix in memory, with depths above
 #' `clamp.dp` set to `clamp.dp`; the tables are those that summing
 #' `digest_depth_2sample()` over the tiles gives. Decompression uses
-#' `scan2.threads` threads (else as many as the [future::plan()] has
+#' `scantk.threads` threads (else as many as the [future::plan()] has
 #' workers). Autosomes are summed into
 #' one table; each sex chromosome gets its own table, so that, e.g., the
 #' near-zero chrY depth of a female does not distort the autosomal profile.
 #'
-#' @param object A [SCAN2][SCAN2-class] object for one single cell.
+#' @param object A [scantk][scantk-class] object for one single cell.
 #' @param matrix.path Path to the tabix-indexed joint depth matrix of all
 #'   samples.
 #' @param clamp.dp Depths above this are counted as `clamp.dp`.
@@ -836,8 +836,8 @@ digest_depth_profile <- function(object, matrix.path, clamp.dp=500,
         regions <- sprintf('%s:%d-%d', as.character(GenomeInfoDb::seqnames(group.tiles)),
             GenomicRanges::start(group.tiles), GenomicRanges::end(group.tiles))
         m <- .Call(C_depth_table_regions, matrix.path, regions, as.integer(sc.col),
-            as.integer(bulk.col), as.integer(clamp.dp), as.integer(scan2_threads()),
-            PACKAGE="scan2")
+            as.integer(bulk.col), as.integer(clamp.dp), as.integer(scantk_threads()),
+            PACKAGE="scantk")
         lv <- as.character(0:clamp.dp)
         dimnames(m) <- setNames(list(lv, lv), c(object@single.cell, object@bulk))
         class(m) <- 'table'
@@ -955,10 +955,10 @@ digest_depth_profile_r <- function(object, matrix.path, clamp.dp=500,
 #' minimums are the object's static filter parameters for `muttype` (config
 #' keys `snv_min_sc_dp`, `snv_min_bulk_dp` and the `indel_` equivalents).
 #' The matrix is streamed in compiled code, holding none of it in memory,
-#' with the tiles shared among `scan2.threads` threads (else as many as the
+#' with the tiles shared among `scantk.threads` threads (else as many as the
 #' [future::plan()] has workers); the result does not depend on the number.
 #'
-#' @param object A [SCAN2][SCAN2-class] object for one single cell.
+#' @param object A [scantk][scantk-class] object for one single cell.
 #' @param matrix.path Path to the tabix-indexed joint depth matrix of all
 #'   samples.
 #' @param muttype `"snv"` or `"indel"`.
@@ -1011,8 +1011,8 @@ make_callable_regions <- function(object, matrix.path, muttype=c('snv', 'indel')
             as.numeric(GenomicRanges::start(tiles)), as.numeric(GenomicRanges::end(tiles)),
             2L, as.integer(which(col.strings == object@single.cell)),
             as.integer(which(col.strings == object@bulk)),
-            as.numeric(min.sc.dp), as.numeric(min.bulk.dp), as.integer(scan2_threads()),
-            PACKAGE="scan2")
+            as.numeric(min.sc.dp), as.numeric(min.bulk.dp), as.integer(scantk_threads()),
+            PACKAGE="scantk")
         run.chroms <- chroms[runs$region]
         # seqlevels in order of first appearance, as c() of the tiles' ranges
         gr <- GRanges(seqnames=factor(run.chroms, levels=unique(run.chroms)),
@@ -1073,8 +1073,8 @@ make_callable_regions_r <- function(object, matrix.path, muttype=c('snv', 'indel
 #' The defaults of `snv.N` and `indel.K` are tuned for 100 chunks and 10,000
 #' permutations; lower them if the ratio of permutations to chunks is
 #' smaller. A lower `snv.N` spends more time on `bedtools shuffle` overhead.
-#' Permutation generation was removed with scan2's BSgenome dependency, so
-#' this now stops with an error; it is to be rewritten outside scan2.
+#' Permutation generation was removed with scantk's BSgenome dependency, so
+#' this now stops with an error; it is to be rewritten outside scantk.
 #'
 #' @param sc.sample Name of the single cell.
 #' @param muts A data.frame of the cell's mutations of one type (see
@@ -1099,7 +1099,7 @@ make_callable_regions_r <- function(object, matrix.path, muttype=c('snv', 'indel
 #' @examples
 #' \dontrun{
 #' # Permutation generation was removed: this now stops with an error
-#' snvs <- passing(example_scan2(), muttype="snv")
+#' snvs <- passing(example_scantk(), muttype="snv")
 #' permdata <- make_permuted_mutations("h25", muts=snvs,
 #'     callable.bed="callable_regions.bed", genome.string="hs37d5",
 #'     genome.file="hs37d5.genome", muttype="snv", n.permutations=1000)
@@ -1179,7 +1179,7 @@ make_permuted_mutations <- function(sc.sample, muts, callable.bed, genome.string
 #' processed in parallel with [future.apply::future_lapply()]; this needs
 #' about 6 GB of RAM per core.
 #'
-#' @param object.paths Character vector of paths to SCAN2 object `.rda`
+#' @param object.paths Character vector of paths to scantk object `.rda`
 #'   files. Its names must be the output paths, which must not exist yet.
 #' @param add.muts Optional [data.table::data.table] of additional somatic
 #'   mutations, with columns `muttype` and `mutsig`, for building the true
@@ -1211,7 +1211,7 @@ make_permuted_mutations <- function(sc.sample, muts, callable.bed, genome.string
 #' @export
 #' @examples
 #' \dontrun{
-#' # Needs saved SCAN2 objects of real cells; about 6 GB of RAM per core
+#' # Needs saved scantk objects of real cells; about 6 GB of RAM per core
 #' in.rdas <- c("cell1/scan2_object.rda", "cell2/scan2_object.rda")
 #' out.rdas <- c("cell1/rescued_object.rda", "cell2/rescued_object.rda")
 #' res <- mutsig_rescue(setNames(in.rdas, out.rdas), rescue.target.fdr=0.01)
@@ -1222,7 +1222,7 @@ mutsig_rescue <- function(object.paths, add.muts=NULL, rescue.target.fdr=0.01,
                        indel=utils::data(indel.artifact.signature.v1)),
     true.sig=NULL, report.mem=TRUE)
 {
-    # object.paths - character vector of paths to SCAN2 object files (.rda). IMPORTANT:
+    # object.paths - character vector of paths to scantk object files (.rda). IMPORTANT:
     #     object.paths must be a NAMED VECTOR for which the element names point to the
     #     desired OUTPUT .RDA FILES and the elements themselves are the inputs.
     # Ensure that the user did set names for outputs
@@ -1248,19 +1248,19 @@ mutsig_rescue <- function(object.paths, add.muts=NULL, rescue.target.fdr=0.01,
     cat('Parallelizing with', future::nbrOfWorkers(), 'cores.\n')
     cat('WARNING: this pipeline requires ~6 GB of RAM per core due to data.table behavior that does not allow assignment by reference without first copying the entire table.\n')
 
-    cat('Step 1. Getting high confidence mutations from', length(object.paths), 'SCAN2 objects.\n')
+    cat('Step 1. Getting high confidence mutations from', length(object.paths), 'scantk objects.\n')
     progressr::with_progress({
         p <- progressr::progressor(along=seq_along(object.paths))
         p(amount=0, class='sticky', perfcheck(print.header=TRUE))
         gatks <- future.apply::future_lapply(seq_along(object.paths), function(i) {
             single_thread_blas(quiet=TRUE)  # forked/multisession workers do not inherit the limit
             pc <- perfcheck(paste('prepare.object',i), {
-                x <- get(load(object.paths[i]))
+                x <- from_scan2(get(load(object.paths[i])))  # also objects saved by scan2 < 3.0
                 ret <- reduce_table(dat(x), target.fdr=x@call.mutations$target.fdr)
             }, report.mem=report.mem)
             p(class='sticky', amount=1, pc)
 
-            # Do not return anything large (like the 1-3 GB complete SCAN2 object).
+            # Do not return anything large (like the 1-3 GB complete scantk object).
             # The main R process must keep memory use low so that future.apply()
             # forked children do not accidentally copy a process with very high
             # RAM usage.
@@ -1311,7 +1311,7 @@ mutsig_rescue <- function(object.paths, add.muts=NULL, rescue.target.fdr=0.01,
         
 
 
-    cat('Step3. Rescuing mutations and writing out new SCAN2 object RDA files.\n')
+    cat('Step3. Rescuing mutations and writing out new scantk object RDA files.\n')
     progressr::with_progress({
         p <- progressr::progressor(along=seq_along(object.paths))
         p(amount=0, class='sticky', perfcheck(print.header=TRUE))
@@ -1321,7 +1321,7 @@ mutsig_rescue <- function(object.paths, add.muts=NULL, rescue.target.fdr=0.01,
             # lapply. Because the objects are loaded from disk, data.table will
             # duplicate the entire 2.5-3.0 Gb data.table if asked to add a column.
             pc <- perfcheck(paste('mutsig_rescue_one',i), {
-                x <- get(load(object.paths[i]))
+                x <- from_scan2(get(load(object.paths[i])))
                 for (mt in names(true.sigs)) {
                     x@mutsig.rescue[[mt]] <- mutsig_rescue_one(x,
                         muttype=mt,

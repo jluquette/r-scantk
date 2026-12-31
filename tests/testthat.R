@@ -7,6 +7,6 @@
 # * https://testthat.r-lib.org/articles/special-files.html
 
 library(testthat)
-library(scan2)
+library(scantk)
 
-test_check("scan2")
+test_check("scantk")

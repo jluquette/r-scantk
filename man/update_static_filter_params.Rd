@@ -2,7 +2,7 @@
 % Please edit documentation in R/vary_params.R
 \name{update_static_filter_params}
 \alias{update_static_filter_params}
-\alias{update_static_filter_params,SCAN2-method}
+\alias{update_static_filter_params,scantk-method}
 \title{Change static filter parameters and redo the later steps}
 \usage{
 update_static_filter_params(
@@ -14,7 +14,7 @@ update_static_filter_params(
   quiet = 0
 )
 
-\S4method{update_static_filter_params}{SCAN2}(
+\S4method{update_static_filter_params}{scantk}(
   object,
   fdr.prior.mode,
   fdr.mode,
@@ -24,7 +24,7 @@ update_static_filter_params(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 
 \item{fdr.prior.mode, fdr.mode, compute.static.filters.mode}{Mode
 (\code{"new"} or \code{"legacy"}) for that step; if missing, the mode recorded in
@@ -39,12 +39,12 @@ are set anyway, with a warning.}
 2: none.}
 }
 \value{
-The updated \link[=SCAN2-class]{SCAN2} object. An error if \code{new.params}
+The updated \link[=scantk-class]{scantk} object. An error if \code{new.params}
 has elements other than \code{snv} and \code{indel}.
 }
 \description{
 Changes static filter parameters (such as the minimum single cell depth)
-of an analyzed \link[=SCAN2-class]{SCAN2} object and recomputes everything that
+of an analyzed \link[=scantk-class]{scantk} object and recomputes everything that
 depends on them, in minutes rather than rerunning SCAN2. Use it to
 explore the effect of a parameter; \code{\link[=vary_static_filter_param]{vary_static_filter_param()}} does
 this over a range of values.
@@ -68,19 +68,18 @@ changes too; pass a copy (\code{data.table::copy(x)}) to keep it.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 y <- update_static_filter_params(data.table::copy(x),
     new.params=list(snv=list(min.sc.dp=8), indel=list()), quiet=1)
 y@static.filter.params$snv$min.sc.dp
 x@static.filter.params$snv$min.sc.dp   # unchanged
 }
 \seealso{
-Other scan2 objects: building and pipeline steps:
-\code{\link{SCAN2-class}},
+Other scantk objects: building and pipeline steps:
 \code{\link[=add_ab_fits]{add_ab_fits()}},
 \code{\link[=add_binned_counts]{add_binned_counts()}},
 \code{\link[=add_cigar_data]{add_cigar_data()}},
@@ -97,11 +96,12 @@ Other scan2 objects: building and pipeline steps:
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}},
 \code{\link[=compute_static_filters]{compute_static_filters()}},
 \code{\link[=concat]{concat()}},
-\code{\link[=get_rscan2_version]{get_rscan2_version()}},
+\code{\link[=get_rscantk_version]{get_rscantk_version()}},
 \code{\link[=make_scan]{make_scan()}},
 \code{\link[=parse_static_filter_params]{parse_static_filter_params()}},
 \code{\link[=read_and_annotate_integrated_table]{read_and_annotate_integrated_table()}},
 \code{\link[=read_config]{read_config()}},
-\code{\link[=read_integrated_table]{read_integrated_table()}}
+\code{\link[=read_integrated_table]{read_integrated_table()}},
+\code{\link{scantk-class}}
 }
-\concept{scan2 objects: building and pipeline steps}
+\concept{scantk objects: building and pipeline steps}

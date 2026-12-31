@@ -97,7 +97,7 @@ DEPRECATED_compute_spatial_sensitivity_depth <- function(single.cell.id, bulk.id
 #' (or by more, up to 100 Mb, until there are at least two); tiles without
 #' training sites are skipped. Each chromosome's training sites are read
 #' once from the integrated table, and the AB model is evaluated at the
-#' window midpoints with `scan2.threads` threads (else as many as the
+#' window midpoints with `scantk.threads` threads (else as many as the
 #' [future::plan()] has workers).
 #'
 #' Spatial sensitivity applies only to VAF-based calls, not to signature
@@ -140,9 +140,9 @@ compute_spatial_sensitivity_abmodel <- function(
 {
     # IMPORTANT: grs.for.sens must match the GRanges used for compute.spatial.sensitivity.depth().
     tiles <- grs.for.parallelization
-    withr::local_options(scan2.threads=scan2_threads())
+    withr::local_options(scantk.threads=scantk_threads())
     cat('Estimating genome-wide AB for spatial somatic calling sensitivity over', length(tiles), 'tiles.\n')
-    cat('Using', getOption('scan2.threads'), 'threads.\n')
+    cat('Using', getOption('scantk.threads'), 'threads.\n')
     # Necessary for AB estimation (infer_gp uses matrix multiplication)
     single_thread_blas()
 
@@ -218,7 +218,7 @@ compute_spatial_sensitivity_abmodel_r <- function(
     quiet=TRUE, report.mem=TRUE)
 {
     # IMPORTANT: grs.for.sens must match the GRanges used for compute.spatial.sensitivity.depth().
-    # N.B. do NOT try to rewrite this function to use a SCAN2 object as argument. future()'s multi-
+    # N.B. do NOT try to rewrite this function to use a scantk object as argument. future()'s multi-
     # core implementation copies the entire parent memory space to each child thread no matter how I
     # try to prevent it. For human genomes, this means a waste of ~2-2.5G of RAM per thread.
     cat('Estimating genome-wide AB for spatial somatic calling sensitivity using', length(grs.for.parallelization), 'chunks.\n')
@@ -322,7 +322,7 @@ compute_spatial_sensitivity_abmodel_r <- function(
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' tiles <- data.table::copy(x@spatial.sensitivity$data)
 #' m <- model_somatic_sensitivity(tiles, muttype="snv", alleletype="maj")
 #' coef(m)
@@ -398,7 +398,7 @@ model_somatic_sensitivity <- function(tiles, muttype=c('snv', 'indel'), allelety
 #' windows, which were not used to fit the model, so that predicted and
 #' measured sensitivity can be compared fairly.
 #'
-#' @param object A [SCAN2][SCAN2-class] object on which
+#' @param object A [scantk][scantk-class] object on which
 #'   [compute_sensitivity_models()] has been run.
 #' @param data The sensitivity window table; by default
 #'   `object@spatial.sensitivity$data`. Give `data` instead of `object` to
@@ -419,7 +419,7 @@ model_somatic_sensitivity <- function(tiles, muttype=c('snv', 'indel'), allelety
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' head(select_muttype_and_alleletype(x, muttype="snv", alleletype="maj"))
 #' head(stratify_tiles_by_somatic_sensitivity(x, muttype="snv", alleletype="maj"))
 #' head(assess_predicted_somatic_sensitivity(x, muttype="snv", alleletype="maj"))
@@ -475,7 +475,7 @@ assess_predicted_somatic_sensitivity <- function(object, muttype=c('snv', 'indel
 #' a column of the window table and is used as is. Windows with no bulk
 #' depth (essentially unassembled regions) are excluded.
 #'
-#' @param object A [SCAN2][SCAN2-class] object on which
+#' @param object A [scantk][scantk-class] object on which
 #'   [compute_sensitivity_models()] has been run.
 #' @param cov Covariate name, as it appears among the model coefficients,
 #'   e.g. `"abs(gp.mu)"`, `"gp.sd"` or `"mean.sc.dp"`.
@@ -491,7 +491,7 @@ assess_predicted_somatic_sensitivity <- function(object, muttype=c('snv', 'indel
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' head(assess_covariate(x, "gp.sd"))
 assess_covariate <- function(object, cov, cov.bin.digits=2) {
     xform <- identity
@@ -578,7 +578,7 @@ stratify_tiles_by_somatic_sensitivity <- function(object, data=object@spatial.se
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' somatic_sensitivity(x)
 #' somatic_sensitivity(data=x@spatial.sensitivity$data, muttype="snv", alleletype="maj")
 somatic_sensitivity <- function(object, data=object@spatial.sensitivity$data,
@@ -789,7 +789,7 @@ mean_estimator <- function(strat.tab) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' b <- estimate_burden_by_spatial_sensitivity(x, muttype="snv", n.sims=100)
 #' b$poisson.estimates$equal.burden
 estimate_burden_by_spatial_sensitivity <- function(object, data=object@spatial.sensitivity$data,
@@ -844,7 +844,7 @@ estimate_burden_by_spatial_sensitivity <- function(object, data=object@spatial.s
 #'
 #' `experimental_mutburden_estimators()` collects the burden estimates of
 #' the experimental spatial sensitivity estimators stored in a
-#' [SCAN2][SCAN2-class] object. `compare_mutburden_estimators()` puts them
+#' [scantk][scantk-class] object. `compare_mutburden_estimators()` puts them
 #' next to the standard SCAN2 burden from [mutburden()].
 #'
 #' The experimental estimates are those computed by
@@ -853,7 +853,7 @@ estimate_burden_by_spatial_sensitivity <- function(object, data=object@spatial.s
 #' methods. The standard estimate applies to both alleles, so its `maj`,
 #' `min` and `equal.assumption` entries are `NA`.
 #'
-#' @param object A [SCAN2][SCAN2-class] object on which
+#' @param object A [scantk][scantk-class] object on which
 #'   [compute_sensitivity_models()] has been run.
 #' @param muttype `"snv"` or `"indel"`. For `compare_mutburden_estimators()`,
 #'   one or both.
@@ -867,7 +867,7 @@ estimate_burden_by_spatial_sensitivity <- function(object, data=object@spatial.s
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' experimental_mutburden_estimators(x, "snv")
 #' compare_mutburden_estimators(x)
 experimental_mutburden_estimators <- function(object, muttype, estimators=c('sim.negbin.estimates', 'poisson.estimates', 'negbin.estimates', 'mean.estimates')) {

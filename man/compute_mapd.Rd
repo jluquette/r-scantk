@@ -53,18 +53,18 @@ GC-corrected ratios without copy number calling.
 then repeatedly merges \code{nbins.cum} adjacent bins with
 \code{\link[=collapse_binned_counts]{collapse_binned_counts()}} and recomputes it, until merged bins would hold
 more than \code{nbins.max} original bins. Feeding each binning into the next
-keeps this fast. \code{\link[=summary]{summary()}} of a \link[=SCAN2-class]{SCAN2} object reports
+keeps this fast. \code{\link[=summary]{summary()}} of a \link[=scantk-class]{scantk} object reports
 these values, and also MAPD at 50 merged bins.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 compute_mapd(c(1, 1.1, 0.9, 1.05, 2, 1.9))
 
-x <- example_scan2()
+x <- example_scantk()
 compute_mapds(data.table::copy(x@binned.counts$sc), nbins.max=16)
 }
 \seealso{

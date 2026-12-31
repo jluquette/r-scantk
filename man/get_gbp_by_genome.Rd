@@ -7,7 +7,7 @@
 get_gbp_by_genome(object)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object. Only its genome is used.}
+\item{object}{A \link[=scantk-class]{scantk} object. Only its genome is used.}
 }
 \value{
 The diploid size in billions of base pairs (Gbp). For an
@@ -32,11 +32,11 @@ counts as autosomal, including unplaced and unlocalized ones.\tabular{ll}{
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 get_gbp_by_genome(x)
 }
 \seealso{

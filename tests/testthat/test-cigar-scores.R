@@ -17,7 +17,7 @@ test_that("compiled CIGAR scores equal the R calculation", {
             dp.cigars=sample(c(0, 4, NA), n, replace=TRUE),
             dp.cigars.bulk=sample(c(0, 7, NA), n, replace=TRUE))
         for (legacy in c(TRUE, FALSE)) {
-            r <- as.double(scan2:::cigar_emp_score_r(null, test, 'hs', legacy=legacy, quiet=TRUE))
+            r <- as.double(scantk:::cigar_emp_score_r(null, test, 'hs', legacy=legacy, quiet=TRUE))
             c <- cigar_emp_score(null, test, 'hs', legacy=legacy, quiet=TRUE)
             expect_identical(c, r)
             expect_identical(is.nan(c), is.nan(r))   # NaN, not NA, where R gives NaN

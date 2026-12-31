@@ -126,7 +126,7 @@ misbehaves when extra cells or bulks were genotyped together.
 
 \code{annotate_gatk()} sets the table's key to \code{chr}, \code{pos}, \code{refnt},
 \code{altnt} (which sorts it), adds \code{muttype} (\code{"snv"} if both alleles are one
-base, else \code{"indel"}) and converts the table's \code{mutsig} column to scan2's
+base, else \code{"indel"}) and converts the table's \code{mutsig} column to scantk's
 labels, moving it after \code{muttype}. The raw GATK table must have \code{mutsig}
 as its sixth column, after \code{altnt}: the channels written by the
 \href{https://github.com/jluquette/bcftools-mutsigs}{bcftools +mutsigs plugin},
@@ -163,12 +163,12 @@ reads, bulk genotype \code{0/0}, no dbSNP ID and at least 2 alt reads.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 if (nzchar(Sys.which("tabix"))) {
-    f <- function(...) system.file("extdata", paste0("legacy_tiny_", ...), package="scan2")
+    f <- function(...) system.file("extdata", paste0("legacy_tiny_", ...), package="scantk")
     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30000000, 31999999))
     gatk <- read_tabix_data(f("mmq60.tab.gz"), region=region,
         colClasses=list(character=c("chr", "refnt", "altnt"), integer="pos"))

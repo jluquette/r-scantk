@@ -84,7 +84,7 @@ read_integrated_table_1sample <- function(path, sample.id, region=NULL, quiet=FA
 #' @export
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
-#'     f <- function(name) system.file("extdata", name, package="scan2")
+#'     f <- function(name) system.file("extdata", name, package="scantk")
 #'     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30000000, 30100000))
 #'     print(read_gatk_1sample(f("legacy_tiny_mmq60.tab.gz"), sample.id="h25",
 #'         region=region, quiet=TRUE))
@@ -221,7 +221,7 @@ annotate_gatk_counts <- function(gatk.meta, gatk, bulk.sample, sc.samples, legac
 #'
 #' `annotate_gatk()` sets the table's key to `chr`, `pos`, `refnt`,
 #' `altnt` (which sorts it), adds `muttype` (`"snv"` if both alleles are one
-#' base, else `"indel"`) and converts the table's `mutsig` column to scan2's
+#' base, else `"indel"`) and converts the table's `mutsig` column to scantk's
 #' labels, moving it after `muttype`. The raw GATK table must have `mutsig`
 #' as its sixth column, after `altnt`: the channels written by the
 #' [bcftools +mutsigs plugin](https://github.com/jluquette/bcftools-mutsigs),
@@ -294,7 +294,7 @@ annotate_gatk_counts <- function(gatk.meta, gatk, bulk.sample, sc.samples, legac
 #' @export
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
-#'     f <- function(...) system.file("extdata", paste0("legacy_tiny_", ...), package="scan2")
+#'     f <- function(...) system.file("extdata", paste0("legacy_tiny_", ...), package="scantk")
 #'     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30000000, 31999999))
 #'     gatk <- read_tabix_data(f("mmq60.tab.gz"), region=region,
 #'         colClasses=list(character=c("chr", "refnt", "altnt"), integer="pos"))
@@ -323,14 +323,14 @@ annotate_gatk <- function(gatk) {
     setindex(gatk, muttype)
 
     # Mutation signature channels come from the bcftools +mutsigs plugin, run
-    # by the pipeline on the GATK sites. Convert to scan2's labels and put the
+    # by the pipeline on the GATK sites. Convert to scantk's labels and put the
     # column after muttype, where the integrated table expects it.
     gatk[, mutsig := mutsig_from_plugin(mutsig)]
     data.table::setcolorder(gatk, c(setdiff(colnames(gatk), 'mutsig'), 'mutsig'))
 }
 
 
-# Convert bcftools +mutsigs channel labels to scan2's: SBS96 `G[C>T]T` ->
+# Convert bcftools +mutsigs channel labels to scantk's: SBS96 `G[C>T]T` ->
 # `GCT:C>T`, ID83 `1_Del_C_0` (the plugin's VCF spelling) -> `1:Del:C:0`,
 # `.` -> NA.
 mutsig_from_plugin <- function(x) {
@@ -505,7 +505,7 @@ annotate_gatk_candidate_loci <- function(gatk, snv.min.bulk.dp, snv.max.bulk.alt
 #' @export
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
-#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
 #'     inttab <- read_tabix_data(path)
 #'     inttab[, resampled.training.site := NULL]   # choose them again
 #'     details <- gatk_resample_training_sites(inttab, M=20, seed=0)
@@ -577,7 +577,7 @@ gatk_resample_training_sites <- function(gatk, M=20, seed=0) {
 #' @export
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
-#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scan2")
+#'     path <- system.file("extdata", "legacy_tiny_integrated_table.tab.gz", package="scantk")
 #'     inttab <- read_tabix_data(path)
 #'     out <- tempfile(fileext=".tab")
 #'     write_integrated_table(inttab, out.tab=out, out.tab.gz=paste0(out, ".gz"))

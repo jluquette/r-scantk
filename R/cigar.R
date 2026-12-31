@@ -55,7 +55,7 @@ cigar_emp_score <- function (training, test, which = c("id", "hs"), legacy=FALSE
         x, as.double(test[[paste0(which, ".score.y")]]),
         if (legacy) numeric(n) else as.double(test$dp.cigars),
         if (legacy) numeric(n) else as.double(test$dp.cigars.bulk),
-        as.logical(legacy), PACKAGE="scan2")
+        as.logical(legacy), PACKAGE="scantk")
 }
 
 
@@ -156,7 +156,7 @@ compute_cigar_scores <- function(cigar.data) {
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
 #'     path <- system.file("extdata", "legacy_tiny_sc_combined_4_files_cigars.tab.gz",
-#'         package="scan2")
+#'         package="scantk")
 #'     region <- GenomicRanges::GRanges("22", IRanges::IRanges(30000000, 30200000))
 #'     read_cigar_data(path, region=region)
 #' }
@@ -167,7 +167,7 @@ read_cigar_data <- function(path, region, quiet=FALSE) {
 }
 
         
-#' Add CIGAR operation counts to a SCAN2 object
+#' Add CIGAR operation counts to a scantk object
 #'
 #' A step of the SCAN2 pipeline: joins the single cell and bulk CIGAR
 #' operation counts to every site of the object's table and computes the
@@ -185,7 +185,7 @@ read_cigar_data <- function(path, region, quiet=FALSE) {
 #' counts. The object's table is changed by reference, so copies of the
 #' object share the new columns.
 #'
-#' @param object A [SCAN2][SCAN2-class] object with its `gatk` table.
+#' @param object A [scantk][scantk-class] object with its `gatk` table.
 #' @param sc.cigars.path,bulk.cigars.path Paths to the single cell and bulk
 #'   CIGAR count tables (see [read_cigar_data()]).
 #' @param quiet If `FALSE`, report progress.
@@ -194,13 +194,13 @@ read_cigar_data <- function(path, region, quiet=FALSE) {
 #'   `.bulk`) and the rates added to its `gatk` table, and its `cigar.data`
 #'   slot set to a data.frame of the number of sites read from each table and
 #'   the two paths.
-#' @family scan2 objects: building and pipeline steps
+#' @family scantk objects: building and pipeline steps
 #' @template ai-note
 #' @export
 #' @examples
 #' if (nzchar(Sys.which("tabix"))) {
-#'     x <- example_scan2()
-#'     f <- function(name) system.file("extdata", name, package="scan2")
+#'     x <- example_scantk()
+#'     f <- function(name) system.file("extdata", name, package="scantk")
 #'     x <- add_cigar_data(x, f("legacy_tiny_sc_combined_4_files_cigars.tab.gz"),
 #'         f("legacy_tiny_bulk_combined_4_files_cigars.tab.gz"), quiet=TRUE)
 #'     x@cigar.data
@@ -208,7 +208,7 @@ read_cigar_data <- function(path, region, quiet=FALSE) {
 setGeneric("add_cigar_data", function(object, sc.cigars.path, bulk.cigars.path, quiet=FALSE)
     standardGeneric("add_cigar_data"))
 #' @rdname add_cigar_data
-setMethod("add_cigar_data", "SCAN2", function(object, sc.cigars.path, bulk.cigars.path, quiet=FALSE) {
+setMethod("add_cigar_data", "scantk", function(object, sc.cigars.path, bulk.cigars.path, quiet=FALSE) {
     check_slots(object, 'gatk')
 
     sc <- read_cigar_data(sc.cigars.path, region=object@region, quiet=quiet)
@@ -242,7 +242,7 @@ setMethod("add_cigar_data", "SCAN2", function(object, sc.cigars.path, bulk.cigar
 #' original SCAN2; `legacy=FALSE` uses all training sites, which can be very
 #' slow.
 #'
-#' @param object A [SCAN2][SCAN2-class] object on which [add_cigar_data()]
+#' @param object A [scantk][scantk-class] object on which [add_cigar_data()]
 #'   has been run. Not used if `path` is given.
 #' @param path Path to a table of null sites, read with
 #'   [data.table::fread()]; `NULL` to take them from `object`.
@@ -256,10 +256,10 @@ setMethod("add_cigar_data", "SCAN2", function(object, sc.cigars.path, bulk.cigar
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' nrow(cigar_get_null_sites(x))
 #' nrow(cigar_get_null_sites(x, legacy=FALSE))
-#' path <- system.file("extdata", "legacy_tiny_cigardata.tab.gz", package="scan2")
+#' path <- system.file("extdata", "legacy_tiny_cigardata.tab.gz", package="scantk")
 #' head(cigar_get_null_sites(path=path))
 cigar_get_null_sites <- function(object, path=NULL, legacy=TRUE) {
     if (is.null(path)) {
@@ -300,7 +300,7 @@ cigar_get_null_sites <- function(object, path=NULL, legacy=TRUE) {
 #' `precomputed.path` instead; that table must list exactly the object's
 #' sites, in the same order.
 #'
-#' @param object A [SCAN2][SCAN2-class] object on which [add_cigar_data()]
+#' @param object A [scantk][scantk-class] object on which [add_cigar_data()]
 #'   has been run.
 #' @param null.path Path to a table of null sites with precomputed scores,
 #'   or `NULL` to use the object's own training sites (see
@@ -317,18 +317,18 @@ cigar_get_null_sites <- function(object, path=NULL, legacy=TRUE) {
 #'   `sites`, `null.sites`, the cutoffs `id.score.q` and `hs.score.q`, and
 #'   `legacy`. Stops if a precomputed table does not match the object's
 #'   sites.
-#' @family scan2 objects: building and pipeline steps
+#' @family scantk objects: building and pipeline steps
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
-#' null.path <- system.file("extdata", "legacy_tiny_cigardata.tab.gz", package="scan2")
+#' x <- example_scantk()
+#' null.path <- system.file("extdata", "legacy_tiny_cigardata.tab.gz", package="scantk")
 #' x <- compute_excess_cigar_scores(x, null.path=null.path, quiet=TRUE)
 #' x@excess.cigar.scores
 setGeneric("compute_excess_cigar_scores", function(object, null.path=NULL, precomputed.path=NULL, legacy=TRUE, quiet=FALSE)
     standardGeneric("compute_excess_cigar_scores"))
 #' @rdname compute_excess_cigar_scores
-setMethod("compute_excess_cigar_scores", "SCAN2", function(object, null.path=NULL, precomputed.path=NULL, legacy=TRUE, quiet=FALSE) {
+setMethod("compute_excess_cigar_scores", "scantk", function(object, null.path=NULL, precomputed.path=NULL, legacy=TRUE, quiet=FALSE) {
     check_slots(object, c('gatk', 'static.filter.params', 'cigar.data'))
     null.sites <- cigar_get_null_sites(object, path=null.path, legacy=legacy)
     if (!quiet) {

@@ -28,7 +28,7 @@ stratify_tiles_by_somatic_sensitivity(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object on which
+\item{object}{A \link[=scantk-class]{scantk} object on which
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}} has been run.}
 
 \item{data}{The sensitivity window table; by default
@@ -80,11 +80,11 @@ measured sensitivity can be compared fairly.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 head(select_muttype_and_alleletype(x, muttype="snv", alleletype="maj"))
 head(stratify_tiles_by_somatic_sensitivity(x, muttype="snv", alleletype="maj"))
 head(assess_predicted_somatic_sensitivity(x, muttype="snv", alleletype="maj"))

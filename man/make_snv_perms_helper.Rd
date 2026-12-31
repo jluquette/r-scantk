@@ -53,12 +53,12 @@ calls these repeatedly until it has enough sets.
 }
 \details{
 Both now stop with an error. Making random mutations needs the reference
-sequence, and scan2 no longer depends on the BSgenome genome packages.
-Permutation generation is to be rewritten outside scan2.
+sequence, and scantk no longer depends on the BSgenome genome packages.
+Permutation generation is to be rewritten outside scantk.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \seealso{

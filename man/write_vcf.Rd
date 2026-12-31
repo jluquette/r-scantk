@@ -4,8 +4,8 @@
 \alias{helper_vcf_header}
 \alias{helper_build_info_string}
 \alias{write_vcf}
-\alias{write_vcf,SCAN2-method}
-\alias{write_vcf,summary.SCAN2-method}
+\alias{write_vcf,scantk-method}
+\alias{write_vcf,summary.scantk-method}
 \alias{helper_write_vcf}
 \title{Write SCAN2 results as a VCF file}
 \usage{
@@ -22,7 +22,7 @@ write_vcf(
   config = object@config
 )
 
-\S4method{write_vcf}{SCAN2}(
+\S4method{write_vcf}{scantk}(
   object,
   file,
   gatktab = dat(object),
@@ -31,7 +31,7 @@ write_vcf(
   config = object@config
 )
 
-\S4method{write_vcf}{summary.SCAN2}(
+\S4method{write_vcf}{summary.scantk}(
   object,
   file,
   gatktab = dat(object),
@@ -51,8 +51,8 @@ helper_write_vcf(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object with mutations called.}
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object with mutations called.}
 
 \item{ref.genome}{Path to the reference FASTA. Its index
 (\verb{<ref.genome>.fai}) must exist; it lists the contigs.}
@@ -99,8 +99,8 @@ sites in \code{\link[=dat]{dat()}}, sorted in the reference's contig order. Call
 based or signature rescued) get genotype \code{0/1} in the single cell, all
 other sites \code{./.}. The FILTER column is \code{PASS}, \code{RESCUE} or the list of
 failed filters from \code{\link[=compute_filter_reasons]{compute_filter_reasons()}}, at the target FDR used
-for the calls (from \code{call.mutations} for a \link[=SCAN2-class]{SCAN2} object,
-from the stored summary for a \link[=summary.SCAN2-class]{summary.SCAN2}
+for the calls (from \code{call.mutations} for a \link[=scantk-class]{scantk} object,
+from the stored summary for a \link[=summary.scantk-class]{summary.scantk}
 object). With \code{simple.filters=TRUE} the hard filters are reported as one
 \code{hard.filters} reason. The ID column holds the dbSNP ID and QUAL is \code{.}.
 
@@ -125,17 +125,17 @@ and the header is not built, so no FASTA is needed.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 helper_build_info_string(dat(s)[1:3])
 v <- write_vcf(s, file=NULL)
 v[1:3, .(chr, pos, filter, info)]
 \dontrun{
 # Writing a file needs the reference FASTA and its .fai index
-x <- example_scan2()
+x <- example_scantk()
 write_vcf(x, file="h25.vcf", config=list(ref="/path/to/hs37d5.fa"))
 }
 }

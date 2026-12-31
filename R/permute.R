@@ -169,8 +169,8 @@ select_perms <- function(spectrum.to.match, perms, quiet=FALSE)
 #' calls these repeatedly until it has enough sets.
 #'
 #' Both now stop with an error. Making random mutations needs the reference
-#' sequence, and scan2 no longer depends on the BSgenome genome packages.
-#' Permutation generation is to be rewritten outside scan2.
+#' sequence, and scantk no longer depends on the BSgenome genome packages.
+#' Permutation generation is to be rewritten outside scantk.
 #'
 #' @param muts A data.frame of the real mutations, with columns `refnt` and
 #'   `altnt` (SNVs only).
@@ -187,7 +187,7 @@ select_perms <- function(spectrum.to.match, perms, quiet=FALSE)
 #' @export
 make_snv_perms_helper <- function(muts, spectrum, genome.file, callable, seed, n.sample=5e4, quiet=FALSE)
 {
-    stop("permutation generation was removed with scan2's reference genome (BSgenome) dependency; it is to be rewritten outside scan2")
+    stop("permutation generation was removed with scantk's reference genome (BSgenome) dependency; it is to be rewritten outside scantk")
 }
 
 
@@ -202,7 +202,7 @@ make_snv_perms_helper <- function(muts, spectrum, genome.file, callable, seed, n
 #' @export
 make_indel_perms_helper <- function(spectrum, genome.file, callable, seed, k=1/50, quiet=FALSE)
 {
-    stop("permutation generation was removed with scan2's reference genome (BSgenome) dependency; it is to be rewritten outside scan2")
+    stop("permutation generation was removed with scantk's reference genome (BSgenome) dependency; it is to be rewritten outside scantk")
 }
     
 
@@ -250,7 +250,7 @@ make_indel_perms_helper <- function(spectrum, genome.file, callable, seed, k=1/5
 #' @examples
 #' \dontrun{
 #' # Permutation generation was removed: this now stops with an error
-#' snvs <- passing(example_scan2(), muttype="snv")
+#' snvs <- passing(example_scantk(), muttype="snv")
 #' p <- make_perms(muts=snvs, genome.file="hs37d5.genome", genome.string="hs37d5",
 #'     callable="callable_regions.bed", seed.base=1, muttype="snv",
 #'     n.sample=1e6, k=1/50, desired.perms=100)

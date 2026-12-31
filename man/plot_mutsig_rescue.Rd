@@ -2,26 +2,26 @@
 % Please edit documentation in R/plotting.R
 \name{plot_mutsig_rescue}
 \alias{plot_mutsig_rescue}
-\alias{plot_mutsig_rescue,SCAN2-method}
-\alias{plot_mutsig_rescue,summary.SCAN2-method}
+\alias{plot_mutsig_rescue,scantk-method}
+\alias{plot_mutsig_rescue,summary.scantk-method}
 \alias{plot_mutsig_rescue,list-method}
 \alias{helper_plot_mutsig_rescue}
 \title{Plot an overview of mutation signature-based rescue}
 \usage{
 plot_mutsig_rescue(x, muttype = c("snv", "indel"))
 
-\S4method{plot_mutsig_rescue}{SCAN2}(x, muttype = c("snv", "indel"))
+\S4method{plot_mutsig_rescue}{scantk}(x, muttype = c("snv", "indel"))
 
-\S4method{plot_mutsig_rescue}{summary.SCAN2}(x, muttype = c("snv", "indel"))
+\S4method{plot_mutsig_rescue}{summary.scantk}(x, muttype = c("snv", "indel"))
 
 \S4method{plot_mutsig_rescue}{list}(x, muttype = c("snv", "indel"))
 
 helper_plot_mutsig_rescue(x, mutsig.rescue, muttype = c("snv", "indel"))
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} or \link[=summary.SCAN2-class]{summary.SCAN2}
-object, or a non-empty list whose elements are all \code{SCAN2} or all
-\code{summary.SCAN2} objects, with signature-based rescue applied.}
+\item{x}{A \link[=scantk-class]{scantk} or \link[=summary.scantk-class]{summary.scantk}
+object, or a non-empty list whose elements are all \code{scantk} or all
+\code{summary.scantk} objects, with signature-based rescue applied.}
 
 \item{muttype}{\code{"snv"} or \code{"indel"}.}
 
@@ -51,7 +51,7 @@ rescue result.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

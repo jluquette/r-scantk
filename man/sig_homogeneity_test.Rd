@@ -10,7 +10,7 @@ sig_homogeneity_test(object, true.sig, muttype = c("snv", "indel"))
 sig_homogeneity_test_vs_sig(true.muts, true.sig, n.samples = 1e+05, seed = 10)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 
 \item{true.sig}{Signature of true mutations: a probability vector over
 the SBS96 or ID83 channels.}
@@ -43,11 +43,11 @@ observed one.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-utils::data(snv.artifact.signature.v3, package="scan2")
+utils::data(snv.artifact.signature.v3, package="scantk")
 art <- snv.artifact.signature.v3
 set.seed(2)
 obs <- table(sbs96(sample(names(art), 40, replace=TRUE, prob=art)))

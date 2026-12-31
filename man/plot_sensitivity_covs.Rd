@@ -2,8 +2,8 @@
 % Please edit documentation in R/plotting.R
 \name{plot_sensitivity_covs}
 \alias{plot_sensitivity_covs}
-\alias{plot_sensitivity_covs,SCAN2-method}
-\alias{plot_sensitivity_covs,summary.SCAN2-method}
+\alias{plot_sensitivity_covs,scantk-method}
+\alias{plot_sensitivity_covs,summary.scantk-method}
 \alias{helper_plot_sensitivity_covs}
 \title{Plot somatic sensitivity along each covariate}
 \usage{
@@ -14,14 +14,14 @@ plot_sensitivity_covs(
   min.tiles = 150
 )
 
-\S4method{plot_sensitivity_covs}{SCAN2}(
+\S4method{plot_sensitivity_covs}{scantk}(
   object,
   covs,
   muttype = c("snv", "indel"),
   min.tiles = 150
 )
 
-\S4method{plot_sensitivity_covs}{summary.SCAN2}(
+\S4method{plot_sensitivity_covs}{summary.scantk}(
   object,
   covs,
   muttype = c("snv", "indel"),
@@ -35,8 +35,8 @@ helper_plot_sensitivity_covs(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object with spatial sensitivity
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object with spatial sensitivity
 computed.}
 
 \item{covs}{Covariate names, e.g. \code{"gp.sd"}, \code{"abs(gp.mu)"} or
@@ -68,21 +68,21 @@ while the prediction uses all of them, measured and predicted
 sensitivity are not expected to agree closely. Bins with fewer than
 \code{min.tiles} tiles are dropped.
 
-A \link[=summary.SCAN2-class]{summary.SCAN2} object uses its stored assessment
-and plots all covariates by default. A \link[=SCAN2-class]{SCAN2} object
+A \link[=summary.scantk-class]{summary.scantk} object uses its stored assessment
+and plots all covariates by default. A \link[=scantk-class]{scantk} object
 computes the assessment for \code{covs}, which must then be given.
 \code{helper_plot_sensitivity_covs()} plots an assessment table.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 plot_sensitivity_covs(s, covs=c("gp.sd", "mean.sc.dp"), min.tiles=10)
 
-x <- example_scan2()
+x <- example_scantk()
 plot_sensitivity_covs(x, covs="gp.sd", muttype="snv", min.tiles=10)
 }
 \seealso{

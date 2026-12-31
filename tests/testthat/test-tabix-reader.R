@@ -1,16 +1,16 @@
 # read_tabix_data() reads with htslib (src/tabix_read.c) by default. It must
 # give the same table as the original reader, which runs tabix and cut through
-# system() and is selected with options(scan2.tabix.reader='system').
+# system() and is selected with options(scantk.tabix.reader='system').
 
 both_readers <- function(...) {
-    read <- function(mode) withr::with_options(list(scan2.tabix.reader=mode), read_tabix_data(...))
+    read <- function(mode) withr::with_options(list(scantk.tabix.reader=mode), read_tabix_data(...))
     list(system=read('system'), htslib=read('htslib'))
 }
 
 test_that("compiled tabix reader gives the same tables as the system() reader", {
     skip_if(!nzchar(Sys.which('tabix')), 'tabix is not installed')
-    it <- system.file('extdata', 'hg38_tiny_integrated_table.tab.gz', package='scan2')
-    bc <- system.file('extdata', 'hg38_tiny_sc_binned_counts.tab.gz', package='scan2')
+    it <- system.file('extdata', 'hg38_tiny_integrated_table.tab.gz', package='scantk')
+    bc <- system.file('extdata', 'hg38_tiny_sc_binned_counts.tab.gz', package='scantk')
     whole <- read_tabix_data(it)
     chr <- whole$chr[1]
     mid <- whole$pos[nrow(whole) %/% 2]
@@ -41,10 +41,10 @@ test_that("compiled tabix reader gives the same tables as the system() reader", 
 })
 
 test_that("compiled tabix reader splits large reads into fread() chunks", {
-    it <- system.file('extdata', 'hg38_tiny_integrated_table.tab.gz', package='scan2')
+    it <- system.file('extdata', 'hg38_tiny_integrated_table.tab.gz', package='scantk')
     header <- read_tabix_data(it)[0]
-    lines <- .Call(scan2:::C_tabix_read_chunks, it, NULL, NULL,
-        paste(colnames(header), collapse='\t'), 7, 0L, NA_real_, NA_real_, PACKAGE='scan2')
+    lines <- .Call(scantk:::C_tabix_read_chunks, it, NULL, NULL,
+        paste(colnames(header), collapse='\t'), 7, 0L, NA_real_, NA_real_, PACKAGE='scantk')
     n <- lines[[1]]
     expect_length(lines[[2]], ceiling(n / 7))
     parsed <- do.call(rbind, lapply(lines[[2]], function(ch) data.table::fread(text=ch, header=TRUE)))

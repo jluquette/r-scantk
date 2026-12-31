@@ -1,7 +1,7 @@
 # ab/e2e/cmp2.R: per cell, differences old run vs grid rerun (the reproduction noise floor) and grid rerun vs
 # gradient rerun (the effect of the fit), in AB values, p-values, FDRs, calls, training-site passes and burden
-suppressMessages(library(scan2))
-load1 <- function(p) { e <- new.env(); load(p, envir=e); get(ls(e)[1], envir=e) }
+suppressMessages(library(scantk))
+load1 <- function(p) { e <- new.env(); load(p, envir=e); from_scan2(get(ls(e)[1], envir=e)) }
 R <- '/private/tmp/claude-501/s/876509533004/scratchpad/scan2orig/runs/b4643_full'
 cols <- c('ab', 'gp.mu', 'gp.sd', 'abc.pv', 'lysis.pv', 'mda.pv', 'lysis.fdr', 'mda.fdr', 'nt', 'na')
 for (s in c('4643_neuron3', '4643_neuron31', '4643_neuron5')) {

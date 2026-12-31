@@ -6,7 +6,7 @@ td <- args[1]
 extdata <- file.path(args[2], "inst", "extdata")
 fpath <- function(x) file.path(extdata, paste0(td, "_", x))
 
-suppressPackageStartupMessages(library(scan2))
+suppressPackageStartupMessages(library(scantk))
 set.seed(1)
 dummy.object <- make_scan(config.path = fpath("config.yaml"))
 x <- make_integrated_table(dummy.object = dummy.object,

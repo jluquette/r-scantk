@@ -64,18 +64,18 @@ SHA-1 hash of \code{sc.sample}, so different cells get different random sites.
 The defaults of \code{snv.N} and \code{indel.K} are tuned for 100 chunks and 10,000
 permutations; lower them if the ratio of permutations to chunks is
 smaller. A lower \code{snv.N} spends more time on \verb{bedtools shuffle} overhead.
-Permutation generation was removed with scan2's BSgenome dependency, so
-this now stops with an error; it is to be rewritten outside scan2.
+Permutation generation was removed with scantk's BSgenome dependency, so
+this now stops with an error; it is to be rewritten outside scantk.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
 \dontrun{
 # Permutation generation was removed: this now stops with an error
-snvs <- passing(example_scan2(), muttype="snv")
+snvs <- passing(example_scantk(), muttype="snv")
 permdata <- make_permuted_mutations("h25", muts=snvs,
     callable.bed="callable_regions.bed", genome.string="hs37d5",
     genome.file="hs37d5.genome", muttype="snv", n.permutations=1000)

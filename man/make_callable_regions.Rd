@@ -14,7 +14,7 @@ make_callable_regions(
 )
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object for one single cell.}
+\item{object}{A \link[=scantk-class]{scantk} object for one single cell.}
 
 \item{matrix.path}{Path to the tabix-indexed joint depth matrix of all
 samples.}
@@ -47,12 +47,12 @@ positions that crosses a tile boundary gives one range on each side. Both
 minimums are the object's static filter parameters for \code{muttype} (config
 keys \code{snv_min_sc_dp}, \code{snv_min_bulk_dp} and the \code{indel_} equivalents).
 The matrix is streamed in compiled code, holding none of it in memory,
-with the tiles shared among \code{scan2.threads} threads (else as many as the
+with the tiles shared among \code{scantk.threads} threads (else as many as the
 \code{\link[future:plan]{future::plan()}} has workers); the result does not depend on the number.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{

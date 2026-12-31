@@ -2,16 +2,16 @@
 % Please edit documentation in R/accessors.R
 \name{passing}
 \alias{passing}
-\alias{passing,SCAN2-method}
-\alias{passing,summary.SCAN2-method}
+\alias{passing,scantk-method}
+\alias{passing,summary.scantk-method}
 \alias{passing,list-method}
 \alias{rescued}
-\alias{rescued,SCAN2-method}
-\alias{rescued,summary.SCAN2-method}
+\alias{rescued,scantk-method}
+\alias{rescued,summary.scantk-method}
 \alias{rescued,list-method}
 \alias{all_calls}
-\alias{all_calls,SCAN2-method}
-\alias{all_calls,summary.SCAN2-method}
+\alias{all_calls,scantk-method}
+\alias{all_calls,summary.scantk-method}
 \alias{all_calls,list-method}
 \title{Somatic mutation calls}
 \usage{
@@ -22,14 +22,14 @@ passing(
   combine.mnv = FALSE
 )
 
-\S4method{passing}{SCAN2}(
+\S4method{passing}{scantk}(
   x,
   muttype = c("both", "snv", "indel"),
   passtype = c("vafbased", "rescued", "any"),
   combine.mnv = FALSE
 )
 
-\S4method{passing}{summary.SCAN2}(
+\S4method{passing}{summary.scantk}(
   x,
   muttype = c("both", "snv", "indel"),
   passtype = c("vafbased", "rescued", "any"),
@@ -45,24 +45,24 @@ passing(
 
 rescued(x, muttype = c("both", "snv", "indel"))
 
-\S4method{rescued}{SCAN2}(x, muttype = c("both", "snv", "indel"))
+\S4method{rescued}{scantk}(x, muttype = c("both", "snv", "indel"))
 
-\S4method{rescued}{summary.SCAN2}(x, muttype = c("both", "snv", "indel"))
+\S4method{rescued}{summary.scantk}(x, muttype = c("both", "snv", "indel"))
 
 \S4method{rescued}{list}(x, muttype = c("both", "snv", "indel"))
 
 all_calls(x, muttype = c("both", "snv", "indel"))
 
-\S4method{all_calls}{SCAN2}(x, muttype = c("both", "snv", "indel"))
+\S4method{all_calls}{scantk}(x, muttype = c("both", "snv", "indel"))
 
-\S4method{all_calls}{summary.SCAN2}(x, muttype = c("both", "snv", "indel"))
+\S4method{all_calls}{summary.scantk}(x, muttype = c("both", "snv", "indel"))
 
 \S4method{all_calls}{list}(x, muttype = c("both", "snv", "indel"))
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{muttype}{Which mutation type to return: \code{"both"}, \code{"snv"} or
 \code{"indel"}.}
@@ -79,7 +79,7 @@ the same columns.
 \description{
 Returns the somatic mutations called in a cell: by default the VAF-based
 calls, optionally the calls rescued by mutation signature, or both. This is
-the usual way to get the calls out of a SCAN2 object.
+the usual way to get the calls out of a scantk object.
 }
 \details{
 \code{passtype="vafbased"} returns sites with \code{pass == TRUE}, the first-pass
@@ -88,7 +88,7 @@ calls made by \code{\link[=call_mutations]{call_mutations()}}. \code{passtype="r
 \code{passtype="any"} returns both. \code{rescued()} and \code{all_calls()} are
 shortcuts for \code{passtype="rescued"} and \code{passtype="any"}.
 
-For a \link[=summary.SCAN2-class]{summary.SCAN2} object the calls come from a
+For a \link[=summary.scantk-class]{summary.scantk} object the calls come from a
 small uncompressed table, so this is fast. For a list of objects, the
 calls of all objects are stacked into one table.
 
@@ -97,11 +97,11 @@ one multi-nucleotide variant row by \code{\link[=helper_combine_mnv]{helper_comb
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 # The small example region has no calls, so these tables have 0 rows
 passing(s)
 passing(s, muttype="snv", combine.mnv=TRUE)
@@ -109,7 +109,7 @@ rescued(s)
 all_calls(list(s, s))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -120,6 +120,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -133,4 +134,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

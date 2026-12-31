@@ -51,17 +51,17 @@ Each of the \code{n.chunks} chunks of parameter sets is drawn from its own
 reproducible random number stream (the streams of
 \code{future.apply::future_lapply(future.seed=0)}, which earlier versions
 ran the chunks with), and the log-likelihoods of all sets are computed
-on \code{scan2.threads} threads (else as many as the \code{\link[future:plan]{future::plan()}} has
+on \code{scantk.threads} threads (else as many as the \code{\link[future:plan]{future::plan()}} has
 workers). The log-likelihood is approximated in blocks of
 \code{hsnp.tilesize} consecutive SNPs (see \code{\link[=abmodel_approx_logp]{abmodel_approx_logp()}}).
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 step <- abmodel_refine_parameter_space(hsnps, n.logp.samples.per.chunk=50, top.n=10)
 head(step$logp.samples, 3)

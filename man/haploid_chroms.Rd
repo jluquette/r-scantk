@@ -13,7 +13,7 @@ get_autosomes(object)
 get_sex_chroms(object)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 }
 \value{
 A character vector of chromosome names. \code{get_autosomes()} and
@@ -32,11 +32,11 @@ the analysis regions.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 get_autosomes(x)    # the tiny test set covers part of chromosome 22
 get_sex_chroms(x)
 haploid_chroms(x)   # a female sample

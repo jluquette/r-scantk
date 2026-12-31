@@ -1,6 +1,6 @@
 # Test baselines
 
-`tests/testthat/test-baselines.R` compares the whole SCAN2 object produced by
+`tests/testthat/test-baselines.R` compares the whole scantk object produced by
 `testpipe()` with a recorded baseline, exactly (`expect_equal(tolerance = 0)`).
 This is an interim regression suite; it will be replaced by the new regression
 framework (plan Phase 10).
@@ -21,9 +21,9 @@ By default the tests run from the prebuilt integrated tables in `inst/extdata`:
 `<test set>_integrated_table.tab.gz` (legacy mode) and
 `<test set>_production_integrated_table.tab.gz` (production mode, built by
 `data-raw/legacy_test_data/build_production_integrated_table.R`). With
-`SCAN2_TEST_REBUILD=true`, the tables are also rebuilt from the raw test data
+`SCANTK_TEST_REBUILD=true`, the tables are also rebuilt from the raw test data
 and must give the same result. CI runs these too. The `legacy_chr22` tests run only when
-`SCAN2_TEST_CHR22=true`.
+`SCANTK_TEST_CHR22=true`.
 
 All baselines are kept in git, so each commit carries the baselines that match
 its code. `.Rbuildignore` keeps the two `legacy_chr22` baselines out of the

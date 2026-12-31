@@ -173,11 +173,11 @@ compute_callable_region <- function(path, sc.sample, bulk.sample, min.sc.dp, min
 #' are included in the average.
 #'
 #' Methods:
-#' * `SCAN2`: needs the `depth.profile` slot.
-#' * `summary.SCAN2`: uses the depth table stored in the summary.
+#' * `scantk`: needs the `depth.profile` slot.
+#' * `summary.scantk`: uses the depth table stored in the summary.
 #' * `list` of either: one row per object, named by single cell.
 #'
-#' @param x A [SCAN2][SCAN2-class] or [summary.SCAN2][summary.SCAN2-class]
+#' @param x A [scantk][scantk-class] or [summary.scantk][summary.scantk-class]
 #'   object, or a list of them. Not used by `helper_mean_coverage()`.
 #' @param include.sex.chroms If `TRUE`, include the sex chromosomes; by
 #'   default only autosomes are used.
@@ -185,13 +185,13 @@ compute_callable_region <- function(path, sc.sample, bulk.sample, min.sc.dp, min
 #'   and bulk depths as columns, whose row and column names are the depths.
 #' @return A named numeric vector with elements `single.cell` and `bulk`.
 #'   For a list, a matrix with one row per object.
-#' @family scan2 object data access
+#' @family scantk object data access
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- example_scan2()
+#' x <- example_scantk()
 #' mean_coverage(x)
-#' s <- example_scan2(summary=TRUE)
+#' s <- example_scantk(summary=TRUE)
 #' mean_coverage(s)
 #' mean_coverage(list(s, s))
 #'
@@ -200,19 +200,19 @@ compute_callable_region <- function(path, sc.sample, bulk.sample, min.sc.dp, min
 #' helper_mean_coverage(NULL, tab)
 setGeneric("mean_coverage", function(x, include.sex.chroms=FALSE) standardGeneric("mean_coverage"))
 #' @rdname mean_coverage
-setMethod("mean_coverage", "SCAN2", function(x, include.sex.chroms=FALSE) {
+setMethod("mean_coverage", "scantk", function(x, include.sex.chroms=FALSE) {
     check_slots(x, 'depth.profile')
     helper_mean_coverage(x, dptab(x, include.sex.chroms=include.sex.chroms))
 })
 
 #' @rdname mean_coverage
-setMethod("mean_coverage", "summary.SCAN2", function(x, include.sex.chroms=FALSE) {
+setMethod("mean_coverage", "summary.scantk", function(x, include.sex.chroms=FALSE) {
     helper_mean_coverage(x, dptab(x, include.sex.chroms=include.sex.chroms))
 })
 
 #' @rdname mean_coverage
 setMethod("mean_coverage", "list", function(x, include.sex.chroms=FALSE) {
-    check_scan2_list(x)
+    check_scantk_list(x)
     do.call(rbind, lapply(setNames(x, name(x)), mean_coverage, include.sex.chroms=include.sex.chroms))
 })
 

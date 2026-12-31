@@ -1,7 +1,7 @@
 # ab/e2e/cmp3.R: per cell, grid rerun vs gradient rerun vs Kalman (Matern-5/2, whole chromosome) rerun:
 # AB values, p-values, FDRs, calls, training-site passes, burden, and the AB estimates' agreement
-suppressMessages(library(scan2))
-load1 <- function(p) { e <- new.env(); load(p, envir=e); get(ls(e)[1], envir=e) }
+suppressMessages(library(scantk))
+load1 <- function(p) { e <- new.env(); load(p, envir=e); from_scan2(get(ls(e)[1], envir=e)) }
 cols <- c('ab', 'gp.mu', 'gp.sd', 'abc.pv', 'lysis.pv', 'mda.pv', 'lysis.fdr', 'mda.fdr')
 for (s in c('4643_neuron3', '4643_neuron31', '4643_neuron5')) {
     ob <- list(grid=load1(file.path('out_grid', s, 'scan2_object.rda')),

@@ -14,7 +14,7 @@ abmodel_fit_gradient(
   n.best = NULL,
   n.runs = NULL,
   seed = 1,
-  n.threads = scan2_threads(),
+  n.threads = scantk_threads(),
   maxit = 200L
 )
 
@@ -33,7 +33,7 @@ abmodel_fit_one_chrom_gradient(
   n.best = NULL,
   n.runs = NULL,
   seed = 1,
-  n.threads = scan2_threads()
+  n.threads = scantk_threads()
 )
 }
 \arguments{
@@ -103,11 +103,11 @@ With the Kalman likelihood, \code{search} sets how widely each run searches for 
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 abmodel_fit_gradient(hsnps, likelihood="kalman", kernel="matern52",
     n.random=16, n.best=1, n.runs=1)$fit

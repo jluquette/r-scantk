@@ -2,26 +2,26 @@
 % Please edit documentation in R/accessors.R
 \name{gc_bias}
 \alias{gc_bias}
-\alias{gc_bias,SCAN2-method}
-\alias{gc_bias,summary.SCAN2-method}
+\alias{gc_bias,scantk-method}
+\alias{gc_bias,summary.scantk-method}
 \alias{helper_gc_bias}
 \alias{gc_bias,list-method}
 \title{GC content bias of read depth}
 \usage{
 gc_bias(x)
 
-\S4method{gc_bias}{SCAN2}(x)
+\S4method{gc_bias}{scantk}(x)
 
-\S4method{gc_bias}{summary.SCAN2}(x)
+\S4method{gc_bias}{summary.scantk}(x)
 
 helper_gc_bias(bc, single.cell)
 
 \S4method{gc_bias}{list}(x)
 }
 \arguments{
-\item{x}{A \link[=SCAN2-class]{SCAN2} object, a
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list whose
-elements are all \code{SCAN2} or all \code{summary.SCAN2} objects.}
+\item{x}{A \link[=scantk-class]{scantk} object, a
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list whose
+elements are all \code{scantk} or all \code{summary.scantk} objects.}
 
 \item{bc}{A binned count table with columns \code{GC}, \code{ratio} and
 \code{ratio.gcnorm}, such as \code{summarize_binned_counts(x)$sc}.}
@@ -47,23 +47,23 @@ rounded to 0.001 and the correction is averaged in each group. A group
 followed by a gap of 0.05 or more in GC fraction is dropped as an
 outlier.
 
-For a \link[=SCAN2-class]{SCAN2} object the binned counts are collapsed,
+For a \link[=scantk-class]{scantk} object the binned counts are collapsed,
 corrected and segmented on the fly, which takes some time; a
-\link[=summary.SCAN2-class]{summary.SCAN2} object stores them.
+\link[=summary.scantk-class]{summary.scantk} object stores them.
 
 \code{helper_gc_bias()} does this on a binned count table.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 head(gc_bias(s))
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -74,6 +74,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
 \code{\link[=mnv]{mnv()}},
@@ -87,4 +88,4 @@ Other scan2 object data access:
 \code{\link[=training]{training()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

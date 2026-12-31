@@ -10,7 +10,7 @@ analysis_set_tiling(object, tilewidth = 1e+07, quiet = FALSE)
 analysis_set_tiling_helper(regions, tilewidth = 1e+07, quiet = FALSE)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object.}
+\item{object}{A \link[=scantk-class]{scantk} object.}
 
 \item{tilewidth}{Maximum window width in base pairs.}
 
@@ -38,11 +38,11 @@ sets such as exomes.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 analysis_set_tiling(x, tilewidth=500e3)
 }
 \seealso{

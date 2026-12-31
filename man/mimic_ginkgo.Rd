@@ -34,11 +34,11 @@ integers.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 bc <- gc_correct(collapse_binned_counts(x@binned.counts$sc, n.bins=10))
 bc <- segment_cbs(bc, genome.string="hs37d5", method="garvin")
 mimic_ginkgo(bc)

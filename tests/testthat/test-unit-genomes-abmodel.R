@@ -4,7 +4,7 @@
 
 dt <- data.table::data.table
 genome_object <- function(genome, sex="female") {
-    x <- methods::new("SCAN2")
+    x <- methods::new("scantk")
     x@genome.string <- genome
     x@sex <- sex
     x

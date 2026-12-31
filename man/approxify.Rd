@@ -50,7 +50,7 @@ calls \code{\link[stats:density]{stats::density()}} with the counts as weights o
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
@@ -63,7 +63,7 @@ quantile(unapproxify(a), c(0.1, 0.5, 0.9))
 d <- suppressWarnings(approxify_to_density(a))
 plot(d, type="l", xlab="Allele fraction", ylab="Density")
 
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 summary(unapproxify(s@ab.distn$training.sites$af))
 }
 \seealso{
@@ -74,7 +74,7 @@ Other summary objects:
 \code{\link[=load_summary]{load_summary()}},
 \code{\link[=quantize_raw1]{quantize_raw1()}},
 \code{\link[=summarize_call_mutations_and_mutburden]{summarize_call_mutations_and_mutburden()}},
-\code{\link{summary,SCAN2-method}},
-\code{\link{summary.SCAN2-class}}
+\code{\link{summary,scantk-method}},
+\code{\link{summary.scantk-class}}
 }
 \concept{summary objects}

@@ -10,7 +10,7 @@ vary_get_metrics(object, param.name, param.value)
 vary_get_calls(object, param.name, param.value)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object with called mutations and a
+\item{object}{A \link[=scantk-class]{scantk} object with called mutations and a
 mutation burden.}
 
 \item{param.name}{Name of the parameter, used as the first column name.}
@@ -27,7 +27,7 @@ column \code{gatk.idx}, the row numbers of passing sites in \code{object@gatk};
 with no calls, a single row with \code{gatk.idx = NA}.
 }
 \description{
-Small summaries of a \link[=SCAN2-class]{SCAN2} object's calls, tagged with the
+Small summaries of a \link[=scantk-class]{scantk} object's calls, tagged with the
 value of a parameter, for parameter sweeps. \code{vary_get_metrics()} reports
 the number of calls and the mutation burden; \code{vary_get_calls()} lists the
 calls as row numbers of the \code{gatk} table, which takes far less memory
@@ -35,11 +35,11 @@ than the rows themselves.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 vary_get_metrics(x, "target.fdr", 0.01)
 vary_get_calls(x, "target.fdr", 0.01)
 }

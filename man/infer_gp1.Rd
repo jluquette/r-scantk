@@ -34,7 +34,7 @@ infer_gp1(
   flank = 1e+05,
   max.hsnps = 150,
   verbose = FALSE,
-  n.threads = getOption("scan2.threads", 1L)
+  n.threads = getOption("scantk.threads", 1L)
 )
 }
 \arguments{
@@ -42,7 +42,7 @@ infer_gp1(
 
 \item{fit}{The model parameters for that chromosome: a one-row
 data.frame with columns \code{a}, \code{b}, \code{c} and \code{d}, e.g. a row of the
-\code{ab.fits} slot of a \link[=SCAN2-class]{SCAN2} object.}
+\code{ab.fits} slot of a \link[=scantk-class]{scantk} object.}
 
 \item{hsnps}{Training SNPs on the same chromosome, sorted by position,
 with columns \code{pos}, \code{phased.hap1} and \code{phased.hap2}.}
@@ -61,7 +61,7 @@ with columns \code{pos}, \code{phased.hap1} and \code{phased.hap2}.}
 \item{spikein}{If \code{TRUE}, leave out sites that are training SNPs.}
 
 \item{n.threads}{Number of threads \code{infer_gp1()} uses (default: option
-\code{scan2.threads}, else 1). Results do not depend on it. Keep BLAS
+\code{scantk.threads}, else 1). Results do not depend on it. Keep BLAS
 single-threaded (e.g. \code{OPENBLAS_NUM_THREADS=1}) when using several.}
 }
 \value{
@@ -94,11 +94,11 @@ candidates, e.g. to estimate sensitivity. \code{infer_gp1()} always does this;
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 sites <- x@gatk[somatic.candidate == TRUE & muttype == "snv"][1:3, .(chr, pos)]
 infer_gp1(sites, fit=x@ab.fits, hsnps=hsnps)

@@ -6,7 +6,7 @@
 # exactly), then compares calls with the old run's object.
 a <- commandArgs(TRUE); old.dir <- a[1]; cell <- a[2]; out <- a[4]; n.cores <- as.integer(a[5])
 dir.create(out, showWarnings=FALSE, recursive=TRUE)
-suppressMessages({ library(scan2); library(future) })
+suppressMessages({ library(scantk); library(future) })
 plan(multicore, workers=n.cores)
 if (nzchar(Sys.getenv("KALMAN_BIN"))) source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value=TRUE))), "kalman_override.R"))
 old <- function(...) file.path(old.dir, ...); new <- function(...) file.path(out, ...)
@@ -14,7 +14,7 @@ restrict_to_chrom <- function(object, chrom) {
     object@analysis.regions <- object@analysis.regions[GenomeInfoDb::seqnames(object@analysis.regions) %in% chrom,]
     object
 }
-load1 <- function(path) { e <- new.env(); load(path, envir=e); get(ls(e)[1], envir=e) }
+load1 <- function(path) { e <- new.env(); load(path, envir=e); from_scan2(get(ls(e)[1], envir=e)) }
 tabix_write <- function(dt, out.tab, format) {
     data.table::fwrite(dt, file=out.tab, sep='\t', quote=FALSE)
     out.gz <- paste0(out.tab, '.gz'); Rsamtools::bgzip(out.tab, out.gz, overwrite=TRUE)

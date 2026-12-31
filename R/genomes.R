@@ -15,7 +15,7 @@
 #' | hg38 | 5.992002452 |
 #' | mm10 | 4.936158956 |
 #'
-#' @param object A [SCAN2][SCAN2-class] object. Only its genome is used.
+#' @param object A [scantk][scantk-class] object. Only its genome is used.
 #' @return The diploid size in billions of base pairs (Gbp). For an
 #'   unsupported genome, -1 with three warnings: a burden computed from it is
 #'   meaningless.
@@ -23,7 +23,7 @@
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 #' get_gbp_by_genome(x)
 get_gbp_by_genome <- function(object) {
     if (object@genome.string == 'hs37d5') {
@@ -59,14 +59,14 @@ get_gbp_by_genome <- function(object) {
 
 
 # Seqinfo objects and chromosome lists by genome, read once per R session.
-# They come from files installed with scan2 and GenomeInfoDb, which do not
+# They come from files installed with scantk and GenomeInfoDb, which do not
 # change while R runs.
 genome_cache <- new.env(parent=emptyenv())
 
 #' Sequence information for a supported genome
 #'
 #' Returns the chromosome names, lengths and circularity for a genome, from a
-#' copy distributed with scan2, so that no internet connection is needed.
+#' copy distributed with scantk, so that no internet connection is needed.
 #'
 #' The copies were fetched with `GenomeInfoDb::Seqinfo(genome=...)` using the
 #' assembly names GRCh37.p13 (for hs37d5), hg38 and mm10. They can differ
@@ -77,11 +77,11 @@ genome_cache <- new.env(parent=emptyenv())
 #'
 #' @param genome Genome string: one of `"hs37d5"`, `"hg38"` or `"mm10"`.
 #' @param update If `TRUE`, fetch the Seqinfo again from NCBI or UCSC and
-#'   overwrite the copy in the installed scan2 package. Needs internet access
+#'   overwrite the copy in the installed scantk package. Needs internet access
 #'   and write access to the package's installation directory. This is
 #'   intended: it lets an installation pick up current Seqinfo when another
 #'   Bioconductor package has been updated and no longer matches the copy
-#'   shipped with scan2.
+#'   shipped with scantk.
 #' @return A [GenomeInfoDb::Seqinfo] object.
 #' @family genomes and regions
 #' @template ai-note
@@ -99,7 +99,7 @@ genome_string_to_seqinfo_object <- function(genome=c('hs37d5', 'hg38', 'mm10'), 
     genome <- match.arg(genome)
 
     update_or_return <- function(file.tag) {
-        f <- system.file('extdata', paste0(genome, '___', file.tag, '.rda'), package='scan2')
+        f <- system.file('extdata', paste0(genome, '___', file.tag, '.rda'), package='scantk')
         # the saved objects are read once per R session (see genome_cache)
         key <- paste0('seqinfo:', genome)
         if (!update && exists(key, envir=genome_cache, inherits=FALSE))
@@ -136,7 +136,7 @@ genome_string_to_seqinfo_object <- function(genome=c('hs37d5', 'hg38', 'mm10'), 
 genome_string_to_contigs <- function(genome=c('hs37d5', 'hg38', 'mm10')) {
     genome <- match.arg(genome)
     if (genome == 'hs37d5')
-        return(seqnames(get(load(system.file('extdata', 'hs37d5___hs37d5.rda', package='scan2')))))
+        return(seqnames(get(load(system.file('extdata', 'hs37d5___hs37d5.rda', package='scantk')))))
     seqnames(genome_string_to_seqinfo_object(genome))
 }
 
@@ -201,7 +201,7 @@ genome_string_to_chroms <- function(genome,
 #' `haploid_chroms()` depends only on the genome and the sample's sex, not on
 #' the analysis regions.
 #'
-#' @param object A [SCAN2][SCAN2-class] object.
+#' @param object A [scantk][scantk-class] object.
 #' @return A character vector of chromosome names. `get_autosomes()` and
 #'   `get_sex_chroms()` return `character(0)` when the analysis covers none;
 #'   `haploid_chroms()` returns `NULL` for a female.
@@ -209,7 +209,7 @@ genome_string_to_chroms <- function(genome,
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 #' get_autosomes(x)    # the tiny test set covers part of chromosome 22
 #' get_sex_chroms(x)
 #' haploid_chroms(x)   # a female sample
@@ -288,7 +288,7 @@ genome_string_to_tiling <- function(genome=c('hs37d5', 'hg38', 'mm10'), tilewidt
 #' even small ones like the demo data, but likely not for highly fragmented
 #' sets such as exomes.
 #'
-#' @param object A [SCAN2][SCAN2-class] object.
+#' @param object A [scantk][scantk-class] object.
 #' @param regions A [GenomicRanges::GRanges] of regions to tile.
 #' @param tilewidth Maximum window width in base pairs.
 #' @param quiet If `FALSE`, print the total size, the number of windows and
@@ -302,7 +302,7 @@ genome_string_to_tiling <- function(genome=c('hs37d5', 'hg38', 'mm10'), tilewidt
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 #' analysis_set_tiling(x, tilewidth=500e3)
 analysis_set_tiling <- function(object, tilewidth=10e6, quiet=FALSE) {
     analysis_set_tiling_helper(regions=object@analysis.regions, tilewidth=tilewidth, quiet=quiet)
@@ -352,7 +352,7 @@ analysis_set_tiling_helper <- function(regions, tilewidth=10e6, quiet=FALSE) {
 #' @param total.tiles Target total number of windows.
 #' @param min.tile.width Minimum window width in base pairs.
 #' @param n.cores Number of cores the windows will be shared among. Defaults
-#'   to option `scan2.threads`, else the number of workers in the current
+#'   to option `scantk.threads`, else the number of workers in the current
 #'   [future::plan()].
 #' @param quiet If `FALSE`, print the window schedule (as
 #'   [analysis_set_tiling()] does), the windows per core and a summary of the
@@ -363,10 +363,10 @@ analysis_set_tiling_helper <- function(regions, tilewidth=10e6, quiet=FALSE) {
 #' @template ai-note
 #' @export
 #' @examples
-#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scan2"))
+#' x <- make_scan(config.path=system.file("extdata", "legacy_tiny_config.yaml", package="scantk"))
 #' tiles <- analysis_set_tiling_for_parallelization(x, n.cores=2, quiet=TRUE)
 #' length(tiles)   # 2 Mb as 20 windows of 100 kb, 10 per core
-analysis_set_tiling_for_parallelization <- function(object, total.tiles=300, min.tile.width=1e5, n.cores=scan2_threads(), quiet=FALSE)
+analysis_set_tiling_for_parallelization <- function(object, total.tiles=300, min.tile.width=1e5, n.cores=scantk_threads(), quiet=FALSE)
 {
     # There are a couple of reasons for wanting to enforce a min.tile.width:
     #
@@ -384,7 +384,7 @@ analysis_set_tiling_for_parallelization <- function(object, total.tiles=300, min
 
 #' @rdname analysis_set_tiling_for_parallelization
 #' @export
-analysis_set_tiling_for_parallelization_helper <- function(regions, total.tiles=300, min.tile.width=1e5, n.cores=scan2_threads(), quiet=FALSE)
+analysis_set_tiling_for_parallelization_helper <- function(regions, total.tiles=300, min.tile.width=1e5, n.cores=scantk_threads(), quiet=FALSE)
 {
     total.bp <- sum(width(regions))
 

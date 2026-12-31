@@ -2,25 +2,25 @@
 % Please edit documentation in R/accessors.R
 \name{training}
 \alias{training}
-\alias{training,SCAN2-method}
-\alias{training,summary.SCAN2-method}
+\alias{training,scantk-method}
+\alias{training,summary.scantk-method}
 \alias{training,list-method}
 \alias{helper_training}
 \title{Germline heterozygous sites used to train the allele balance model}
 \usage{
 training(object, muttype = c("both", "snv", "indel"))
 
-\S4method{training}{SCAN2}(object, muttype = c("both", "snv", "indel"))
+\S4method{training}{scantk}(object, muttype = c("both", "snv", "indel"))
 
-\S4method{training}{summary.SCAN2}(object, muttype = c("both", "snv", "indel"))
+\S4method{training}{summary.scantk}(object, muttype = c("both", "snv", "indel"))
 
 \S4method{training}{list}(object, muttype = c("both", "snv", "indel"))
 
 helper_training(data, muttype = c("both", "snv", "indel"))
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} or
-\link[=summary.SCAN2-class]{summary.SCAN2} object, or a non-empty list of
+\item{object}{A \link[=scantk-class]{scantk} or
+\link[=summary.scantk-class]{summary.scantk} object, or a non-empty list of
 either.}
 
 \item{muttype}{Which site type to return: \code{"both"}, \code{"snv"} or
@@ -48,17 +48,17 @@ the \code{sample} column tells them apart.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-s <- example_scan2(summary=TRUE)
+s <- example_scantk(summary=TRUE)
 tr <- training(s, muttype="snv")
 nrow(tr)
 head(tr[, .(chr, pos, refnt, altnt, af, phased.gt)])
 }
 \seealso{
-Other scan2 object data access:
+Other scantk object data access:
 \code{\link[=ab_distn]{ab_distn()}},
 \code{\link[=ab_fits]{ab_fits()}},
 \code{\link[=abmodel_cov]{abmodel_cov()}},
@@ -69,6 +69,7 @@ Other scan2 object data access:
 \code{\link[=dat]{dat()}},
 \code{\link[=dp_distn]{dp_distn()}},
 \code{\link[=dptab]{dptab()}},
+\code{\link[=from_scan2]{from_scan2()}},
 \code{\link[=gc_bias]{gc_bias()}},
 \code{\link[=mapd]{mapd()}},
 \code{\link[=mean_coverage]{mean_coverage()}},
@@ -82,4 +83,4 @@ Other scan2 object data access:
 \code{\link[=target_fdr]{target_fdr()}},
 \code{\link[=version]{version()}}
 }
-\concept{scan2 object data access}
+\concept{scantk object data access}

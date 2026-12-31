@@ -7,7 +7,7 @@
 assess_covariate(object, cov, cov.bin.digits = 2)
 }
 \arguments{
-\item{object}{A \link[=SCAN2-class]{SCAN2} object on which
+\item{object}{A \link[=scantk-class]{scantk} object on which
 \code{\link[=compute_sensitivity_models]{compute_sensitivity_models()}} has been run.}
 
 \item{cov}{Covariate name, as it appears among the model coefficients,
@@ -43,11 +43,11 @@ depth (essentially unassembled regions) are excluded.
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 head(assess_covariate(x, "gp.sd"))
 }
 \seealso{

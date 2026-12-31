@@ -44,11 +44,11 @@ given in log10 base pairs).
 }
 \note{
 This help page was drafted with AI assistance (Claude, by Anthropic)
-from the scan2 source code and its comments, and reviewed by the package
+from the scantk source code and its comments, and reviewed by the package
 author.
 }
 \examples{
-x <- example_scan2()
+x <- example_scantk()
 hsnps <- x@gatk[training.site == TRUE & muttype == "snv"]
 ctx <- abmodel_approx_ctx(x=hsnps$pos, y=hsnps$phased.hap1,
     d=hsnps$phased.hap1 + hsnps$phased.hap2)
