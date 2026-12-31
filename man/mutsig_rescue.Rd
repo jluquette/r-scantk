@@ -81,7 +81,7 @@ author.
 \examples{
 \dontrun{
 # Needs saved scantk objects of real cells; about 6 GB of RAM per core
-in.rdas <- c("cell1/scantk_object.rda", "cell2/scantk_object.rda")
+in.rdas <- c("cell1/scan2_object.rda", "cell2/scan2_object.rda")
 out.rdas <- c("cell1/rescued_object.rda", "cell2/rescued_object.rda")
 res <- mutsig_rescue(setNames(in.rdas, out.rdas), rescue.target.fdr=0.01)
 res$sig.homogeneity.tests
